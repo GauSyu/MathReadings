@@ -4,9 +4,11 @@
 
 ## 解读目录
 
-| 解读 | 阅读主线 | 格式 |
-| --- | --- | --- |
-| [Schanuel’s conjecture 中的 arithmetic rigidity](readings/Schanuel-Arithmetic-Rigidity.pdf) | 四篇论文如何共同给出与截断阶数无关的 mean jet order bound？ | PDF · 25 页 · [XeLaTeX](readings/Schanuel-Arithmetic-Rigidity.tex) |
+每个项目有独立目录。点击标题可查看该项目的全部版本和源码。
+
+| 解读 | 类型 | 阅读主线 | 格式 |
+| --- | --- | --- | --- |
+| [Schanuel’s conjecture 中的 arithmetic rigidity](Schanuel-Arithmetic-Rigidity/) | 论文（4 篇） | 四篇论文如何共同给出与截断阶数无关的 mean jet order bound？ | [中文 PDF](Schanuel-Arithmetic-Rigidity/Schanuel-Arithmetic-Rigidity.pdf) · 52 页 · [源码](Schanuel-Arithmetic-Rigidity/Schanuel-Arithmetic-Rigidity.tex)<br>[English PDF](Schanuel-Arithmetic-Rigidity/Schanuel-Arithmetic-Rigidity-en.pdf) · 51 页 · [Source](Schanuel-Arithmetic-Rigidity/Schanuel-Arithmetic-Rigidity-en.tex) |
 
 ## 收录原则
 

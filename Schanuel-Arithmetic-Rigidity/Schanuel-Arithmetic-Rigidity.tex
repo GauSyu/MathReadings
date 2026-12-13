@@ -1,0 +1,1675 @@
+% !TeX program = xelatex
+% One-file lecture handout. Compile twice with XeLaTeX (TeX Live 2026).
+\documentclass[12pt,noamsfonts,a4paper]{amsart}
+\usepackage[margin=25mm,headheight=16pt,headsep=13pt,footskip=29pt]{geometry}
+\usepackage{mathtools,needspace}
+\usepackage{array}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=6500
+\brokenpenalty=8000
+\usepackage{newtxtext}
+\usepackage[varg]{newtxmath}
+\usepackage[cal=euler,bb=dsfontserif]{mathalpha}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{booktabs,xcolor,mathcommand,physics2,fancyhdr,tikz}
+\usephysicsmodule{ab}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,bookmarksnumbered,colorlinks,pdfstartview=FitH]{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{182D43}
+\definecolor{ocean}{HTML}{006C70}
+\definecolor{copper}{HTML}{A14B24}
+\definecolor{slate}{HTML}{486376}
+\definecolor{mist}{HTML}{ECF5F4}
+\definecolor{blue}{HTML}{184E8A}
+\hypersetup{linkcolor=blue,urlcolor=ocean,citecolor=ocean,pdftitle={Schanuel's conjecture 中的 arithmetic rigidity},pdfsubject={A reading of the mean order bound and simultaneous specialization},pdfauthor={AI-generated reading guide}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 1pt minus 0.7pt}
+\setlength{\emergencystretch}{1.8em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}SCHANUEL'S CONJECTURE}
+\fancyhead[R]{\small\sffamily\color{ocean}ARITHMETIC RIGIDITY}
+\fancyfoot[L]{\footnotesize\color{slate}\hyperlink{start}{阅读路线}\quad / \quad\hyperlink{refs}{原文与符号}}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcounter{unit}
+\mathtoolsset{showonlyrefs,showmanualtags}
+\numberwithin{equation}{unit}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\sz}{size}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\GL}{GL}
+\declaremathcommand{\Z}{\mathbb{Z}}
+\declaremathcommand{\Q}{\mathbb{Q}}
+\declaremathcommand{\C}{\mathbb{C}}
+\declaremathcommand{\E}{\mathbb{E}}
+\declaremathcommand{\kk}{\overline{\mathbb{Q}}}
+\declaremathcommand{\OO}{\mathcal{O}}
+\declaremathcommand{\mm}{\mathfrak{m}}
+\declaremathcommand{\HH}{\mathcal{H}}
+\declaremathcommand{\RR}{\mathcal{R}}
+\declaremathcommand{\VV}{\mathcal{V}}
+\declaremathcommand{\Prob}{\mathbb{P}}
+\declaremathcommand{\sg}{\sigma}
+\declaremathcommand{\high}{\mathrm{hot}}
+\declaremathcommand{\low}{\mathrm{cold}}
+\NewDocumentCommand{\spot}{m}{\textcolor{ocean}{\sffamily\bfseries #1}}
+\NewDocumentCommand{\lead}{m}{\par\Needspace{3.4\baselineskip}\smallskip\textcolor{ink}{\sffamily\bfseries #1}\quad\ignorespaces}
+\NewDocumentCommand{\point}{m}{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par}
+\NewDocumentCommand{\topic}{mmm}{\par\Needspace{9\baselineskip}\addvspace{16pt}\refstepcounter{unit}\label{pg:#1}\hypertarget{#1}{}\pdfbookmark[1]{#3}{bookmark-#1}\noindent{\sffamily\bfseries\small\color{copper}#2\enspace /\enspace \ifnum\value{unit}<10 0\fi\theunit}\par\vspace{2pt}{\LARGE\bfseries\color{ink}#3\par}\vspace{3pt}}
+\NewDocumentCommand{\reflink}{mmm}{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/#1/build/main.tex\#L#2}{#3}}
+\NewDocumentCommand{\SC}{mm}{\reflink{Schanuels-conjecture-December-11-2026}{#1}{S\,·\,#2}}
+\NewDocumentCommand{\MO}{mm}{\reflink{Monodromy-and-algebraic-relations-among-periods-December-11-2026}{#1}{M\,·\,#2}}
+\NewDocumentCommand{\AD}{mm}{\reflink{Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026}{#1}{A\,·\,#2}}
+\NewDocumentCommand{\AT}{mm}{\reflink{Arithmetic-tensor-geometry-December-11-2026}{#1}{T\,·\,#2}}
+\NewDocumentCommand{\source}{m}{\par\nobreak\smallskip\noindent\begin{minipage}{\linewidth}\color{slate}\footnotesize\hrule height .35pt\vspace{5pt}\noindent\textsf{原文}\enspace #1\par\end{minipage}\par}
+\NewDocumentCommand{\jump}{mm}{\hyperlink{#1}{#2}}
+\NewDocumentCommand{\route}{mmm}{\textcolor{copper}{\sffamily\bfseries #1}\enspace & \jump{#2}{#3}&\hyperlink{#2}{\pageref*{pg:#2}}\\[4pt]}
+\NewDocumentCommand{\continuation}{mmm}{\par\Needspace{7\baselineskip}\addvspace{13pt}\phantomsection\label{pg:#1}\hypertarget{#1}{}\pdfbookmark[2]{#3}{bookmark-#1}\noindent{\sffamily\bfseries\small\color{copper}#2\enspace /\enspace \ifnum\value{unit}<10 0\fi\theunit\enspace ·\enspace 深入}\par\vspace{2pt}{\LARGE\bfseries\color{ink}#3\par}\vspace{3pt}}
+\NewDocumentCommand{\apart}{mm}{\par\Needspace{6\baselineskip}\addvspace{12pt}\phantomsection\label{pg:#1}\hypertarget{#1}{}\pdfbookmark[2]{#2}{bookmark-#1}{\large\bfseries\color{ocean}#2\par}\nobreak}
+\NewDocumentCommand{\sublead}{m}{\par\Needspace{5\baselineskip}\addvspace{9pt}{\large\bfseries\color{ink}#1\par}\nobreak}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\rk}{rk}
+\begin{document}
+\fontsize{11.7pt}{18.3pt}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\hypertarget{start}{}\pdfbookmark[0]{Schanuel's conjecture 中的 arithmetic rigidity}{handout}
+{\small\sffamily\bfseries\color{copper}OPENAI MATH \quad /\quad FAMILY 382 \quad /\quad AI 生成解读 \hfill 2026.12.13}\par
+\vspace{8pt}
+{\fontsize{30}{35}\selectfont\bfseries\color{ink}Arithmetic rigidity\par}
+{\Large\bfseries\color{ink}Schanuel's conjecture 中的统一估计\par}
+\vspace{6pt}
+
+如果一个 polynomial 在一条 analytic germ 上恒为零，那么无论检查多少阶 Taylor coefficients，它都能通过测试。若很多互相独立的 polynomials 都这样，截断到 $n$ 的平均 vanishing order 就会随 $n$ 一起增长。OpenAI 在 Schanuel’s conjecture 的证明中，恰好需要排除这一现象。
+
+想象在一个 $h$ 维 affine plane 上取 degree 至多 $d$ 的 polynomials，记这个空间为 $Q_d$。只在指定的 intersection 上检查它们。令 $F^j$ 表示在该处所有 degree $<j$ 的 Taylor 项都消失的部分。主文在特别构造的 points 上得到
+\[
+ \boxed{\quad
+ \frac{1}{\dim Q_d}\sum_{j=1}^{n}\dim F^j\leqslant C_{\rm ar}\,d
+ \quad}
+ \qquad C_{\rm ar}\ \text{与 }d,n\text{ 无关。}
+\]
+若把 $d$ 固定，把 $n$ 加倍，左端原本可以接近翻倍。为什么算术条件会阻止它？这就是本文所说的 \emph{arithmetic rigidity}。这个名字指下文串起来的一组论证。
+
+\lead{预备知识}读主线需熟悉 linear algebra、field extensions、polynomial rings、local rings 及 Taylor expansion。第一次使用 $2$-adic lattice、Hodge filtration 和 $\mathrm{CAT}(0)$ space 时会说明各自承担什么任务。涉及更深的几何构造时，会写出调用的结论和使用条件。
+
+\lead{阅读路线}各行和页码均可点击。若已经了解主文的 reduction，先看\jump{ineq}{第 03 节的核心计算}。
+\par\smallskip
+\begin{tabular}{@{}lp{.72\linewidth}r@{}}
+\route{导读}{motivation}{Schanuel、subgroup germ 与平均 vanishing order}
+\route{01–03}{rows}{为什么要同时比较所有 rows，怎样得到统一上界}
+\route{04–07}{jets}{构造 transverse flag，控制 orbit lattice 的 index}
+\route{08–09}{flags}{从 stabilized space 到 active length 的正下界}
+\route{10–14}{generate}{怎样把 jet 条件变成两个可比较的 log volumes}
+\route{15–18}{adelic}{adelic comparison 如何给出同时有效的 embeddings}
+\route{19}{close}{逐项验证主文所需的假设，完成反证}
+\route{索引}{refs}{四篇原文、符号、例子与核对范围}
+\end{tabular}
+
+\source{\SC{1464}{Prop. 6.1, p. 17}\quad \MO{3046}{Prop. 7.1, p. 39}\quad \MO{2633}{Thm. 5.5, p. 34}。S、M、A、T 见末尾索引。}
+
+\clearpage
+\phantomsection\label{pg:motivation}\hypertarget{motivation}{}\pdfbookmark[1]{导读：从 Schanuel 到平均 vanishing order}{bookmark-motivation}
+{\sffamily\bfseries\small\color{copper}INTRODUCTION\quad /\quad 导读}\par
+{\LARGE\bfseries\color{ink}为什么 Schanuel 会问到 Taylor coefficients\par}
+\medskip
+S 的 Theorem 1.1 对任意 $z=(z_1,\ldots,z_m)\in\C^m$ 断言
+\[
+ \trdeg_{\Q}\Q(z_1,\ldots,z_m,e^{z_1},\ldots,e^{z_m})
+ \ \geqslant\ \dim_{\Q}\langle z_1,\ldots,z_m\rangle_{\Q}.
+\]
+右边是 rational linear relations 允许的独立方向数。左边可以用 field derivations 测量。这把一个关于所有 polynomial relations 的问题，变成问有多少独立的一阶方向。
+
+\sublead{同一个符号 $d$ 在这里有两种来历}
+设 $y=e^z$。沿一条满足 $y=\exp z$ 的 holomorphic curve 做 ordinary differentiation，必有 $dz=dy/y$。现在只保留复数之间的代数运算。field derivation $\delta:\C\to\C$ 满足 additivity 和 Leibniz rule，未必连续。它必须尊重每个 polynomial identity，却没有义务服从 exponential 的 chain rule。
+
+用 Kähler differentials 同时记录所有这样的 $\delta$。对于 $z\in\C$，定义
+\[
+ w(z)=dz-\frac{d(e^z)}{e^z}\in\Omega^1_{\C/\Q}.
+\]
+给 $w(z)$ 作用一个 $\C$-linear functional，所得正是 $\delta z-\delta(e^z)/e^z$。例如 $w(1)=-de/e$，而对 $\theta=2\pi i$ 有 $w(\theta)=d\theta$。由 exponential 的乘法恒等式和 Leibniz rule，$w(z+z')=w(z)+w(z')$，所以 $w$ 是 $\Q$-linear。
+
+S 的 Theorem 1.5 证明了更强的等式
+\[
+ \dim_{\C}\langle w(z_1),\dots,w(z_m)\rangle_{\C}
+ =\dim_{\Q}\langle z_1,\dots,z_m\rangle_{\Q}.
+\]
+为什么足够？取 $K=\Q(z,e^z)$ 的一个 transcendence basis。特征为零时，对余下的 algebraic relations 求微分可将 $dK$ 写成该 basis 的 differentials 的 linear combinations。将 basis 扩充到 $\C$ 的 transcendence basis 又说明这些 differentials 保持独立。故 $dK$ 的 complex span 维数为 $\trdeg_{\Q}K$，其中包含全部 $w(z_i)$。
+
+\sublead{最小反例禁止一条怎样的方向}
+若 rank 等式失败，因 $w$ 是 $\Q$-linear，可以先添入 $\theta$ 再选取以 $\theta$ 开始的 rational basis，rank 的缺口不会缩小。选最小的 $s$，使 $\theta,z_1,\ldots,z_s$ rationally independent 而 $d\theta,w(z_1),\ldots,w(z_s)$ complex linearly dependent。若 $y_i=e^{z_i}$ 全部 algebraic，则 $dy_i=0$，\jump{fixed}{第 03 节的 fixed line test} 排除这种情形。因此可设 $y_1$ transcendental。
+
+把 $x=(\theta,z,y)$ 满足的全部 $\kk$-polynomial relations 组成的 variety 在 $x$ 附近取 smooth open $W$，坐标写成 $(t,Z,y)$。这是一个很有用的操作。$W$ 只记得这些代数关系，故在 $W$ 内移动时，$Z$ 与 $\log y$ 可以分开。取 $\log y(x)=z$ 的局部分支，设
+\[
+ \Phi=\left(\frac t\theta,\frac{Z-\log y}{\theta}\right),\qquad
+ (a,b)(a',b')=(aa',b+ab').
+\]
+乘法把目标变成 affine group $M=\mathbf G_m\ltimes\mathbf G_a^s$，使 $\Phi(x)=1$。将 tangent vectors 左移回单位元，得到 algebraic differential
+\[
+ \omega=\Phi^{-1}d\Phi
+       =\left(\frac{dt}{t},\frac{dZ-dy/y}{t}\right).
+\]
+这里 $d$ 是 $W$ 上的 differentiation，分母中的 $\theta$ 是固定复常数。因 $x$ 是 $W$ 的 generic point，每个 tangent vector 都来自 $\kk(x)$ 到 $\C$ 的 derivation，并可延拓到 $\C$。故 $\omega_x$ 的各个分量乘以 $\theta$ 后，恰好测量上面的 field differentials。
+
+记 $A_x=\omega_x(T_xW)$。假设的 dependence 表示 $A_x$ 是 $\C^{s+1}$ 的 proper subspace。任取 $0\ne m\in\Q^s$，选 rank 为 $s-1$ 的 integral matrix $L$，使 $\ker L=\C m$。沿 $(0,m)$ 做 projection，剩下的分量来自 $d\theta$ 和 $w((Lz)_i)$。由 $s$ 最小，投影像为全部 $\C^s$。于是 $\dim A_x=s$，投影在 $A_x$ 上是 injective。也就是说
+\[
+              A_x\cap(\{0\}\times\Q^s)=\{0\}.
+\]
+要制造矛盾，只须让一个非零 integral translation 出现在 $A_x$。
+
+\apart{germ-intro}{一个 subgroup germ 为什么有用}
+S 的 Proposition 2.1 给出 algebraic subgroup $H\subset M_\C$，满足 $(H,1)\subseteq\Phi(W,x)$，并有 $v\in T_xW$ 使 $\omega_x(v)\in\Lie H$、$dy_1(v)\ne0$。括号 $(H,1)$ 表示只要求单位元附近的 germ。由 constant rank，局部的 $B=\Phi^{-1}(H)$ 可以平滑地映到 $H$，且 $y_1$ 在 $B$ 上非常数。
+
+为什么不直接在 $B$ 上取 residue？在 $x$ 附近 $y_1$ 是 unit，那里没有 zero 或 pole。还要保留 $\Phi$ 的取值，才知道怎样把远处的 residue 送回 $A_x$。故在 $W_\C\times H$ 中取 $\Phi|_B$ 的 graph 的 Zariski closure $G$，把第二坐标写成 $u=(a,b)$。在 $G$ 上 $t=\theta a$，令
+\[
+ F_{\rm gr}=(Z-\log y)/\theta-b,\qquad
+ dF_{\rm gr}=(dZ-dy/y)/\theta-db .
+\]
+沿原 graph 有 $F_{\rm gr}=0$。在 $G$ 的整个 tangent space 上，$dF_{\rm gr}$ 却可能非零。其 maximal-rank locus 上的 image 是固定空间 $D$。理由是，在一个 maximal-rank 的 graph point 附近，constant rank theorem 让所有邻近 graph points 都映到同一个 image manifold 的同一点 $0$，所以得到同一个 tangent space。再由 graph 的任一非空开片 Zariski dense，algebraic Gauss map 处处取这个值。
+
+在 $G$ 的 normal projective model 上，选 $y_1$ 有 zero 或 pole 的 prime divisor $E$。沿它取 local parameter $\xi$，写 $y_i=\xi^{m_i}h_i$，$h_i$ 为 unit。则
+\[
+ \frac{dy_i}{y_i}=m_i\,\frac{d\xi}{\xi}+\frac{dh_i}{h_i},
+ \qquad \Res_E(-\theta\,dF_{\rm gr})=(m_i)_i.
+\]
+exact meromorphic differential 没有 residue，逐项微分 Laurent series 即可看出。每个 annihilating $D$ 的常系数 linear functional 也 annihilates 此 residue，所以 $0\ne m\in D\cap\Z^s$。
+
+最后在 graph points 上微分 $\Phi u^{-1}$，得到
+\[
+ (0,dF_{\rm gr})=\Ad(u)(\omega-u^{-1}du).
+\]
+此处 $\Lie H\subseteq A_p$，又 $\Ad(a,b)(0,m)=(0,am)$，故 $(0,m)\in A_p$。取趋于 $x$ 的 maximal-rank graph points，$A_p$ 维数恒定，遂有 $(0,m)\in A_x$。这正是最小反例不允许的方向。
+
+\source{\SC{379}{§1.1, differentials}\quad \SC{571}{§2, minimality}\quad \SC{645}{Prop. 2.1}\quad \SC{660}{graph}\quad \SC{695}{residue}。}
+
+\apart{whymean}{从 subgroup 的存在到一个可以计数的问题}
+现在可以准确指出算术步骤要交出什么。主文用靠近 $x$ 的一列小 analytic sheets $\mathcal S$，其中 $y_1$ 可以自由变化。在每张 sheet 上从 Galois action 找到候选 $H$。固定 $p\in\mathcal S$，写 $\Phi_p(w)=\Phi(p)^{-1}\Phi(w)$，$Y_p=\Phi_p(W,p)$。欲证
+\[
+ \underbrace{\Phi_p(\mathcal S,p)\ \subseteq\ (H,1)}_{\text{让一个方向落在 }\Lie H}
+ \quad\subseteq\quad
+ \underbrace{Y_p}_{\text{整个 }W\text{ 的局部像}} .
+\]
+第一步用低高度的 linear equations 和一个 gap。它只把 sheet 的像放进 $H$。第二步必须让 $H$ 上每一个足够近的点都能从 $W$ 达到。知道 sheet 上一个方向满足正确的方程，还差得很远。
+
+\lead{先试一条直线}在坐标 $u$ 的直线上设交的方程是 $u^\nu=0$。把 $Q_d=\langle1,u,\ldots,u^d\rangle$ 限制到此交，再模 $u^j$，能看见的维数至多是 $\min(j,\nu)$。所有 $u^a$（$a\geqslant\nu$）无论截到哪一阶都看不见。若 $n=Ld$，至少 $d+1-\nu$ 个 basis vectors 贡献 $n$，于是平均值至少为
+\[
+ \frac{(d+1-\nu)Ld}{d+1}\geqslant Ld-L\nu \qquad (d\geqslant\nu).
+\]
+若整条直线都在 $Y_p$ 里，则没有 $u^\nu=0$ 这个限制。$n\geqslant d$ 时各个 orders 依次是 $0,1,\ldots,d$，平均恰为 $d/2$。这说明一个看似反常的方向。交越小，越多 polynomials 在交上消失，平均 vanishing order 反而越高。
+
+\lead{回到 $h$ 维}若 $H$ 没有整个落入 $Y_p$，一个非零 equation 就将能看见的 $j$-jet 维数压到 $O(j^{h-1})$。最重要的是这个常数对 $p,H$ 一致，\jump{contradiction}{第 19 节}会由 Noetherianity 证明。相比之下 $\dim Q_d=\binom{d+h}{h}$ 的增长是 $d^h$。故 $n=Ld$ 时多数 basis vectors 贡献满额 $Ld$。只要算术给出独立于 $L$ 的 $C_{\rm ar}d$ 上界，先取 $L>C_{\rm ar}$ 再取大 $d$，便产生矛盾。
+
+\point{接下来的 18 节都在回答同一件事。evaluation at the identity 只知道一个 polynomial 的常数项。如何利用不同的 Galois realizations，从这一阶信息控制全部高阶消失条件的平均值？}
+
+\source{\SC{1031}{§4, two inclusions}\quad \SC{1248}{§5, contact}\quad \SC{1436}{§6, mean}\quad \SC{1728}{§7, contradiction}。上面的直线计算是为解释增长率写出的特例。}
+
+
+\topic{rows}{MEAN ORDER}{为什么单独比较每一行会失败}
+先把几何放在一边，写出证明中会用到的线性数据。设 $Q$ 是 $q$ 维 rational vector space，$\Lambda$ 是其中一个 lattice，即一组 rational basis 生成的自由 $\Z$-module。我们要同时在 $Q_\C$ 上记录消失条件，在 $\Lambda/2^l\Lambda$ 上记录 Galois action。选择同一个 $\Lambda$ 使这两种运算有共同的坐标来源。
+
+在 $Q_\C$ 中令 $F^j$ 表示 order 至少为 $j$ 的部分。这给出 descending filtration
+\[
+ Q_\C=F^0\supseteq F^1\supseteq\cdots\supseteq F^n\supseteq F^{n+1}=0.
+\]
+最后的零是人为截断。若一个向量实际在交上恒为零，我们也只记它的 order 为 $n$。从最小的非零一步逐级补全 basis，便得到一组 adapted basis，每步都由其中一部分向量张成。记各向量出现的最后一个 index 为 $a_1,\ldots,a_q$。恰好有 $\dim F^j$ 个向量的 index 至少是 $j$，故把同一批贡献按层或按向量相加都得到
+\[
+ h(F)=\sum_{j=1}^{n}\dim F^j=\sum_{\nu=1}^{q}a_\nu .
+\]
+取 integral row $e$，其作用是 evaluation at the identity。它满足 $eF^1=0$。这个条件本身给不出 $h(F)$ 的上界。例如 $1,z^m,\ldots,z^{dm}$ 在零点的 evaluation 与 $1,z,\ldots,z^d$ 的矩阵相同，未截断时的平均 order 却从 $d/2$ 变为 $md/2$。
+
+\sublead{为什么需要第二个 realization}
+用 integral row 的好处是可以在任意精度 $2^l$ 上计算它。具体说，$e$ 是一个 $\Lambda\to\Z$ 的 homomorphism，选 basis 后便是一行整数。它的核在 $Q_\C$ 上包含 $F^1$。设想能在同一个空间上找到很多这样的 rows，且都杀掉同一个 $F^1$。倘若它们张成整个 dual，立刻有 $F^1=0$。实际例子中 $F^1$ 甚至可能是 hyperplane，所以这种设想太强了。
+
+M 转而给每个 row 指定一个接收它的 embedding，在那里做一次普通 evaluation。把一批 embeddings 视为同一个 algebraic point 的不同 realizations，是为使这些运算能由同一套代数数据指定。
+
+\lead{先固定术语}一个 packet 是相同 closed point 的一组 embeddings，它们把同一份有限 marking（在所需精度选定的 basis） 送到预先指定的 lift。第 $0$ 组保留原标记，第 $i$ 组实现 $g_i$ 的标记。分组的存在与大小见\jump{packets}{第 05 节}。
+
+\lead{有用的额外数据}设 $\Gamma$ 为作用在 $\Lambda\otimes\Z_2$ 上的 arithmetic image。取 $q$ 个 translates $e_i=e g_i$，要求它们在 dual lattice 中张成的 module 具有足够小的 index。这里把 representation 记号吸收到 $g_i$ 中。即使 $g_i$ 的 entries 都是 rational，也不能由 $eF^1=0$ 推出 $e_iF^1=0$。一般 $e_i$ 只有 $2$-adic coefficients，不能直接作用在 complex flag 上。实际使用的是下面的有限层比较。
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth]
+\node (x) at (0,1.25) {$\Lambda/2^l\Lambda$};
+\node (y) at (6.3,1.25) {$\Lambda/2^l\Lambda$};
+\node (a) at (0,0) {$\Z/2^l\Z$};
+\node (b) at (6.3,0) {$\Z/2^l\Z$};
+\draw[->,thick,ocean] (x) -- node[above] {$g_i\bmod 2^l$} (y);
+\draw[->] (x) -- node[left] {$e_i$} (a);
+\draw[->] (y) -- node[right] {$e$} (b);
+\draw[->] (a) -- node[below] {$\mathrm{id}$} (b);
+\node[anchor=east,text=slate] at (-1.2,1.25) {packet $0$};
+\node[anchor=west,text=slate] at (7.5,1.25) {packet $i$};
+\end{tikzpicture}
+\end{center}
+右列使用 $e$，所以能在接收点使用 $eF^1=0$。横箭头只在已知的精度 $l\leqslant m$ 内有效。固定源端的指令 $e_i$ 后，在右列要执行的恰为 $e_i g_i^{-1}=e$。因此原处要估计 $q$ 个不同 rows，接收处只需证明同一句话，即 evaluation 杀掉当地的第一步。要推出相应的 \emph{size} 相等，还要用 M 的 Theorem 5.5。
+
+\lead{一个检验量词的反例}在 $\mathbf F_2^2$ 上取两个 coordinate rows。若第一行在 $U_1=\langle(0,1)\rangle$ 上测，第二行在 $U_2=\langle(1,0)\rangle$ 上测，两个像都为零。尽管 rows 合起来是 identity，不能推出 $U_1$ 或 $U_2$ 为零。
+
+\point{需要的量词是 $\exists\,\sigma_0,\sigma_1,\ldots,\sigma_q\ \ \forall i$。若每行各有自己的 $\sigma_{0,i}$，那么即使每一行都能比较，所得上界也无法相加。}
+\source{\MO{213}{§1, pp. 2–3}\quad \SC{1646}{§6.2, pp. 18–19}\quad \MO{3074}{§7, pp. 39–40}。图中省略了第二份实坐标。}
+
+
+
+\topic{bands}{MEAN ORDER}{有限精度怎样覆盖整条 digit band}
+以下用 $k$ 表示越来越高的算术精度，取 $r=\log k$，其余底数特标。若数量 $D_k$ 满足 $\log D_k/\log k\to0$，写 $D_k=k^{o(1)}$，称为 subpower。比如固定常数和 $(\log k)^5$ 都满足，而 $k^{0.001}$ 不满足。这样选单位有很直接的原因。约 $\epsilon\log_2 k$ 个 binary digits 可以区分 $k^\epsilon$ 个值，除以 $\log k$ 后便贡献有限的 $\epsilon$。
+
+原文的 macroscopic limit 常沿一个 nonprincipal ultrafilter 取得。这里用到的是它能同时为有界实数序列选极限，保持有限次加法与不等式。若通常意义下的 $\limsup$ 上界失败，可在整个违反上界的 subsequence 上取这种极限。因此这里用极限做的比较能够排除原来的失败序列。下列两个方向不同的不等式决定了整个推导。先用 finite groups 验算它们。
+
+\lead{第一条规则，合并 rows}设 $B\subseteq A$ 为 subgroup，$f=(f_i)_i$。直接计数给出
+\[
+ |B|=|B\cap\ker f|\cdot|f(B)|
+ \leqslant |\ker f|\prod_i |f_i(B)|.
+\]
+令 $\Lambda_2=\Lambda\otimes\Z_2$。若 $q$ 个 rows 的非零 Smith factors 为 $2^{v_1},\dots,2^{v_q}$，在 $l$ 个 digits、两份 real copies 上，联合 kernel 的大小为
+\[
+ 2^{2\sum_i\min(l,v_i)}\leqslant D^2,
+ \qquad D=2^{\sum_i v_i}=[\Lambda_2^\vee:\textstyle\sum_i\Z_2 e_i].
+\]
+例如一个 Smith factor $2^v$ 在 $\Z/2^l\Z$ 上对应乘法 $x\mapsto 2^v x$。若 $v<l$，核恰是 $2^{l-v}$ 的倍数，有 $2^v$ 个。若 $v\geqslant l$，整个 group 都在核里。所有方向独立相乘，再计入一份 imaginary coordinate，便是上式的指数。现在可以看出 $D\leqslant k^{o(1)}$ 就够了。
+
+\lead{先借用 state 的两个性质}对 $B\subseteq A$，用 $\log|B|/r$ 量化它在 $A$ 中占多少 digits。一般的 flag 有 complex coefficients，不能直接模 $2^l$ 得到这样的 $B$。M 把它变为有限 label set 上的几何对象 $X$，称为 state。$f_!X$ 充当 image，$\sz$ 是可相加的归一化读数。第 08 节会构造这些量。对一般 flag state $X$，M 的 Lemma 5.1 恰好给出计数公式所需的替代，
+\[
+ 0\leqslant\sz X-\sz(f_!X)\leqslant\lim\frac{\log|\ker f|}{r}.
+\]
+此处右端为零。列映射的像受各行像的乘积控制，从而
+\[
+ \tag{I}\sz X\leqslant\sum_i\sz((f_i)_!X).
+\]
+
+\lead{第二条规则，拼回一行}第 $j$ 个 label digit 的位置为 $j\log 2/r$。每个 complex wire 取两份 real copies。把长 band 依照 powers of two 分成有界多个短段 $J$。要看清不等式方向，先取 filtered modules 上的 map $f$，第 $j$ 步记作 $A_j,B_j$。以 $U\subseteq A$ 为例，
+\[
+ f(U\cap A_j)\ \subseteq\ f(U)\cap B_j.
+\]
+左边要求 preimage 已在该步里，右边只要求 image 落进该步。再到 $B_j/B_{j+1}$ 取像，包含仍然成立。由 arrow $X\to f_!X$ 的 grading 得
+\[
+ (f_J)_!X_J\leqslant(f_!X)_J,\qquad
+ \tag{II}\sum_J\sz((f_J)_!X_J)\leqslant\sz(f_!X).
+\]
+这里 $X_J$ 是先限制到相应 subgroup 再除去更深一层所得到的 graded state，原文称为 residue。这里的 residue 是保留下来的那一段信息，与导读的 meromorphic residue 使用不同定义。整条 band 上的 size 恰为各段 size 之和。$2^b\Lambda/2^{b+l}\Lambda$ 上的作用只需知道 $f\bmod 2^l$，与起点 $b$ 无关。
+
+给定 $\epsilon>0$，即使整条 band 的宽度是 $2R$，只要先固定 $R$，分成略多于 $2R/\epsilon$ 段，就能把每段的 transport 限制在 $\lfloor\epsilon\log_2 k\rfloor$ digits 以内。每段只损失 $o(1)$，总损失仍为 $o(1)$。
+
+\point{\textbf{严格不等式。} 在 $\Z/2^{2a}\Z$ 上取 $f(x)=2^a x$，按 $2^a$ 分成两段。两段上诱导映射都为零，整条像却有 $2^a$ 个元素。取 $a\asymp\log k$，即使归一化后差异仍然存在。这解释了 (II) 为何只能朝这个方向用。}
+\source{\MO{2145}{Lemma 5.1 与 (5.1)–(5.2), pp. 28–29}\quad \AD{8196}{Thm. D.9, p. 108}。一般 state 的定义见\jump{flags}{第 08 节}。}
+
+
+
+\topic{ineq}{MEAN ORDER}{把平均 order 一行行算出来}
+先把 M 的 Proposition 7.1 还原成一个可以逐行验算的估计。这里暂时把三个输入当作已知。第一，$q$ 个 Galois translates 在 dyadic dual 中生成 subpower index 的 module（第 06–07 节）。第二，有能读出 flag indices、又能对 integral maps 使用第 02 节两条规则的 state（第 08–09 节）。第三，预先指定的那张有限测量表可以在所有 packets 间同时比较（第 10–18 节）。这些输入有适用条件，尤其要求 low-height chain 与合乎尺度的 frames，第 19 节专门验证。
+
+固定 $Q$ 的 rank $q$ 和截断 $n$，取足够宽的 band $[-R,R]$。记 $X_i$ 为 packet $i$ 选定点的 flag state。设 absolute weights 与 Hodge indices 均不超过 $a$。写 $\wt(Q)=\sum_m m\dim\gr_m^W Q$，于是 $|\wt(Q)|\leqslant aq$。所有 size 均为归一化后的极限量。
+
+\sublead{为什么式中要出现两个 flags}
+在同一 $Q$ 上，$F$ 是想测的 jet filtration，$G$ 是原来的 Hodge filtration。前者含有随 $n$ 增长的 orders，后者的 indices 由起始系统的 weights 限制。称二者为 active flag 与 dormant flag。若 $J$ 是任一有限 descending filtration，设 $\gr^p_J=J^p/J^{p+1}$，则 $h(J)=\sum_p p\dim\gr^p_J$。当所有 indices 非负时，这和第 01 节的计数相同。
+
+权重为 $m$ 的一个 Hodge piece 按类型 $(p,m-p)$ 分解，conjugation 对换两个位置，故 $p$ 与 $m-p$ 的平均值是 $m/2$。在每个 weight piece 上按 multiplicity 相加，再按 $m$ 相加，得 $2h(G)=\wt(Q)$。这一步把本来不希望测量的 $G$ 变成可控制的数。
+
+\lead{从源端读取}每个 packet 选定一处后，其 active length 记为 $\eta_{(i)}$。在原 packet 用第 08 节的公式，先写成 $2Rq-\wt(Q)+2\eta_{(0)}h(F)+2(1-\eta_{(0)})h(G)$，代入上式便得
+\[
+ \tag{1}\sz X_0=2Rq+\eta_{(0)}\bigl(2h(F)-\wt(Q)\bigr).
+\]
+
+\lead{从接收端估计}给一维目标指定 weight $-a$、active index $0$、dormant index $a$。因为 $eF^1=0$，$e$ 保持 active filtration。具体地，active index 为零的目标在所有 $j\geqslant1$ 处都是零，在 $j\leqslant0$ 处是全空间。目标的 increasing weight filtration 从 $-a$ 起已经是全空间，descending dormant filtration 直到 $a$ 仍是全空间。因此三种 filtration 对这个 map 的要求同时满足。目标只需是一条可用的测试 wire，无须来自另一个 mixed Hodge structure。故 $e$ 给出 arrow，目标的 size 控制像的 size，
+\[
+ \tag{2}\sz(e_!X_i)\leqslant 2R+a+2(1-\eta_{(i)})a
+ \leqslant 2R+(3-2\eta_0)a .
+\]
+不同点的 $\eta_{(i)}$ 可以不同。$\eta_0$ 是共同的正下界。第 (2) 式中的 $3a$ 可分解为 $a+2a$，前者来自目标 weight 的负号，后者是允许给 dormant flag 的最大贡献。
+
+\lead{只调用一次 simultaneous comparison}在选择 embeddings 前把所有 $(i,J)$ 的测试列出。对这张表整体调用 M 的 Theorem 5.5，得到以下推导中标有 M 5.5 的等式。
+\[
+\begin{aligned}
+ \sz X_0
+ &=\sum_J\sz X_{0,J}
+ \ \overset{\mathrm{I}}{\leqslant}\ \sum_{i,J}\sz((e_i)_!X_{0,J})\\
+ &\overset{\mathrm{M\,5.5}}{=}\sum_{i,J}\sz(e_!X_{i,J})
+ \ \overset{\mathrm{II}}{\leqslant}\ \sum_i\sz(e_!X_i)
+ \ \leqslant\ 2Rq+(3-2\eta_0)aq .
+\end{aligned}
+\]
+中间那一行的次序很重要。在左边每个 $J$ 上的联合 kernel 可以估计，因为所有 $e_i$ 都在第 $0$ 个 packet 的同一处测量。在右边先固定 $i$ 再对 $J$ 求和，才能调用同一接收点上整条 band 的上界。与 (1) 比较，消掉 $2Rq$，除以正数 $\eta_{(0)}q$，得到
+\[
+ \boxed{\displaystyle
+ \frac{2h(F)}q\leqslant a+\frac{3-2\eta_0}{\eta_{(0)}}a
+ \leqslant\frac{3-\eta_0}{\eta_0}a .}
+\]
+严格说，这是所选点上的 $\limsup$ 界。S 中 $a=2d$。即使 $R$ 随 $n$ 增大，消去之后也已无影响。剩下必须统一控制的只有 $\eta_0$。
+
+\point{读这个计算时，可以把三笔代价分开看。index 只造成消失的归一化误差。有限精度只影响段数。接收点没有用上高于 $1$ 的任何 jet 条件，所以目标的 size 中根本没有 $n$。}
+\source{\MO{3046}{Prop. 7.1, pp. 39–40}\quad \MO{2314}{Thm. 5.2, p. 30}\quad \SC{1464}{Prop. 6.1, p. 17}。}
+\continuation{fixed}{MEAN ORDER}{先在一个点上看清 rigidity 的含义}
+先不考虑变化的 endpoint。让 $V$ 是在 number field 上满足 M 的 presentation 条件的系统，$c_V$ 是 Betti 到 de Rham 的 comparison，$e$ 为 integral Betti row。假设在每个有限扩张后，$e$ 的 Galois orbit 仍张成整个 $\Q_2$-dual。那么 M 的 Corollary 7.2 断言
+\[
+ \ker(e\,c_V^{-1})\ \cap\ V_{\rm dR}(\kk)=0 .
+\]
+这个 kernel 在 $\C$ 上通常是很大的 hyperplane。断言的强度在于它连一条定义在 $\kk$ 上的直线都不能包含。
+
+\lead{把一条直线放在任意高的位置}假定 $v\ne0$ 在上述交集中。定义
+\[
+ F^0=V_{\rm dR},\qquad F^1=\cdots=F^n=\kk v,\qquad F^{n+1}=0 .
+\]
+在点上 transversality 自动成立。作有限扩张定义 $v$ 和所需数据。此后每个 packet 都固定了这条线的数据，每个接收点的 $e$ 都杀掉第一步。orbit module 的 index 是固定常数，而 $q=\dim V$ 和 weight bound $a$ 均与 $n$ 无关。第 03 节却给出
+\[
+ \frac{n}{q}=\frac{h(F)}q\leqslant\frac{3-\eta_0}{2\eta_0}a .
+\]
+取更大的 $n$ 就矛盾。这里清楚地看到只要 $\eta$ 可以按 $1/n$ 衰减，论证就会失败。
+
+\lead{算一次具体的 rows}取 $z=\log 2$，$y=2$，$\theta=2\pi i$。没有非平凡 $2^\lambda$ 是 root of unity，故 Kummer image 在 $\mathbf G_m\ltimes\mathbf G_a$ 中 Zariski dense，且 translation subgroup 含某个 $u\ne0$。取 $a_0\ne1$ 的 cyclotomic value。在 $A_1$ 的 basis $1,a,b$ 中，三次 evaluation 可写为
+\[
+ \begin{pmatrix}1&1&0\\1&1&u\\1&a_0&b_0\end{pmatrix},
+ \qquad \det=-u(a_0-1)\ne0 .
+\]
+允许将 orbit elements 取逆。对任意固定 $d$，若 $A_d$ 中某个 polynomial 被全部 rows 杀掉，则它在 Zariski dense set 上消失，故为零。于是若 $P(\theta,\log2)=0$ 且 $P$ 有 algebraic coefficients，取 $d\geqslant\deg P$，用 $e_0\rho(c)^{-1}P=P(\theta,\log2)$ 代入上式的 fixed line test，得到 $P=0$。这就从平均估计推出 algebraic independence，即 $\theta,\log 2$ 之间没有非零的 $\kk$-polynomial relation。
+\point{到了变化的 endpoint，一条任意指定的线一般不满足 transversality。接下来要用完整的 jet filtration，替代这里任意抬高的一条线。}
+\source{\MO{3176}{Cor. 7.2, fixed line test}\quad \SC{859}{Lemma 3.1}\quad \SC{950}{polynomial action}\quad \SC{999}{Prop. 3.2}。}
+
+
+\topic{jets}{ARITHMETIC DATA}{怎样把依赖于 H 的 jets 放进固定的系统}
+设 $\theta=2\pi i$，$x=(\theta,z,\exp z)$，$W$ 为 $x$ 在 $\kk$ 上的 locus 的一个 smooth affine open，坐标写作 $(t,Z,y)$。在 $x$ 附近取 $\log y(x)=z$。设
+\[
+ M=\mathbf G_m\ltimes\mathbf G_a^s,\qquad
+ \Phi=\left(\frac{t}{\theta},\frac{Z-\log y}{\theta}\right),\qquad
+ \Phi_p(w)=\Phi(p)^{-1}\Phi(w).
+\]
+令 $Y_p$ 为 $\Phi_p$ 在 $p$ 的 image germ。一张 sheet 是有限 cover 在某个 polydisk 上的一支 analytic section 的像。在每张选定的 sheet 上，$\Gamma$ 的 Zariski closure $H$ 是某个 $h$ 维 affine plane 在 $M$ 中的部分。以 $A_d$ 表示 degree $\leqslant d$ 的 polynomials，$I_d$ 表示在 $H$ 上消失的部分。于是
+\[
+ Q_d=A_d/I_d,\qquad q=\binom{d+h}{h},\qquad e_0(P)=P(1).
+\]
+为什么这里的 $Q_d$ 真能同时出现在分析与算术里？沿 $\mathbf G_m$ 中从 $1$ 到 $y_i$ 的 path 积分 $du/u$ 就得到一支 $\log y_i$。改变 path 的 winding number 使积分加上 $\theta$ 的整数倍。在 degree one，relative homology 中的一条 loop 和一条 path 就能记录这一变化。选相容的 $2^j$ 次根时，同一个变化表现为根乘上 root of unity。下一节所说的 marking 正是把这两套坐标固定下来。
+
+作用在 polynomials 上的是 $\rho(g)P(u)=P(g^{-1}u)$。若 $g=(a_0,b_0)$，则 $a\mapsto a/a_0$，$b\mapsto(b-b_0)/a_0$，常数不变。所以 $A_1$ 在作用下封闭。用常数 $1$ 补足 degree 可写成 $A_d=\operatorname{Sym}^d A_1$。S §3.3 验证这些运算在 Betti、de Rham 和 dyadic realizations 中相容。这是对 M 的系统假设的实际检查。
+
+\sublead{为什么不能直接限制 $P$ 到 $Y_p$}
+在局部坐标里，要让 $P$ 在 $H\cap Y_p$ 上消失到第 $j$ 步，可以先在 $P$ 上加任意由 $H$ 的方程乘以 analytic functions 得到的修正。举例说，若 $H$ 由 $b=0$ 定义，$P=b$ 在 $H\cap Y_p$ 上恒零，在 $Y_p$ 上却可能只有一阶零。漏掉可减去的那一项会算错 filtration。
+
+还存在一个次序限制。$H$ 可以随 sheet 变化，而 M 的 comparison 要先固定系统。解决办法是在一开始就给所有可能的 Taylor multipliers 预留位置，等 $H$ 确定后再指定哪些修正合法。
+
+\lead{先构造 transverse filtration}取 $W$ 上固定的 étale coordinates 的所有 degree $<n$ 的 monomials，记为 $\mathcal T$。在 $U=A_d\oplus A_d^{\mathcal T}$ 的 algebraic frame $\sigma=(t,Z)$ 中，$F^j(p)$ 由下式给出，
+\[
+ P\circ\Phi_p+\sum_{T\in\mathcal T}T\,(P_T\circ\Phi_p)\in\mm_p^j .
+\]
+所谓 horizontal extension，是把 $p$ 处的初值按 flat connection 平行移动到 $w$。在所选 frame 中，transport 矩阵是 $\rho(\Phi(w)^{-1}\Phi(p))$，再在单位元 evaluation 正好得到 $P(\Phi_p(w))$。于是上式是对一个固定 row
+\[
+ \lambda_w(P,(P_T))=P(1)+\sum_T T(w)P_T(1)
+\]
+沿 horizontal extensions 求 jets。只取常数 $P_T$ 已能给出任意 scalar jet，故 kernels 是 subbundles。定义它们的 rows 是 evaluation row 的次数 $<j$ 的 covariant derivatives。再求一次导数只增加一阶，故 $\nabla F^j\subseteq F^{j-1}\otimes\Omega^1_W$。
+
+这里没有对 $H$ 作任何选择。设 $\lambda_\alpha$ 是次数为 $|\alpha|$ 的 dual covariant derivative。若 $\xi$ 是 $F^j$ 的 local section，则 $|\alpha|<j-1$ 时
+\[
+ 0=d\langle\lambda_\alpha,\xi\rangle
+   =\langle\nabla^\vee\lambda_\alpha,\xi\rangle
+     +\langle\lambda_\alpha,\nabla\xi\rangle .
+\]
+第一项只用到次数仍 $<j$ 的 rows，故为零。第二项随之为零，恰好说明 $\nabla\xi$ 落入 $F^{j-1}$。第 10 节之所以能用 Hodge 数据来生成这里的 flag，靠的就是这个一步之差。
+
+\lead{再取 subquotient}在固定 sheet 上使用 saturated lattices 对应的 chain
+\[
+ B_0=I_d\oplus I_d^{\mathcal T}\ \subseteq\
+ B_1=A_d\oplus I_d^{\mathcal T}\ \subseteq U .
+\]
+记 $\OO=\OO^{\mathrm{an}}_{M,1}$，$J_H,J_Y$ 为相应 ideals。交 $B_1$ 后投到 $B_1/B_0$，得到
+\[
+ (F'_p)^j=\ker\bigl(Q_{d,\C}\longrightarrow\OO/(J_H+J_Y+\mm^j)\bigr).
+\]
+确实，拉回右端的 ideal expression 后 $J_Y$ 消失，$J_H$ 的 linear generators 的系数可截到 $j-1$ 阶，恰由 $P_T\in I_d$ 抵消。反向沿 $W\to Y_p$ 的 local section 拉回，再把 coefficients 延拓到 ambient germ 即可。特别地 $(F'_p)^1=\ker e_0$。注意等式给出的是整个 $F^j$ 在 $B_1$ 上的交再投影。只取 $P_T=0$ 会退回到本节开头那个错误的测试。
+
+\lead{为何强调 saturated}取 rational subspace 与 lattice 的交得到 saturated sublattice，故 quotient 没有额外 torsion，模 $2^l$ 时仍保持所需的 exact sequence。若误用 $2\Z\subset\Z$，模 $2$ 时 induced map 从 $2\Z/4\Z$ 到 $\Z/2\Z$ 却是零。先做 saturation 是第 01 节交换图在 quotient 上仍成立的原因。
+\source{\SC{598}{§2, affine group}\quad \SC{950}{§3.3}\quad \SC{1171}{§4.2, plane}\quad \SC{1338}{§5, jet test}\quad \SC{1395}{Lemma 5.2, p. 16}。}
+
+
+
+\topic{packets}{ARITHMETIC DATA}{为什么能回到同一个 Galois orbit}
+第 04 节保留了两个层次的变化。系统 $U$ 和 $F$ 在一个固定的 base 上，$I_d$ 则由选中的 sheet 决定。把需要的系统、maps 和局部坐标同时定义在一个 number field 上，必要时缩小 base 并作一次固定的 finite étale cover，这在 M 中称为 fixed spreading。先在这样的数据上确定 arithmetic image $\Gamma$。此后为记录越来越多 digits 而取的新 cover，只负责指定 local marking。若每次都把 $\Gamma$ 换成固定该 marking 的更小 group，原来需要的 $g_i$ 可能已经被排除。给定 marking 的有限 cover 后，需要一个 closed point $u$，使指定的每个 lift 都包含它的许多 conjugates。满足某个 lift 的 embeddings 构成一个 packet。以所有 embeddings 为分母，记最小 packet mass 为 $\delta$，投影点为 $b$。
+
+这里 $\operatorname{ht}(b)$ 是 absolute logarithmic height，用全部 places 的标准权重计算。有理数 $a/b$ 约分后是 $\log\max(|a|,|b|)$。一个 packet 若只占所有 embeddings 的百分之一，全部 places 的平均误差在这个 packet 中可能被放大一百倍。这解释了要估计的是 $(1+\operatorname{ht}(b)+\log k)/\delta$。仅仅找到离 $x$ 很近的 algebraic point 不能保证这个比值小。
+
+\lead{控制比值的办法}M 的 Proposition 2.1 选中心坐标 $a$、$\kappa>0$ 及 scales $K$。对 $\deg P+\log\|P\|_{\rm c}\leqslant K^\kappa$ 的非零 integer polynomial，有 $|P(a)|>\exp(-K^{1-\kappa})$。这个点上的下界只管小 degree。下面却要处理任意高次的 sections。M §2 另证一个在以 $a$ 为中心、半径 $e^{-2K}$ 的 polydisk 上的估计。有固定 $\xi>0$，对任何 $D'\geqslant1$，degree 不超过 $D'$ 的非零 integer polynomial 都不可能同时满足
+\[
+ \log\|P\|_{\rm c}\leqslant D' K^\xi,\qquad
+ \log\|P\|_{\rm ball}\leqslant-D'K^{1-\xi}.
+\]
+第二个 norm 是 polydisk 上的 supremum。整片区域很小会迫使许多 Taylor coefficients 同时很小，这正是原文在消元时用到的额外信息。
+
+记 $u_K$ 为集中在目标 polydisk 及其共轭附近的 cutoff，取 $\eta_{\rm app}<\xi$。若 arithmetic divisor $H_{\rm ht}+[2-K^{1-\eta_{\rm app}}u_K]$ 是 pseudo-effective，则加上 $H_{\rm ht}+[2]$ 后是 big 的。某个正整数倍 $j$ 就有非零的小 section。写成 affine polynomial，degree 至多 $2j$，Cauchy estimate 给出 $\log\|P\|_{\rm c}=O(j)$，而 $\log\|P\|_{\rm ball}\leqslant O(j)-jK^{1-\eta_{\rm app}}$。取 $D'=2j$，正好违反上式，且与 $j$ 多大无关。
+
+$u_K$ 在目标区域取大值，因此减去它就奖励几何质量集中到目标区域。通过 arithmetic intersection 的对偶性，找到 ample test 给出的 measure $\nu$，使
+\[
+ M_{\rm ht}+2<K^{1-\eta_{\rm app}}\rho,\qquad
+ \rho=\int u_K\,d\nu.
+\]
+这里 $M_{\rm ht}$ 是 normalized height intersection。M §4 取 $k=\lceil K^\lambda\rceil$，其中 $\max(1-\kappa,1-\eta_{\rm app})<\lambda<1$。$\kappa$ 来自 Proposition 2.1 的 polynomial lower bound。于是近似误差 $\exp(-K^{1-o(1)})=o(e^{-Ck})$，而 height 一侧的 $K^{1-\eta_{\rm app}}$ 仍为 $o(k)$。把 measure 拉到 cover 后每张 lift 分得相同质量。将所有 lifts 的 cutoff 与 height 作为同一组 tests 逼近，便能用\textbf{一个} closed point 实现
+\[
+ 1+\operatorname{ht}(A)\leqslant K^{1-\eta_{\rm app}}\rho,\qquad
+ \delta\geqslant\frac{\rho}{4e[E:\Q]} .
+\]
+$A$ 是底部 affine coordinates，$e$ 是到它的总 degree。相除后 $\rho$ 消去，因而容许很小的 packet。固定 shrinking 的代价、$[E:\Q]$ 和原 cover 的 degree 都是 subpower，且 $e\leqslant Dk^{o(1)}$，其中 $D$ 是新 cover 的 degree。由 $K^{1-\eta_{\rm app}}\ll k^{(1-\eta_{\rm app})/\lambda}$，再把严格差额留给 $\log k$ 等因素，便得到下式。此处用到 M §2 的 arithmetic intersection 与 point approximation 结果。
+
+\lead{把代价限制在可接受范围}对 degree $D$ 的新 cover，取 $(1-\eta_{\rm app})/\lambda<\alpha_0<\alpha<1$。M §4 在 fine sheet 给出 $(1+\operatorname{ht}(b)+\log k)/\delta\leqslant D k^{\alpha_0}$。记 $r_U=\operatorname{rank} U$，只标记 $m=\lfloor\epsilon\log_2 k\rfloor$ 个 digits。取 $\epsilon r_U^2<\alpha-\alpha_0$，则
+\[
+ D\leqslant 2^{m r_U^2},\qquad
+ A_k/\delta\leqslant k^\alpha,\quad A_k=1+\operatorname{ht}(b)+\log k,\quad \alpha<1.
+\]
+另有同一 marking 下的 coarse sheet，在那里 $1+\operatorname{ht}(b)\leqslant k^{o(1)}$ 且 $1/\delta\leqslant D k^{o(1)}$，可换更大的 scale。第 07 节会用到它。
+
+\point{增大 $n$ 可能使 $r_U$ 很大。可以把 $\epsilon$ 取得更小，代价只是第 02 节要分更多段。固定 $d,n$ 后再令 $k\to\infty$，段数仍然有界。}
+\source{\MO{399}{Prop. 2.1}\quad \MO{709}{polydisk}\quad \MO{1180}{Lemma 2.6}\quad \MO{1243}{§2, height tests}\quad \MO{1801}{§4, returns}\quad \SC{1659}{§6, marking}。}
+
+
+
+\topic{index}{ARITHMETIC DATA}{为什么 orbit 的 index 只有 subpower 大小}
+光知道 $\Gamma e$ 张成所需的 $\Q_2$-space 远远不够。矩阵 $\diag(1,2^m)$ 在 $\Q_2$ 上可逆，在 $m$ 个 digits 上却完全看不见第二个坐标。M 的 Theorem 6.1 同时处理 rationality、height 和 index。
+
+\lead{在 dual 上数 characters}暂以 $V$ 表示包含 integral vector $e$ 的系统，在应用中取 evaluation 所在的 dual system。取 $Y=V^\vee$ 的 Tate twist 使 Hodge indices 非负。twist 的 $2$-adic scalar 是 unit，不改变所研究的 submodules。另取 $m=\lceil\log_2 k\rceil$，记
+\[
+ S_2=\langle\Gamma e\rangle_{\Q_2},\qquad c=\operatorname{codim}S_2,\qquad
+ \Delta_*=\operatorname{Ann}_{Y[2^m]}(\Gamma e).
+\]
+这里 $Y[2^m]=2^{-m}\Lambda_Y/\Lambda_Y$，$\Delta_*$ 是 stable 的。若 orbit module 的非零 elementary divisors 为 $2^{l_i}$，Smith normal form 给出精确等式
+\[
+ \tag{3}\log_2|\Delta_*|=mc+\sum_i\min(m,l_i).
+\]
+例如 $e_1,2^\nu e_2$ 张成 $\Z_2^3$ 中的一个 rank two module。能同时杀掉它们的 characters 在第三坐标任意，第二坐标只能取 $2^\nu$-torsion，第一坐标必须为零。这就给出 $m+\min(m,\nu)$ 个自由 bits。第一项是 codimension 必然产生的量。第二项才是 index 留下的额外信息。
+
+困难在于目前只知道 $S_2$ 是一个 $\Q_2$-space。不能直接选一个低高度的 rational basis 来对它做整数消元，那正是需要证明的结论。以下先在有限层寻找一个包住全部 annihilators 的 rational space，再用大小迫使它刚好等于所需的空间。
+
+\lead{排除所有短的 annihilating rows}允许取 subsequence。在满足下式的 low-height rational spaces 中（即某组 basis 的分子分母均为 $k^{o(1)}$），取可能的最小 dimension，
+\[
+ D\subseteq e^\perp,\qquad \Delta=2^j\Delta_*\subseteq D[2^m],\qquad j=o(m).
+\]
+这里 $D[2^m]$ 指 $2^{-m}(D\cap\Lambda_Y)/(D\cap\Lambda_Y)$。设非零 $e$ 的各坐标的 gcd 为 $c_e$。$e/c_e$ 是 primitive row，可补成 unimodular basis。若 $e$ 杀掉某个 character，将该 character 乘以 $2^{v_2(c_e)}$ 后，$e/c_e$ 也杀掉它，因为 $c_e$ 的奇数部分可逆。$e$ 的 entries 为 subpower，故只付出 $o(m)$ 个 digits。这样 $D=e^\perp$ 就是一个可行的起点。若对每个 $\epsilon>0$ 都有任意晚出现的、范数 $\leqslant k^\epsilon$ 的非零 integral row 在 $\Delta$ 上消失，diagonal selection 给出范数 $k^{o(1)}$ 的序列。在 $D$ 内再交它的 kernel，去掉 content 只需另付 $o(m)$ digits，违背最小性。
+
+\lead{唯一欠缺的一步}下一节说明短 rows 的缺失迫使 $D_{\Q_2}$ stable。因 $D$ 已 annihilate $e$，对 $y\in D_{\Q_2}$ 有 $\langle y,ge\rangle=\langle g^{-1}y,e\rangle=0$（Tate twist 只多一个 unit）。故 $D$ annihilates 整个 orbit，$\dim D\leqslant c$。结合 (3)，
+\[
+ mc+\sum_i\min(m,l_i)\leqslant o(m)+\log_2|\Delta|
+ \leqslant o(m)+m\dim D\leqslant o(m)+mc .
+\]
+故 $\dim D=c$，最终每个 $l_i<m$，且 $\sum l_i=o(m)$。$D^\perp$ 给出 low-height rational form，index 是 $2^{o(m)}=k^{o(1)}$。在 orbit module 自身模 $2$ 选 basis，再用 Nakayama，得到所需的 $q$ 个实际 translates。
+
+在 S 中具体取 $V=A_d^\vee$、$e=e_0$。$\rho(g)P(u)=P(g^{-1}u)$ 给出 $e_0\rho(g)P=P(g^{-1})$。所以 $S_2^\perp=I_d\otimes\Q_2$，而 $S_2$ 中的 saturated lattice 正是 $Q_d^\vee$ 的 dyadic lattice。这将本节的 index 估计接回第 02 节。
+\source{\MO{2730}{Thm. 6.1, pp. 35–36}\quad \MO{2783}{proof}\quad \SC{1187}{§4.2, evaluation orbit}\quad \SC{1646}{§6, index}。}
+
+
+\topic{density}{ARITHMETIC DATA}{为什么短 characters 的缺失迫使 D stable}
+为什么没有短的 annihilating characters 会强迫一个无限层的 stability 结论？没有短 character 意味着在足够粗的分辨率下，$\Delta$ 看起来已遍布 $D$。如果某个 $g$ 能把 $D$ 推到外面，就会有一个方向在原处完全不可见，搬运后却突然可见。我们专门用一个 size 测量去寻找这种跳变。
+
+先记住下一节会严格定义的两个端点。cold 的 size 是零，hot 则读完所有 digits。对于一个从 hot 出发的 surjective arrow，接收对象也必须 hot。直观上，若已决定保留所有输入，且输出 map 是满的，就不允许再遗漏任何输出。
+
+假定 $D_{\Q_2}$ 不 stable。设 $t$ 为 $D[2^t]$ 仍被全体 $\Gamma$ 保持的最后一层，选 $g$ 在下一层破坏它。可设 $t=O(\log k)$，若 $t\geqslant m$，按 M §6 把 scale 重取为 $2^t$、$\Delta$ 重取为 $D[2^t]$。这正是 coarse sheet 的用途。
+
+\lead{只看失稳后的少数 digits}记 $r_Y=\operatorname{rank}Y$，取 $\tau<1/(4r_Y^2)$，$N=\lfloor k^{a_0}\rfloor$，$s=\lceil\tau\log_2N\rceil$，$R'=D[2^{t+s}]$。因前 $t$ 层固定，$R'$ 的 orbit 大小至多 $2^{r_Y^2s}$。因为只有末尾 $s$ 个 digits 未固定，至多要选择一个 $r_Y$ 阶矩阵的这些 digits。第 05 节的 coarse returns 给出 height-to-mass 比值 $\leqslant N^{r_Y^2\tau+o(1)}$，所以换到 scale $N$ 后可用 $\alpha=1/2$ 比较 $R'$ 与 $gR'$ 两个 packets。
+
+取足够长的 band，左端 $-B$ 落在 cold 区深处，总长度为 $h_0$ 个 digits。令 $X=L_H(Y)$，$\pi$ 为模 $\Delta$ 的 quotient。测试
+\[
+ R'\xrightarrow{\ \pi\ }Y[2^{h_0}]/\Delta
+ \quad\text{是否给出}\quad \high_{R'}\longrightarrow \pi_!X .
+\]
+记 $Z=\pi_!X$。问题等价于 $\sz(Z\vee(\pi|_{R'})_!\high)=\sz Z$，因为 size 在 order 下严格递增。$\Delta$ stable，故这是一对可由 M 5.5 同时比较的 sizes。在第二处须把 $R'$ 换成 $gR'$。
+
+\lead{原 packet 通过}赋予 $D$ 统一的上界 weight $w$，两个 flags 均集中在零。这样 inclusion 给出 arrow。只需说明 $D[2^{h_0}]/\Delta$ 上的 residue 是 hot。它的 labels 在 $G=\Delta^\perp$ 中，非零者的 periodic sup norm 大于 $k^\epsilon$。而读高位的每个 box 边长为
+\[
+ L=N^{B+w/2+o(1)}<k^{\epsilon/2}
+\]
+（固定 $B$ 后取 $a_0$ 足够小）。在 label group 模 $G$ 选 maximal $L$-separated net，按最近点分簇，逐簇选半径 $L$ 内的 lifts。改读簇与完整的 $G$ 坐标。新旧 cells 大小均为 $\asymp L^{2\dim D}$，每个新 cell 只遇到有界个旧 cells，故双向 conditional entropy 均为 $O(1)$。读数的距离为 $O(1/\sqrt{\log N})$，取 residue 后仍趋零。新读数在 $G$ 上正是 hot。原测试从 $R'$ 先映到这个 hot quotient，再通过 inclusion 给出的 arrow 进入 $\pi_!X$。第一步允许任意 map，第二步在模掉相同的 $\Delta$ 后仍有效，故原测试通过。这里用的是 A 的 entropy bound，若两种读数对应的 partitions 为 $P,P'$，则
+\[
+ d\leqslant\frac{\sqrt{H(P\mid P')}+\sqrt{H(P'\mid P)}}{\sqrt{\log N}} .
+\]
+
+\lead{在 $gR'$ 处失败}从 $D$ 到其 quotient 的 block 中选 valuation 恰为 $t$ 的 row。相应 functional 杀掉 $D$，把 $gR'$ 映满 $2^s$-torsion。给目标 weight 零、两 flags 足够高的 index。若测试通过，最左宽度 $\tau$ 的 residue 就须为 hot，size 为 $2\tau$。该处实际为 cold，size 为零。之所以是最左端，是因为 wire 上的 $2^s$-torsion 对偶于 label 上保留最低 $s$ 个 digits 的 quotient。矩阵中 valuation 为 $t$ 的 entry 刚好吞掉 $t$ 个 digits，剩余 $s$ 个正是这段。于是两个 packets 的相同测试得出相反结果，违反 M 5.5。
+
+这个论证只在 $Y$ 的 Hodge flag 上调用 simultaneous comparison。M 先独立建立该 comparison，才用它证明 orbit estimate，最后回头把两者一起用在 jet flag 上。因此第 06–07 节没有循环调用第 03 节的结论。
+\source{\MO{2772}{Lemma 6.2}\quad \MO{2839}{two packets}\quad \MO{2889}{cold}\quad \MO{2906}{hot}。只用 M 5.5 的 Hodge 情形。}
+
+
+
+\topic{flags}{FLAG STATES}{怎样把一个 flag 变成可以测量的 state}
+第 02 节借用了一个把 $F$ 和 $G$ 变成 $X$ 的构造。为什么要费力扩大对象的范围？考虑 $\C^2$ 中由 $(1,\xi)$ 张成的线，$\xi$ 是某个 period。若 $\xi$ 没有指定的 $2$-adic realization，就没有“把这条线模 $2^l$”的自然操作。即使只看 $\dim F^j$，也分不清它和某一条 row 的相对位置。我们需要一种同时做得到两件事的表示方式。
+
+一方面，改变 complex flag 应当以可估计的方式改变这个表示。另一方面，row、subgroup、quotient 等测试必须能用 finite abelian groups 上的运算指定。M 将这两种工作分开。先在一个 metric space 中容纳连续的几何信息，然后只允许有限的 label operations 跨 embeddings 搬运。下面从最小的算例开始构造理解这个空间所需的概念。
+
+\apart{metric}{为什么 log volume 之外还需要 distance}
+设一个线性模型有两个同样大的 blocks。对第一个 block 的 norm scale 加 $b$，对第二个减 $b$，这里 shift 的单位是 logarithm。总 log volume 的变化为零。但比如取 $b$ 很大，这两个方向的相对尺度已经相差极远。只比较一个总数，无法控制先限制到某一方向再作测量的误差。
+
+A 的 §B 用 linear presentation 描述一组允许的输出。它由输入、要满足的 linear equations 和最后的 output map 组成。取两个独立输入并把结果相加给出 join，要求两个结果相同给出 meet。记每个输出维数上的 normalized log volume 为 $v$。在普通矩阵模型里，它可看成平均 $\log$ singular value 乘以一个尺度常数。严格定义要用第 15–16 节的 local functional。此处只借用它的 valuation 和 shift 公式。
+
+给两个 presentations $A,C$，把 $C$ 按实数 $s$ 向下移动再加入 $A$，测量增量
+\[
+ F_{AC}(s)=v(A\vee C[-s])-v(A).
+\]
+若 $C=A[b]$，答案就是 $(b-s)_+=\max(b-s,0)$。若两块分别移动 $b$、$-b$，取 $b>0$，则
+\[
+ F_{AC}(s)=\tfrac12(b-s)_++\tfrac12(-b-s)_+.
+\]
+因此 $F_{AC}(0)=b/2$，已经能识别前面抵消掉的变化。
+
+\begin{center}
+\begin{tikzpicture}[x=1.7cm,y=1.0cm,>=Stealth,font=\small]
+\draw[->,slate] (-2.25,0)--(2.45,0) node[right] {$s$};
+\draw[->,slate] (0,-.1)--(0,2.6) node[above] {$F_{AC}(s)$};
+\draw[densely dashed,slate] (-1,0)--(-1,1)--(0,1);
+\draw[densely dashed,slate] (-1,1)--(0,0);
+\draw[line width=1.3pt,ocean] (-2.1,2.1)--(-1,1)--(1,0)--(2.15,0);
+\foreach \xx/\txt in {-1/-b,0/0,1/b}{\draw (\xx,.05)--(\xx,-.05) node[below] {$\txt$};}
+\fill[copper] (0,.5) circle(1.8pt) node[above right] {$b/2$};
+\node[anchor=west,slate] at (.45,1.9) {slope $-1,\ -1/2,\ 0$};
+\end{tikzpicture}
+\par{\footnotesize\color{slate}两个拐点给出相对移动的大小，斜率的两次跳跃各给出一半的权重。}
+\end{center}
+
+A §B3 证明对 bounded presentations，这个函数总是 decreasing、convex，斜率在 $[-1,0]$ 中。于是 $-F'_{AC,+}(s)$ 是一个 probability law 的右尾。若 $\xi_{AC}$ 服从此 law，则
+\[
+ F_{AC}(s)=\E(\xi_{AC}-s)_+,\qquad
+ \E\xi_{AC}=v(C)-v(A),\qquad
+ d_{\rm raw}(A,C)^2=\E\xi_{AC}^2 .
+\]
+两块的例子中 $\xi_{AC}$ 以相同概率取 $\pm b$。这就解释了为何平均值是零，而 distance 为 $b$。第 14 节将反向使用这件事，从一系列 volume comparisons 恢复 distance。
+
+\sublead{为什么是 $\mathrm{CAT}(0)$}
+原文将这些 presentations 作 metric completion，并在合适的 centered subspaces 上证明 nonpositive curvature。本文用到的 $\mathrm{CAT}(0)$ 性质可由下面这一条 squared-distance inequality 来理解。记 $[x,y]_t$ 为从 $x$ 到 $y$ 的 geodesic 上走过 $t$ 比例的点。对任意 $z$，
+\[
+ d(z,[x,y]_t)^2\leqslant
+ (1-t)d(z,x)^2+t\,d(z,y)^2-t(1-t)d(x,y)^2.
+\]
+在 Hilbert space 中展开平方恰好取等号。这里允许左边更小。它保证 geodesic 唯一，闭 convex subset 有唯一 nearest point。若 $p$ 是 $z$ 在该集合的投影，$y$ 也在集合中，将上式用于 $[p,y]_t$，用 $d(z,p)\leqslant d(z,[p,y]_t)$，再令 $t\downarrow0$，便得
+\[
+ d(z,p)^2+d(p,y)^2\leqslant d(z,y)^2.
+\]
+稍后正靠这条 projection inequality 从非分裂的对象取出 quotient 和 kernel 两份数据。第 12 节还会直接使用 geodesic 的负项控制恢复误差。一般的 convexity 不能代替这两次计算。
+
+\source{\AD{2143}{§B2, presentations}\quad \AD{2347}{§B3, metric}\quad \AD{2407}{two blocks}\quad \AD{7500}{§D1, register spaces}。}
+
+\apart{stabilization}{stabilization 保持了什么，增加了什么}
+需要分清原文中三个容易混用的词。一个 \emph{label} 是一个可能值，比如 $\Z/2^l\Z$ 的一个元素。用所有值作 basis 索引得到一个 \emph{register}。为此 register 指定一点几何数据，就有一个 \emph{state}。同一个 register 可以有很多 states。一个 permutation of labels 作用在整个空间上，是否固定某个 state 是有内容的问题。
+
+设 alphabet 为有限集合 $X$，$|X|$ 是 $2$ 的幂。先取 $B$ 次独立重复，以 $X^B$ 为 basis 索引，维数为 $|X|^B$。A 的 §B 用这些越来越大的 registers 构造极限空间，称为 cloud。这里 $B$ 是 block length。不要把它与表示一个 mode window 中 samples 个数的 $m$ 混用。在 cloud 中已经能用一个连续实参数表示同一坐标的不同读取强度。
+
+\lead{为什么还要再扩大}假设 labels 已写成 $X_1\times X_2$，给定的 state 未必形如 $x_1\otimes x_2$。把它复制一份，单独对换两个 $X_1$ 而保持两个 $X_2$ 不动。若原来就是 product，这次 swap 固定它。反过来，要把 swap 的小位移转成到 product 的小距离，需要在同一空间里不断加入副本、重排、平均和投影。A §D1 中的 stabilization 就是为此准备的。
+
+\lead{Auxiliary registers}在 origin 上添入额外的空间，并允许对同型副本重排。只保留不依赖于额外副本编号的对象。这样两个构造可以使用互不相交的辅助坐标，而且嵌入不改变原来的 distance。
+
+\lead{Replicas}在第 $n_{\rm rep}=2^j$ 层，把每个 register 替换成 $n_{\rm rep}$ 份，并将 squared distance 除以 $n_{\rm rep}$。若将一对 states 都加倍，product metric 使原 squared distance 乘 $2$，分母也乘 $2$。故 $x\mapsto x\otimes x$ 是 isometric embedding。沿这些 embeddings 取 union 再完成，得到所有固定层的 operations 可以共存的空间。这里加倍的是整个 register，在此之前 $B$ 已经用于形成 cloud。
+
+\lead{Spectators}还要能加入处于给定状态的额外 registers。例如有时需要一份已知的 hot label，而非一个空坐标。原文在扩大空间中要求对等同 spectators 的有限重排不变。这样进行交换和投影后，得到的结果不依赖哪一份额外 register 曾被使用。
+
+这些操作在每个固定 $k$ 下进行。只在构造完这些空间后，才让 $k$ 趋于无穷测量 order。把两个极限混为一谈，会把第 18 节的 simultaneous selection 错当成一次普通的逐项抽取。
+
+\apart{anchors}{anchor 把“读多少”变成一条有单位的直线}
+读一个 $|X|$ 元 alphabet 的全部内容，应该比读一个二元 alphabet 多 $\log_2|X|$ 倍的信息。如何在上述 metric space 中实现这个标度？A §B6 构造的 shared-label template $R(b,t)$ 把同一 label 放在几个位置，最简单的原型是 $\sum_x e_x\otimes e_x\otimes e_x$。$b,t$ 是两端的 temperature 参数。这里 temperature 是衡量方向位置的实数参数。
+
+保持底端不动，让顶端从 $ks$ 移到 $kt$。取 $\mathcal L_X=\log|X|$。template theorem 给出的 raw squared distance 为
+\[
+ \frac{\mathcal L_X}{2}(kt-ks)^2,\qquad
+ \frac1B\log |X|^B=\mathcal L_X .
+\]
+以 $R(-M_0,0)$ 为基点，令 $M_0\to\infty$，便让顶端在任意固定实数处都可用。在 A §D2 的单位中，还要乘上 $2/k^2$。于是整条 \emph{anchor line} 满足
+\[
+ c_t=\lim_{M_0\to\infty}R(-M_0,kt),\qquad
+ d_{\rm reg}(c_s,c_t)^2=\mathcal L_X(t-s)^2 .
+\]
+这里的极限是 pointed limit。每个 label permutation 都固定这条线。它提供一个不预先偏爱任何 label 的刻度。
+
+\lead{从整条线到部分读数}若 $X=U\times V$，只把 $U$ 放在 $c_t$，而把 $V$ 放在 $c_0$，所得 ray 记为 $r_U(t)$。它只关心哪些 labels 有相同的 $U$ 值。比如把 $V$ 的坐标改为 $V+\psi(U)$，每个 $U$ 内的 labels 仅作重排，这条 reading ray 不变。
+
+均匀取样时，若 $U$ 是等大小的划分，Shannon entropy $H_{\rm Sh}(U)=\log|U|$。一般 statistic 的 reading 可通过在长 blocks 上近似均匀化来构造，speed 的平方仍为 $H_{\rm Sh}(U)$。对任意 state $x$，沿着这条 ray 看它离越来越远的点有多远，定义
+\[
+ h_x(U)=\lim_{t\to\infty}
+ \frac{d_{\rm reg}(x,r_U(t))^2-t^2 H_{\rm Sh}(U)}{2t}.
+\]
+这就是按 speed 缩放后的 Busemann function。在 Euclidean 模型，$r_U(t)=tv$ 时，展开平方后只剩 $-\langle x,v\rangle$。上式从距离恢复 state 在读数方向上的坐标。原文也称 $h_x(U)$ 为 entropy。它可以为负，和通常非负的 $H_{\rm Sh}(U)$ 必须分清。在 $c_b$ 上直接有 $h_{c_b}(U)=-bH_{\rm Sh}(U)$。
+
+\lead{从 length 到 size}在整条 anchor 的 parallel set 上取 $\ell(x)=-h_x(X)$。这里的 parallel set 是所有与 anchor 平行的完整 geodesic lines 的并。它保证可以把读数整体平移再移回来。$\ell(c_b)=b\log|X|$，product 上的 $\ell$ 相加。M 选定
+\[
+ l_0=\tfrac14,\qquad u_0=\tfrac34,\qquad T=u_0-l_0=\tfrac12 ,
+ \qquad r=\log k.
+\]
+$c_{l_0}$ 是 cold，$c_{u_0}$ 是 hot。将 cold 作为零点，把完全加热一段 digits 的 length 除以 $T$ 和 $r$，得到
+\[
+ \sz x=\lim\frac{\ell(x)-l_0\log|X|}{rT},
+ \qquad d_{\rm sig}=\frac{d_{\rm reg}}{T\sqrt r}.
+\]
+后一式用来理解 limiting distance，原文称这两个标度为 signal units。符号 $l_0$ 的下标是零，它表示固定的 cold temperature，和函数 $\ell(x)$ 无关。
+
+\point{例如 $X=(\mathbf F_2)^m$，只读前 $j$ 位。其余 $m-j$ 位保持 cold，则 $\ell=u_0j\log2+l_0(m-j)\log2$。归一化后只剩 $j\log2/r$。于是 $j\sim a\log_2 k$ 的一段贡献 $a$，改变固定个数的边界 digits 不影响极限。}
+
+\source{\AD{3031}{§B6, template}\quad \AD{7500}{stabilization}\quad \AD{7561}{replicas}\quad \AD{7669}{anchors}\quad \AD{7822}{entropy}\quad \MO{1982}{units}。}
+
+\apart{shears}{shear 为什么能检验包含关系}
+设 $f:A\to B$ 是 finite abelian groups 的 homomorphism。若要判断 $f(A')\subseteq B'$，可以把它写成一个关于 permutation 的命题，
+\[
+ (a,b)\longmapsto(a,b+f(a))
+ \quad\text{保持 }A'\oplus B'
+ \quad\Longleftrightarrow\quad f(A')\subseteq B'.
+\]
+从左往右只要代 $b=0$。反向再对 $-f$ 用同样的包含，就得到整体保持。把 inclusion 换成 permutation invariance 的好处是，前者只对 subgroups 有直接意义，后者可以原样用在 metric space 上。
+
+\lead{wire 与 label 为何反向}M 的 wire 用 $A,B$，其 labels 是 character groups $A^\vee,B^\vee$。对 $\xi\in A^\vee,\upsilon\in B^\vee$，pullback by the inverse 给
+\[
+ \xi(a)+\upsilon(b-f(a))=(\xi-f^{\mathsf t}\upsilon)(a)+\upsilon(b).
+\]
+所以实际在 labels 上执行的 shear 是 $(\xi,\upsilon)\mapsto(\xi-f^{\mathsf t}\upsilon,\upsilon)$。下文为了书写方便，暂把 \emph{label} 的控制变量叫 $U$、被改变的变量叫 $V$，对应 map 叫 $g$。那么 $U=\upsilon$，$V=\xi$，$g=f^{\mathsf t}$。从控制方向读箭头时要留意这次对调。
+
+\lead{怎样量化没有完全保持的程度}在 product state $z$ 上看两种 readings，定义 defect
+\[
+ e_g=h_z(V-gU)-h_z(V).
+\]
+变换 $(U,V)\mapsto(U,V-gU)$ 可逆，完整读数不变。product 上 entropy 相加，任意一对 readings 满足 subadditivity，于是
+\[
+ h_z(U)+h_z(V)=h_z(U,V)
+       =h_z(U,V-gU)\leqslant h_z(U)+h_z(V-gU).
+\]
+所以 $e_g\geqslant0$。若 shear 固定 $z$，显然 $e_g=0$。反方向要求控制几何位移。为此要规定一个 state 不能比 cold 更冷，也不能比 hot 更热。
+
+\lead{caps 的操作性含义}lower cap $l$ 表示把当前 label 加进一个新鲜的 $c_l$ label 会保持 product。upper cap $u$ 表示把新鲜 $c_u$ label 加进当前 label 会保持 product。这里调用 template 的 control rule，即 hotter anchor 可以控制对 colder anchor 的加法。把两个操作写出来，同时规定了输入端和输出端，避免了只用一个数 $\ell$ 判断冷热的歧义。
+
+\sublead{推导 shear displacement 的上界}
+假设两份 states 具有同一对 caps $[l,u]$，记 $b=u-l$。先把被加的 target 降低 $b$。它的 upper cap 现在与 source 的 lower cap 都是 $l$。通过同一个 $c_l$ 中介，两个 control rules 合起来说明调整后的 product $z_0$ 被 shear 固定。从 $z_0$ 沿读取 $V$ 的 ray $\gamma$ 走时间 $b$ 回到 $z=\gamma(b)$，记 $L_V=H_{\rm Sh}(V)$。
+
+令 $z'$ 为 $z$ 被 shear 后的状态。shear 是 isometry 且固定 $z_0$，所以 $d(z',z_0)^2=b^2L_V$。从 $\mathrm{CAT}(0)$ inequality 沿 ray 令远端趋于无穷，有
+\[
+ d(z',\gamma(b))^2\leqslant d(z',z_0)^2+b^2L_V
+                  +2b\bigl(h_{z'}(V)-h_{z_0}(V)\bigr).
+\]
+沿 ray，$h_z(V)-h_{z_0}(V)=-bL_V$。而 $h_{z'}(V)-h_z(V)=e_g$。代入可看到两个正的平方项完全消掉，
+\[
+ d_{\rm disp}^2\leqslant b^2L_V+b^2L_V+2b(e_g-bL_V)=2b\,e_g .
+\]
+这就是 A 的 Proposition D.6。由 Busemann function 的 Lipschitz bound，反向还有 $e_g\leqslant\sqrt{L_V}\,d_{\rm disp}$。在有限宽的 band 上 $L_V=O(r)$，故 $e_g=o(r)$ 与 $d_{\rm disp}=o(\sqrt r)$ 等价。
+
+\lead{从近似相等到 order}将满足 caps 和 $\pm1$ 两个 self-arrow 条件的序列作为 objects。$f:x\to y$ 表示上面的 inverse transpose shear 在 signal units 中位移为零。令 $x\leqslant y$ 当且仅当 wire identity 是 arrow。相互可达的 objects 在 limiting distance 下相同。A §D7 证明这是一个 modular lattice，size 在其上严格递增，而且
+\[
+ \sz(x\vee y)+\sz(x\wedge y)=\sz x+\sz y .
+\]
+现在第 07 节的测试已有解释。如果 $Z\vee P$ 与 $Z$ 的 size 相等，因 $Z\leqslant Z\vee P$，严格递增迫使两者相等，故 $P\leqslant Z$。这正是把一个 arrow condition 转换成两次数值测量的步骤。
+
+\source{\AD{7883}{defect}\quad \AD{7931}{caps}\quad \AD{7999}{Prop. D.6}\quad \AD{8287}{order}\quad \MO{2035}{wire convention}。}
+
+\apart{grading}{怎样切出一段 digits 而不依赖 representatives}
+一个 group extension
+\[
+ 0\longrightarrow K\longrightarrow X\longrightarrow Q\longrightarrow0
+\]
+可以在集合层次选 section，把 $X$ 写成 $Q\times K$。例如 $\Z/4\Z$ 的奇数类可以选 $1$ 或 $3$ 为代表。两种坐标只差一个由 $Q$ 控制的 $K$-translation。对任意 state 直接投影到 split product，答案可能随这个选择改变。
+
+A §D6 的方法是先加强读取 $Q$ 的方向。当 $Q$ 已足够强时，由它控制的这类 translation 就不会留下影响。最后要把额外加的 reading time 原样扣回。令 $F_s$ 为沿 $Q$ reading 的 flow。它在整个空间上 nonexpansive，在 split products 上只平移 $Q$ 坐标，因而在这个子空间上等距。投影 $F_sx$ 到 split products，再将 $Q$ 分量平移回 $s$ 之前，所得记为 $p_s$。
+
+固定一个 split point $p$，记 $\Psi_s(p)=d(F_sx,F_sp)^2$。设 $m_s=\Psi_s(p_s)$。由于 flow 收缩距离，对固定 $p$ 有 $\Psi_t(p)\leqslant\Psi_s(p)$（$t\geqslant s$），故 $m_s$ 单调下降且非负。用本节开始证明的 projection inequality，
+\[
+ d(p_s,p_t)^2\leqslant\Psi_t(p_s)-m_t\leqslant m_s-m_t .
+\]
+因此 $p_s$ 是 Cauchy family，收敛到一对 graded states $x_Q\otimes x_K$。由 A 的 grading theorem，在 caps 条件下它们与最初选用的 section 无关，而且
+\[
+ \ell(x_Q)=-h_x(Q),\qquad \ell(x_K)=\ell(x)+h_x(Q).
+\]
+这两项相加恰为 $\ell(x)$。第 02 节把整条 band 的 size 拆成短段之和，以及第 11 节把 quotient length 写成距离的极限，都来自这个计算。
+
+\lead{pushforward 是哪一种 residue}从 $A$ 到 $B$ 的 map $f$ 未必 surjective。将它扩成 $[f,1]:A\oplus B\to B$，在新增的 $B$ 上放 cold。取这个 surjection 的 wire quotient residue 就得到 $f_!x$。要验证 $f_!x\leqslant y$，新增项只要求从 cold 到 $y$ 有 arrow，总是成立，故
+\[
+                    f_!x\leqslant y\quad\Longleftrightarrow\quad f:x\to y .
+\]
+这使 $f_!x$ 成为容纳 $x$ 的像的最小目标。另一方面，对一个 surjection，损失正是 kernel residue 的 size，最多是 kernel 上 hot 的 size。对 injection 不损失。分解任意 $f$ 便回到第 02 节的 kernel estimate。
+
+\source{\AD{8130}{§D6, grading}\quad \AD{8196}{Thm. D.9}\quad \MO{2111}{pushforward}\quad \MO{2145}{Lemma 5.1}。}
+
+\apart{split}{怎样从同一个 Hodge grid 分出 active 和 dormant}
+至此已有测量空间、order、quotient 和 arrow，还缺将 complex flag 放进去的办法。一个直接的障碍是，任意 complex change of basis 没有模 $2^l$ 的天然含义。A §E 将 binary digits 向两端延伸，得到允许 complex matrices 作用的空间，称为 pad。取有限 band 时用前面的 residue。原文用 localization 证明远处补入的 cold 与 hot digits 不影响所需精度的读数。Galois comparison 只接触最终有限的 bands。
+
+另一个障碍来自两种不同的 frames。Hodge flag 在恰当的 weight coordinates 中需要条件数只有 subpower 大小。为了产生 jet filtration，要沿参数 $s$ 变形再 specialize。若两个子空间在 $s=0$ 接近重合，一组同时适配的 basis 可能含 $1/s$。在 $|s|=t=e^{-k^\beta}$ 上，逆矩阵因而可有 $t^{-1}$ 大小。问题变成，读数中哪一部分能够容忍任意固定次幂的这种放大？
+
+\lead{Hodge grid 提供刻度}A 的 Theorem G.9 给出一组 $W_{ij}$，$-N\leqslant i,j\leqslant N$。在 conventional Hodge decomposition 中，一个 type $(i,j)$ 的 complex direction 可放在节点 $W_{ij}$。两个 indices 分别追踪 flag 和 conjugate flag。节点的 meet、join 按两个坐标分别取 min、max，conjugation 交换两坐标，每一步的 length 在 signal units 中增加 $1$。关于这些节点的存在及小能量性质，本文调用该定理。下面从这些性质推导如何分离两种尺度。
+
+把最小和最大节点记为 $A_-,B_+$。对 $x$ 在其间令 $|x|$ 为它相对于 $A_-$ 的 length。标量 $0<u\leqslant1$ 的作用满足 $ux\leqslant x$。把
+\[
+ I_u=A_-\vee uB_+,\qquad K_u=u^{-1}A_-\wedge B_+
+\]
+看成“乘 $u$ 再忽略低于 $A_-$ 的部分”的 image 与 kernel。具体而言，$ux\wedge A_-=u(x\wedge K_u)$。对 $A_-,ux$ 用 valuation，结合共同 scaling 保持 length differences，得到
+\[
+             |A_-\vee ux|=|x|-|x\wedge K_u|.
+\]
+这就是这一格中的 rank-nullity 公式。
+
+\lead{为什么能假设乘两遍与乘一遍效果相同}先对固定的 $b$ 取极限，考察 $b\mapsto |I_{\exp(-k^b)}|$。它单调，因此只有可数个 discontinuities。在所有正在使用的 grids 上避开这些点，令 $\beta$ 趋于共同的 continuity point $\beta_*$。因
+\[
+ t^c=\exp(-k^{\beta+\log c/\log k})\qquad(c>0\text{ 固定}),
+\]
+任取 $\beta_*$ 左右两个固定 exponents 即可夹住。先取极限，再让这两个界趋向 $\beta_*$，得到 $I_{t^c}$ 与 $I_t$ 的 length 相同。两者可比，由严格递增即知它们相等。rank-nullity 对 $B_+$ 给出 $K_{t^c}=K_t$。
+
+\lead{从稳定性推出分解}简写 $I=I_t,K=K_t$。有 $A_-\vee tI=I$，代入 rank-nullity 即得 $I\wedge K=A_-$。置 $x_a=x\wedge I$、$x_d=x\wedge K$。因 $A_-\vee tx\leqslant x_a$，
+\[
+ |x|=|A_-\vee tx|+|x_d|
+ \leqslant |x_a|+|x_d|=|x_a\vee x_d|\leqslant |x|.
+\]
+每一步都必须取等号，所以
+\[
+ x=x_a\vee x_d,\qquad x_a=A_-\vee t^cx\quad(c>0).
+\]
+这给 active 一个切实的含义。经过任意固定幂次的收缩，仍留在 $A_-$ 以上的恰是 $x_a$。dormant 部分 $x_d$ 经同一操作全部退到 $A_-$。这也解释了为什么只能把出现 meromorphic poles 的变形交给前一部分。
+
+\lead{把数值读回来}下一节证明每一步中 active 贡献同一个 $\eta$，余下 $1-\eta$ 属于 dormant。给 active 部分放 $F$ 及其 conjugate，给 dormant 部分放 $G$ 及其 conjugate。两个方向分别相加，于是 active index 每升一阶贡献 $2\eta$，dormant index 每升一阶贡献 $2(1-\eta)$。这里用到 M §9 对两种 frame 下的构造独立性的证明，无须预先选定一组同时适配两个 flags 的 basis。
+
+若 weight 为 $m$，该 basis vector 的尺度按 $k^{-m/2}$ 调整。两份 real coordinates 的 marker 都从位置 $m/2$ 向右读到 $R$，基准贡献 $2(R-m/2)=2R-m$。在包含所有过渡区的 band 上累加，终于得到第 03 节的原始公式
+\[
+ \boxed{\sz L(V,F;G)=2R\dim V-\wt(V)+2\eta h(F)+2(1-\eta)h(G).}
+\]
+如果 $\eta=0$，这个量会完全忘掉 $F$。甚至若 $\eta$ 仅仅随着 $n$ 增大而越来越小，最后除以 $\eta$ 时仍会失去统一性。这是接下来需要单独证明正下界的原因。
+
+\source{\MO{2259}{pad}\quad \AD{13206}{Thm. G.9}\quad \MO{5135}{rank formula}\quad \MO{5186}{Lemma 9.1}\quad \MO{5503}{two flags}\quad \MO{2314}{Thm. 5.2}。}
+
+
+\topic{activation}{FLAG STATES}{为什么极小的 shear 仍能被检测到}
+第 08 节把每条边的单位增量拆成两部分。若每条边都能只剩下很少的 active length，那么一个很长的 jet flag 仍可能只带来很小的 size 增量。这里有两个逻辑上独立的问题。其一，各条边为什么得到同一个比例？其二，这个比例为什么不会随整个 grid 的范围增大而消失？
+
+\apart{grid-inc}{沿 grid 移动一条边}
+在上节的 order 中记 $D(z,x)=|x\vee z|-|x|$。这是加入 $z$ 后的 length 增量，也是相应方向的 normalized defect。若 $x\leqslant y$，则 $x\vee ty=x\vee y_a$。由 active 和 dormant 的 product decomposition，后者的两个坐标为 $(y_a,x_d)$。所以
+\[
+                D(ty,x)=|y_a|-|x_a|.
+\]
+这一步将测量一条边的 active 部分变成一次可以插入标量 $t$ 的 defect test。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,x=2.45cm,y=1.33cm]
+\foreach \i in {0,1,2}{\draw[ink!25] (\i,0)--(\i,1);}
+\foreach \j in {0,1}{\draw[ink!25] (0,\j)--(2,\j);}
+\draw[very thick,->,ocean] (0,1)--node[above] {$a$}(1,1);
+\draw[very thick,->,ocean] (1,0)--node[below] {$b$}(2,0);
+\draw[very thick,->,copper] (1,1)--node[above] {$c$}(2,1);
+\draw[dashed,thick,->,slate] (0,1)--(1,0);
+\draw[dashed,thick,->,slate] (1,1)--(2,0);
+\foreach \i in {0,1,2}{\foreach \j in {0,1}{\fill[ink](\i,\j) circle(1.6pt);}}
+\node[above left] at (0,1) {$x$};\node[above] at (1,1) {$y$};
+\node[below left] at (1,0) {$x'$};\node[below right] at (2,0) {$y'$};
+\node[right,align=left,text=slate] at (2.3,.5) {$a=b$ \quad sweep\\[4pt]$b=c$ \quad valuation};
+\end{tikzpicture}
+\par{\footnotesize\color{slate}图中的 $a,b,c$ 都是 active length 的增量。虚线表示同时移动两个端点。}
+\end{center}
+
+先在右边的方格上用 valuation。左上与右下节点的 meet 是左下，join 是右上。active projection 保持这两个运算，因此上边与下边的差相等，即 $b=c$。这只能比较上下两行的对应边。若只有这一条恒等式，不同列的增量仍可以不同。
+
+比较 $a,b$ 要沿 $(1,-1)$ 移动。A 的 Theorem G.4 与 Corollary G.5 比较两对相邻节点在这次移动前后的 defect。代入的两对是 $(ty,ty')$ 和 $(x,x')$。需要的小量是每对沿两个特定 tangent directions 变化的 elliptic energy $o(r/k)$，以及同一对内的距离 $o(r)$。A 的 Theorem G.9 给出前者和 orbit speed 的界，后者由 grid 的有界增量给出 $O(\sqrt r)$。对第一对同时乘 $t$ 是 isometry，且 $\log(1/t)=O(k)$ 仍在允许的 localization 尺度内。故在 signal units 中
+\[
+              D(ty,x)=D(ty',x').
+\]
+这里没有假设 $ty$ 已经接近 $x$，那正是要检测的量。由 $a=b=c$，横向增量处处相同，边界处先平移到有相邻方格的行。因为 $t$ 是实数，conjugation 保持 active projection 且对换两个 indices，故纵向也得到同一个 $\eta\in[0,1]$。
+
+\apart{one-square}{为什么一个固定方格足以控制任意高的 jets}
+用 $m_{\rm real}$ 表示 real marker，它在位置零以下保留 cold、以上保留 hot 的 digits，按极限的等价关系理解。real activation $\RR$ 是 A §F 构造的另一状态。A 的 Theorem F.14 表明它比 marker 多出一单位 signal length，这个差异能在紧挨阈值下方的约 $\log_2 k$ 个 digits 上读出。它还有适合 shear 测试的相位性质，不能只凭 length 给它下定义。
+
+第一个方格的两个对角顶点是 $W_{00}=m_{\rm real}^{\otimes2}$ 和 $W_{11}=\RR^{\otimes2}$。沿边走两步，再用 product 的 additivity，
+\[
+ 2\eta=D(tW_{11},W_{00})=2D(t\RR,m_{\rm real}).
+\]
+考虑在 $m_{\rm real}\otimes\RR$ 上把 $t$ 倍 marker label 加到 activation label 的 shear。将 activation wire 作 scaling 就把它化为 $m_{\rm real}\otimes t\RR$ 上的 unit shear。第 08 节已算出 $d_{\rm disp}^2\leqslant2T e_g$。将 squared distance 除以 $rT^2$、defect 除以 $rT$，得
+\[
+            \frac{d_{\rm disp}^2}{rT^2}\leqslant 2D(t\RR,m_{\rm real})=2\eta .
+\]
+现在只差一个方向的估计。如果 $d_{\rm disp}$ 至少是 $c\sqrt r$，其中 $c$ 不依赖 grid，就有 $\eta\geqslant c^2/(2T^2)$。然而 $t=\exp(-k^\beta)$ 比 $k$ 的任何负幂都小。在哪个尺度还能检测它？
+
+\source{\MO{5226}{Lemma 9.2}\quad \AD{12561}{sweep}\quad \AD{12753}{Cor. G.5}\quad \AD{13206}{Thm. G.9}\quad \AD{11149}{Thm. F.14}\quad \MO{5305}{one square}。}
+
+\apart{small-shear}{把一个极小系数转化为可检测的 cyclic translation}
+下面展开 A 的 Proposition F.15。设 $\log(1/t)\leqslant k^{\beta_+}$，其中固定 $\beta_+<1$。反设存在一列合法数据使位移为 $o(\sqrt r)$。原文要先消去 integer part 和 rounding error，再把问题压缩到一个有限的 cyclic group。这里分别说明所需的输入及之后的定量推理。
+
+\lead{截取 digits 而保留足够多的信息}取 dyadic $K\asymp k^{(1-\beta_+)/2}$。将 fractional part 写成 $j/K+\epsilon$，$0\leqslant j<K$，$0\leqslant\epsilon<1/K$。在读取 integer part 的 step 上做 reflection $j\mapsto K-1-j$ 不改变 step。两次查询取差时，尾部 $\epsilon$ 抵消，首块贡献 $(2j-K+1)/K$。取相反的 half frequencies 并移去常数，得到针对 $tj/K$ 的测试。
+
+这次简化用到了 A §F 的 matched drift 估计和测试对 bounded carries 的稳定性。其作用可以逐项分清。原 marker 换为 step 只付有界位移，integer part 已被读取，因而由它控制的共同项可以消掉。有限种 carries 只有有界 entropy，rounding error 随 mesh 趋零。它们都不能把 $o(\sqrt r)$ 变成 $\sqrt r$ 量级。
+
+\lead{用参数 $q$ 统一相位}在一个额外的 Fourier register 上，让 $m'$ 遍历长度为 $O(K)$ 的对称 representatives，每个 residue 有两个对应值。考虑对 basis $(j,m')$ 乘以 $q^{jm'}$ 的 Laurent diagonal，记它的 displacement 为 $D_*(q)$。若 $|q-1|\leqslant t/(4K^2)$，则
+\[
+ |w|=\left|\frac{Km'\log q}{kt}\right|\ll 1/k,\qquad
+ \exp\bigl(k w\cdot tj/K\bigr)=q^{jm'}.
+\]
+因此全部这些 diagonals 都属于上述小位移测试允许的频率。若这个小圆上的 supremum 不小，逐个 $k$ 选择违反的频率就与测试冲突。A 的 holomorphic action 和 phase estimates 给出 $D_*$ 在 $\C^*$ 上 subharmonic，且
+\[
+ \sup_{|q-1|\leqslant t/(4K^2)}D_*(q)=o(\sqrt r),\qquad
+ D_*(q)\leqslant 2T\sqrt{\log K}+O(K^2/k)\,\bigl|\log|q|\bigr|.
+\]
+
+\lead{为什么小圆可以控制单位圆}右边的第一项已是 $\sqrt r$ 量级，直接代 $|q|=1$ 没有用。取小圆上的 supremum 为常数项，再加上下式的足够大正倍数，
+\[
+       U(q)=\frac{K^2}{k}\left(2\log\frac{8K^2|q-1|}{t}-\log|q|\right).
+\]
+它在小圆外且远离零时 harmonic，在小圆边界为正，向零和无穷都有 logarithmic growth。先固定 $k,K$，取足够小的内圆和足够大的外圆，让这两个边界上的比较也成立。用 maximum principle 后再把内圆缩到零、外圆推到无穷。单位圆上 $|q-1|\leqslant2$，因此付出的代价至多是
+\[
+ O\!\left(\frac{K^2}{k}\log\frac{16K^2}{t}\right)
+   = O\!\left(k^{-\beta_+}(\log k+k^{\beta_+})\right)=O(1).
+\]
+这解释了 $K$ 的选择。它足够小，使这项误差有界。同时 $\log K/r\to(1-\beta_+)/2$ 仍为正，截下来的部分仍有足够多的 bits。
+
+\lead{现在 Fourier inversion 带来矛盾}取 $q=\exp(2\pi i/K)$。对固定的 $j$，乘 $q^{jm'}$ 在 Fourier transform 后就是平移 $j$（方向取决于 convention）。A 的 cyclic crossing lemma 将额外的 Fourier register 上的小位移转为 hot classical label $U$ 上的小位移。其关键是把两边同时平移，沿一条 ray 从 cold 连续移动到 hot。位移在该 ray 上 convex 且向前有界，故不能增加。到 hot 端再消去原来的 Fourier 平移即可。
+
+此时 $j$ 是一块 cold label，$U$ 是独立的 hot label。由 $(j,U)\mapsto(j+U,U)$ 可逆与 subadditivity，
+\[
+ h(j)+h(U)=h(j,U)=h(j+U,U)\leqslant h(j+U)+h(U).
+\]
+由于位移为 $o(\sqrt r)$，$h$ 的 Lipschitz bound 为 $\sqrt{\log K}=O(\sqrt r)$，故 $h(j+U)=h(U)+o(r)$。代入先前的 anchor 计算，
+\[
+          -l_0\log K=h(j)\leqslant -u_0\log K+o(r).
+\]
+这就迫使 $T\log K=o(r)$，与 $\log K/r$ 的正极限冲突。至此不再可能有任意小的 normalized shear displacement。
+
+\point{如果下界依赖于 $n$ 或 thermal data 而不能统一，选取一列失败数据就会重现上面的矛盾。故 $c=c(\beta_+)>0$ 可以统一选取，$\eta_0=c^2/(2T^2)$ 可用于任意固定的 grid 范围。grid 越长，重复使用同一增量的次数越多，下界本身没有重新计算。}
+
+\source{\AD{11232}{Prop. F.15, p. 147}\quad \AD{10248}{matched drift}\quad \AD{10537}{phase estimates}\quad \AD{10675}{cyclic crossing}\quad \AD{10775}{entropy argument}。}
+
+
+\topic{generate}{SPECIALIZATION}{为什么 Hodge 数据能生成 jet filtration}
+到这里，给定一对 flags 的 size 公式已经有了，而且高阶消失一定会留下可以检测的增量。但这并不说明在两个不同 embeddings 中读到的数相等。接下来的任务是把这种测量写成一张可以先于 embeddings 选择的计算表。
+
+第 04 节构造的 $F$ 满足 transversality。它的每一步都来自指定的 vanishing test。可供 adelic comparison 使用的原始对象却是 Hodge data。M 的 Theorem 8.8 填补两者之间的缺口。以下说明证明中的 differential order 从哪里出现。
+
+\lead{构造的次序}设底部 function field 为 $K$，$A=K[[s]]$，$L=K((s))$。沿 algebraic arc 把变形后的 Hodge flag 通过 horizontal transport 拉回，再扩张到 $L$，称为 seed。先在 $L$ 上作 direct sums 和允许的 subquotients，再一次性取
+\[
+ \operatorname{sp}(F)^j=\im(F^j\cap V_A\longrightarrow V_A/sV_A).
+\]
+最后在中心再作 direct sums 和 subquotients。顺序不可忽略。例如取 $L(e_1+s e_2)$ 沿第二坐标投影。先投影再 specialize 得整条线，先 specialize 再投影却得到零。问题就在于，想使第二坐标等于 $1$，第一坐标就要等于 $s^{-1}$，它在中心没有值。先取 $F^j\cap V_A$，要求所有相关坐标都有中心值，便排除了这样的虚假解。
+
+\lead{对一个向量，什么是被迫出现的}令 $J_m(v)$ 为所有长度 $\leqslant m$ 的 base connection derivatives 作用在 $v$ 上所得的 $K$-span。关键等式是
+\[
+ \bigcap_{\substack{F\ {\rm generated}\\v\in F^i}}F^{i-m}=J_m(v).
+\]
+从右到左很直接。每求一次 covariant derivative，最多降低一步，$m$ 次不会越过 $i-m$。例如 $m=1$ 时任何这样的 $F^{i-1}$ 都必须包含 $v$ 与所有 $\nabla_jv$。从左到右的困难是要证明所有 tests 合起来没有额外强迫的方向。
+
+\lead{由向量条件得到 operator 条件}设 $w$ 落在左边的交中。想构造算子 $T$，在每一个相关测试上都只降低至多 $m$ 步，同时让 $T(v)\bmod s=w$。把各输入的输出 power series 的 coefficients 当作未知数，所有这些要求都是 linear equations。先取其中有限多个。把涉及的输入并在一个 direct sum 上，第一项放 $v$，把各个要测试的 maps 一同写成 joint graph。移位使输入条件在 $i$ 步，输出条件在 $i-m$ 步。
+
+对整个 joint graph 的 induced flag 先 specialize 再投影到第一项。所得 generated flag 在第 $i$ 步有 $v$，所以在 $i-m$ 步有 $w$。按投影的定义，它有一组同时满足所有条件的 lifts。刚才的例子说明为什么“整组先 specialize”不可省略。任意有限组 linear equations 至此有解。每一行只含有限多个未知数，故可在所有行的 span 上按右端指定一个 linear functional，延拓到全部形式变量的自由空间，就同时解出了所有未知数。
+
+\lead{一次 commutator 消去一步损失}让两条 Kummer paths 在 Tate 方向的输出相同，就得到 $x_1\log(1+u)=x_2\log(1+s)$。除以后一个 logarithm 得到 scalar graph $x_2=ax_1$，其中 $a=\log(1+u)/\log(1+s)$。取 $u=bs$ 得任意 residue $b$，取 $u=s^2$ 得 uniformizer。将一个 graph 和测试 $B$ 作 tensor product，其第 $j$ 步为
+\[
+ (B^j\oplus B^j)+\{(v,av):v\in B^{j-1}\}.
+\]
+若 $v\in B^h$，则 $(Tv,T(av))$ 在第 $h+1-m$ 步。第二项减去第一项的 $a$ 倍得 $[T,a]v\in B^{h+1-m}$。迭代后第 $m+1$ 次 commutator 必须升一步。这个计算与 differential operators 的定义吻合。例如 $[\nabla_j,a]v=(\partial_j a)v$，交换一次少一个微分符号。M §8 还要证明从可构造的 $a$ 推广到全部 $A$ 的 continuity，并用 moving sections 证明在这里满足所有测试的零阶部分只能是 scalar。只知道 commutator 消失并不足以排除一般的 matrix-valued operator。这是本段调用 M 的实质性输入。
+
+由此 $T$ 在所需对象上由长度至多 $m$ 的 connection words 线性组合给出。参数方向 $\nabla_s=\partial_s$ 杀掉 $v$ 的 constant lift，底部各 $\nabla_i$ 保持 constant series。再取中心，留下的正好属于 $J_m(v)$。
+
+有限维性把上面的交化为有限交。给目标 flag 的每个 adapted basis vector 造出相应的 $J_m$ 各步，再相加就恢复目标 flag。这是使用任意固定 $n$ 的依据。
+\source{\MO{4399}{generation rules}\quad \MO{4438}{Thm. 8.8}\quad \MO{4526}{scalar graphs}\quad \MO{4617}{differential order}\quad \MO{4714}{joint graph}\quad \MO{4782}{conclusion}。}
+
+
+
+\topic{specialize}{SPECIALIZATION}{先在圆周上制备，再在中心测量}
+M 的 Theorem 5.5 允许有限多项预先指定的 positive primitive（pp）运算，如 products、subquotients、沿 maps 取像及由此得到的 joins。运算数量有界，具体 finite labels 与 band cuts 可以随 $k$ 变。通过 algebraic fibers 给出同一指令后，各个 Betti basis 中的矩阵可以完全不同。
+
+以 $f_!x$ 为例，第 08 节把它写为先加一个 cold 坐标，再按 $[f,1]$ 取 quotient。若 $f$ 来自某个 finite fiber 中的 map，这张表在任何 embedding 都可以执行。数值能否相同却要另证。把“同一张表”直接当成“同一个答案”，恰好跳过了本讲义要解释的部分。
+
+\sublead{两条小圆周承担不同的任务}
+第一条参数 $w$ 描述 degeneration，在 $w=0$ 有 cusp。M 的种子对象来自一族在 cusp 附近的 polarized blocks。要提取 $V$，需在 tangential marking 中固定 $U_0\subset U_1$，要求 monodromy 保持这两个空间，在 $V=U_1/U_0$ 上作用平凡，而且它们是所需 points 上 limiting mixed Hodge structure 的 subobjects。Theorem 5.4 在这个条件下说明，从小的非零 $w$ 取 residue 就能一致地逼近 $V$ 的 Hodge state。保留所有 continuations 使任意路径选择都可用。
+
+第二个参数 $s$ 用于第 10 节的生成过程。现在需要的是让 $s$ 变化时的信息在 $s=0$ 留下来。第一个过程给出可在圆周上操作的起始对象，第二个过程需要从圆周恢复中心。
+
+\lead{第 10 节的两层运算如何实现}令 $S=k^\beta$，先在 $|s|=e^{-S}$、$|w|=e^{-Ck}$ 上用 cusp extraction 产生 deformed Hodge state。$s$ 控制 specialization，$w$ 控制 cusp。沿 $s$ 的 Hodge flag 改变 $O(e^{-S})$，可将 dormant slot 冻结在中心。active slot 保留变形，且允许固定阶的 meromorphic poles。Laurent 阶段的操作由 residues 实现。
+
+M 的 Theorem 5.3 提供一个不依赖 $w$ 的 $W$ disk $Y$，定义在 $|s|\leqslant e^{-4S/5}$。记号 $W$ disk 是 A §C 对一种 metric interpolation 的称呼，这里的字母 $W$ 与导读的 algebraic variety 无关。它把圆周数据延拓到圆盘，有 distance comparison、log volume harmonicity 等性质。一般 metric space 里不能把向量值 Cauchy integral 直接搬过来。M 的 Theorem 10.1 要求
+\[
+ \begin{aligned}
+ \sup_{|s|=e^{-S},\,|w|=e^{-Ck}} d(Y(s),Y_{\rm sample}(s,w))&=o(1),\\
+ \sup_{|s|\leqslant e^{-C'k}}d(Y(s),Y(0))&=o(1).
+ \end{aligned}
+\]
+第一行包括全部 continuations。第二行来自中心处 holomorphic extension 与 flag stability。两种 frame 的要求正体现了这个不对称性。active frame 和 inverse 允许增长到 $t^{-O(1)}$，其中 $t=e^{-S}$。dormant frame 和 inverse 在 moving coordinates 中要控制到 $k^{o(1)}$。当 basis 出现 $1/s$ 时，只有前一类可以承受。圆周上要制备完整的 state，中心只需读出进一步操作后的 length。
+
+\lead{为何读 length 可以改为测距离}把 cold anchor 平移到零。在 label quotient $X\to Q$ 上，$r_Q(u)$ 表示只加热 $Q$ 到 $u$ 的 reading，速度为 $\sqrt{L_Q}$。对中心状态 $x$，M §10 的 Busemann estimate 给出
+\[
+ 0\leqslant\frac{d(x,r_Q(u))^2-u^2L_Q}{2u}+\ell(x_Q)
+ \leqslant \frac{d(x,c_0)^2}{2u}.
+\]
+这与 Euclidean space 中展开 $\|x-uv\|^2$ 恢复 $\langle x,v\rangle$ 同形。caps 使右端一致为 $O(1/u)$。对 $U\subseteq V\subseteq X$，用 $X/U$ 与 $X/V$ 两次读数相减，便得到 $V/U$ 的 length。
+
+M 的 Theorem 10.1 允许我们在圆周做一次给定的 residue，在中心再做另一批 residue tests。前者要制备实际状态供 disk interpolation 使用，后者只测 length。M §10 的 recentering 将前者用有限次 products、permutations 和 geodesic interpolations 逼近，将后者用上述 reference readings 逼近。这正好与第 10 节的次序一致。
+
+\point{所以下一目标很明确。给任意固定的大 $u$，在所有 packets 中比较 $d(Y(0),r_Q(u))$。要等比较完成以后，才让 $u$ 趋于无穷。}
+\source{\MO{2633}{Thm. 5.5}\quad \MO{2469}{Thm. 5.3}\quad \MO{2520}{Thm. 5.4}\quad \MO{6310}{disk}\quad \MO{6358}{Thm. 10.1}\quad \MO{6485}{length}。}
+
+
+
+\topic{swap}{SPECIALIZATION}{怎样用 arithmetic matrices 逼近未知的 seed}
+在每个 embedding 上直接挑 analytic frame 会破坏算术上的一致性。M §11 在 cusp 附近用一组代数 Taylor operations 代替 parallel transport。算出的矩阵在各处是同一公式的不同求值。
+
+先看具体障碍。以一个 embedding 为起点作 analytic continuation，就可得到 transport matrix。但沿同一条复路径做 continuation，并没有明显的跨 embeddings 含义。原文改用有限段 Taylor coefficients 来描述从一个 affine chart 到另一个 chart 的操作。路径只负责告诉我们，在一个校准点上应逼近哪个理想的 transport。真正带到不同 embeddings 去执行的是由代数系数写出的公式。
+
+\lead{为什么有 $FF'=1$ 的 frames}在记录某一级 marking 的 finite étale torsor 上，同一 fiber 中两点相等与否对应一个 diagonal idempotent。把它写成有限和 $\sum_\nu a_\nu(\xi)b_\nu(\xi')$。用群的元素重排两个变量，分别作行与列，再相乘，只有同一个群元素的配对存活。除以群的阶就给出 $FF'=1$。这里 $F'$ 是 chosen right inverse 的符号，和 differentiation 无关，$F$ 可以是 rectangular。
+
+\lead{一个可以逐项核对的构造}把 path 的一步 $p\to q$ 归一化到 $0\to1$。$F,F'$ 是满足 $FF'=1$ 的 frames，方括号表示在指定中心截到指定长度。对 degree $<D$ 的输入 $V$，置
+\[
+ \Phi=F[F'V]_{0,D},\qquad T_{pq}V=[[\Phi]_{1,C_1D}]_{0,D}.
+\]
+第一个 truncation 后 $F'V-[F'V]_{0,D}$ 被 $z^D$ 整除，所以 $FF'V-\Phi$ 也如此。于是 $[\Phi]_{0,D}=V$，$z^{-D}\Phi$ 与 $z^{-D}V$ 在零点有同一个 principal part。中间在点 $1$ 保留更多 coefficients，以减小变中心造成的误差。最后回到 $D$ 个 modes，从而每一步可与下一步相乘。正反 loops 分别产生 $A_+,A_-$。截断可能破坏可逆性，因此使用
+\[
+ U=\begin{pmatrix}1&A_+\\0&1\end{pmatrix}
+ \begin{pmatrix}1&0\\-A_-&1\end{pmatrix}
+ \begin{pmatrix}1&A_+\\0&1\end{pmatrix}
+ \begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+总有 $\det U=1$。若 $A_-=A_+^{-1}$，直接相乘得到 $\diag(A_+,A_-)$。这个构造也控制了 inverse 的 coefficients。
+
+\lead{如何消去未知顶点}M 将承载这些 tensor presentations 的 metric space 称为 cloud。在其中，$o$ 是原点，$E$ 只有 external reading，$P$ 还含未知 seed，$u=UE$。记 $a=d(o,E)$、$d_*=d(E,u)$。下图只画 Euclidean equality case。
+\par\smallskip
+\begin{minipage}[c]{.33\linewidth}
+\centering
+\begin{tikzpicture}[font=\small,scale=.92]
+\coordinate (o) at (0,0);\coordinate (e) at (2.3,0);\coordinate (p) at (2.3,2.3);\coordinate (u) at (0,2.3);
+\draw[thick,slate] (o)--(e)--(p)--(u)--cycle;
+\draw[densely dotted] (o)--(p);
+\draw[very thick,ocean] (u)--node[pos=.45,above right] {$d_*$}(e);
+\foreach \x/\pos/\txt in {o/below left/o,e/below right/E,p/above right/P,u/above left/u}{\fill[ink] (\x) circle[radius=1.65pt] node[\pos] {$\txt$};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.64\linewidth}
+四边的 calibration 及 $\mathrm{CAT}(0)$ quadrilateral inequality 给出 $d_*^2\leqslant2a^2+o(1)$。反向在固定 $w=c$ 处校准 ideal shear。其 Smith factors 只损失有界个 bits，故 tangent distance 至少为 $\sqrt2a-o(1)$。annular comparison 中到内圈的 harmonic measure 约为 $1/k$，两侧同除该量后，推出 $\E|d_*^2-2a^2|=o(1)$。
+\end{minipage}
+
+上一段的上下界使用了不同的信息。平均下界在一个离 cusp 有固定距离的 $w=c$ 处从 ideal transport 算出。那里被移入 main wires 的 integral directions 构成一个固定的满秩矩阵，它的 Smith factors 至多丢掉有界个 bits。沿 annulus 将这一估计推到取样的小圆时，内圈的 harmonic measure 出现在估计两边，这才可以约掉。逐个角度的下界并不从中推出。另一方面上界逐点成立，所以平均的 signed deficit 小就足以保证平均的绝对 deficit 小。
+
+\lead{从对角线恢复未知点}令 $E(Z)$ 将 external reading 放大 $Z$ 倍，$t=1/Z$。沿 geodesic 取 $X=[u,E(Z)]_t$。写 $B'=E(Z)$。第一次沿 $u$ 到 $B'$ 的 geodesic 估计未知的 $d(P,X)$。第二次用 $E=[o,B']_t$，给第一次中的负项提供下界，
+\[
+ \begin{aligned}
+ d(P,X)^2&\leqslant(1-t)d(P,u)^2+t d(P,B')^2-t(1-t)d(u,B')^2,\\
+ t\,d(u,B')^2&\geqslant d_*^2-(1-t)d(u,o)^2+t(1-t)d(o,B')^2.
+ \end{aligned}
+\]
+记 $D_0=d(P,E)$。product geometry 给 $d(P,B')^2=D_0^2+(Z-1)^2a^2$，$d(o,B')=Za$。calibration 给 $d(P,u)^2=D_0^2+o(1)$，$d(u,o)^2=a^2+o(1)$，$D_0^2=a^2+o(1)$。代入并用 $tZ=1$，两个含 $(Z-1)^2$ 的项抵消，得到
+\[
+ d(P,X)^2\leqslant t^2a^2+(1-t)(2a^2-d_*^2)+o(1).
+\]
+故均方根误差至多 $a/Z+o(1)$。近似点 $X$ 只用可搬运的数据制备。把 $Z$ 先固定得足够大，后续的产品和 geodesic interpolation 会把误差保持在预定范围内。
+
+\point{检验一下等号情形。若图中 $o=(0,0)$，$E=(a,0)$，$u=(0,a)$，则 $P=(a,a)$，$X=(a,(1-1/Z)a)$。恰有 $d(P,X)=a/Z$。在不平坦的情形，额外的代价只取决于可测对角线的 deficit。}
+\source{\MO{7195}{frames}\quad\MO{7234}{Taylor transport}\quad \MO{7377}{Prop. 11.2}\quad \MO{8052}{diagonal}\quad \MO{8121}{annulus}\quad \MO{8252}{recovery}。}
+
+
+\topic{windows}{SPECIALIZATION}{圆周数据有误差，为什么还能取中心}
+上一节得到 arithmetic array $A$，它在均方意义下逼近 disk $G$ 的圆周值。这个 $A$ 本身未必是 disk。即使有 holomorphic matrix $M(s)$，先取 norm 或 volume 再平均，也可能丢失如何选取各个不同方向的信息。M §12 保留 Fourier coordinates 之间的线性约束。
+
+\lead{什么是 innovation}取 $N$ 个等距 samples 后作 unitary Fourier transform，每 $m$ 个 modes 为一窗，共 $P=N/m$ 窗。第 $p$ 个输出 $I_p$ 按图中的顺序构造。future 允许自由选择，最后投影时丢掉。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\fill[ink!6] (0,0) rectangle (4.4,1.0);
+\fill[ocean!18] (4.4,0) rectangle (7.4,1.0);
+\fill[ink!6] (7.4,0) rectangle (11.8,1.0);
+\foreach \pos in {0,4.4,7.4,11.8}{\draw[slate] (\pos,-.05)--(\pos,1.05);}
+\node at (2.2,.51) {past $=0$};
+\node[ocean] at (5.9,.51) {\textbf{present} $\longrightarrow I_p$};
+\node at (9.6,.51) {future free};
+\end{tikzpicture}
+\end{center}
+在 holomorphic model $M(s)=M_0+M_1s+\cdots$ 中，乘法送第 $j$ 个 mode 到 $j,j+1,\dots$，主对角是 $M_0$。先看一个不会绕回的三项算例。把一个 column series $v_0+v_1s+v_2s^2$ 乘以 $M(s)$，前三个 coefficients 是
+\[
+ \begin{pmatrix}
+ M_0&0&0\\M_1&M_0&0\\M_2&M_1&M_0
+ \end{pmatrix}
+ \begin{pmatrix}v_0\\v_1\\v_2\end{pmatrix}.
+\]
+若 $M_0$ invertible，要求第一个输出为零便有 $v_0=0$，第二个输出只剩 $M_0v_1$，而第三个输出无须确定。这正好读出中心 $M_0$ 对当前一块的作用。若 $M_0$ 不可逆就不能如此消元，原文在一般情形用共同下界和 volume 代替逐个反解。有限 Fourier transform 使高阶项绕回开头，还要控制窗口内不同 radii 的 rescaling。
+
+\lead{两个相反的尺度要求}下文用 $R_*=k\sqrt{\log k}$ 表示 raw scale，区别于 band endpoint $R$。$B$ 为 block length，$n_{\rm rep}$ 为 replica number，$\lambda=(n_{\rm rep}B)^{-1/2}$。选大 $H$、小 $\vartheta$，
+\[
+ N\asymp\frac{HR_*}{\lambda S},\qquad
+ m\asymp\frac{\vartheta R_*}{\lambda k},\qquad
+ P\asymp\frac{Hk}{\vartheta S}.
+\]
+于是 wraparound 至少要付 $\lambda NS\asymp HR_*$，而窗内 rescaling 只需 $O(\lambda mk)=O(\vartheta R_*)$。现在比较 sampling circle $|s|=e^{-S}$ 和 inner circle $|s|=e^{-C'k}$。在后者，已知 $G$ 和 $G(0)$ 足够接近。让 $b$ 表示两次 rescaling 的总误差，$f$ 表示受绕回影响而丢弃的窗口比例。对其余窗口，holomorphic triangular part 给两条圆周的 innovations 一个共同下界。由 volume 的 harmonicity，每个圆周按角度平均都给出中心 volume。用 valuation 将两份 volume 减去两倍 meet 的 volume，得到非负的双向差。M §12 将它的平均量限制在 $b+8Lf+o(1)$ 内。
+
+按第 08 节的 relative law，这个差是归一化的 $\E|\xi|$。在两边均满足 order bounds $\pm L R_*$ 时，rescaling 后的 $\xi$ 支持于 $[-(4L+b),4L+b]$。故 $\E \xi^2\leqslant(4L+b)\E|\xi|$。写 $d_p$ 为两条圆周上相应窗口间的 raw distance 除以 $R_*$，便得到
+\[
+ \frac1P\sum_p d_p^2\leqslant(4L+b)(b+8Lf+o(1)),
+ \quad b=O(\vartheta),\qquad f=O(L/H)+O(1/P).
+\]
+这里 $f$ 为例外窗口比例。小圆上的振幅趋零，故大圆各窗的均方误差也可任意小。换成近似数组时，grading 的 contraction 与 triangle inequality 使均方根误差至多增加样本的均方根扰动。
+\lead{如何预先选定同一个窗口}若只知道平均误差小，也许在一个 embedding 上好的是第一个窗，在另一个好的是最后一个窗。幸好，向左把第 $p+1$ 窗 cyclically shift 到第 $p$ 窗，对应给每个样本乘一个 phase，不改变数组代表的对象。新的 past 条件比原来的第 $p$ 窗多了一项，故 $I_{p+1}\leqslant I_p$。
+
+对固定目标 $D$，这意味着 $F_{I_p,D}(t)$ 随 $p$ 增加，$F_{D,I_p}(t)$ 随 $p$ 减小。中间位置的前者由后半段平均控制，后者由前半段平均控制。对两者在正半轴积分并相加，就恢复 squared distance。由于各段至少有总数的一半，
+\[
+ d(I_{P/2},D)^2\leqslant \frac2P\sum_p d(I_p,D)^2 .
+\]
+所以统一选取中间窗即可，代价是均方根误差至多乘 $\sqrt2$。到此还不要求近似误差快过 $1/P$。
+\source{\MO{8550}{window inequalities}\quad \MO{8600}{scales}\quad \MO{8627}{Prop. 12.3}\quad \MO{8881}{volume gaps}。}
+
+
+
+\topic{volumes}{SPECIALIZATION}{两个 log volumes 怎样隔离一个窗口}
+第 13 节已把恢复中心的问题改写为比较一对固定的中间窗。这一步产生的是一个 distance，底层的 arithmetic inequality 却只能逐个比较 tensor 的数值。现在要把前者改写成后者。
+
+原先的一些 matrix entries 是含有 $w^{1/e}$ 的 Puiseux series，即允许有界分母的 fractional powers。若 $w$ 绕原点一周，$w^{1/e}$ 会乘上一个 $e$ 次 root of unity。只取一支时不同 embeddings 可能选取不同分支。为此将 $w$ 的所有 Puiseux branches 一起取 direct sum。绕 $w=0$ 只会重排 branches，因此所得测量单值。即使 label operations 不与 inertia 交换，也能这样做。记 Fourier array 为 $A_0$，reference 的重复为 $D_0$，共同 upper bound 为 $G_0[MR_*]$。方括号表示 central shift。
+
+\lead{先看维数的原型}对 $Z\subseteq X_-\oplus X_0\oplus X_+$，依照 past、present、future 消元，有
+\[
+ \dim Z=\dim\pi_-Z+\dim\pi_0(Z\cap\ker\pi_-)
+             +\dim(Z\cap X_+).
+\]
+给 $Z$ 加入整个 $X_+$，再看是否额外加入 present 上的 $D$。两次计算的第一项相同，第三项均为 $\dim X_+$，差恰为 $\dim(I+D)-\dim I$。
+
+\lead{在 cloud 中做相同的消元}使用独立输入构造两个 presentations，
+\[
+ \begin{aligned}
+ U&=A_0+\Pi_{\rm fut}G_0[MR_*],\\
+ U_v&=A_0+\Pi_{\rm fut}G_0[MR_*]+\Pi_{\rm pres}D_0[v].
+ \end{aligned}
+\]
+这里 $\Pi$ 只保留所给区段。按上面的三步使用 flag additivity。future 最多达到 upper bound，两次又都实际包含它。present 的贡献则是从 $I$ 到 $I\vee D_{\rm pres}[v]$ 的增量。若 $\xi$ 为相对位置的 raw random variable，按 M 的方向约定，
+\[
+ \boxed{\vol(U_v)-\vol(U)=\frac1P F_{I,D_{\rm pres}}(-v)
+                   =\frac1P\,\E(\xi+v)_+ .}
+\]
+$1/P$ 就是 present 在全部 rows 中的比例，branches 的份数约去。这也是整套估计中损失 $k/S$ 的地方。
+
+\lead{尾部为什么给出距离}令 $X=\xi/R_*$，$|X|\leqslant L=2M$，$C(t)=\E(X-t)_+$。逐点积分 $2\int_{-L}^L(X-t)_+\,dt=(X+L)^2$ 给出
+\[
+ \E X^2=L^2-2LC(-L)+2\int_{-L}^{L}C(t)\,dt .
+\]
+第 08 节以 $\E \xi^2$ 表示 raw squared distance。这里 M 的 macroscopic distance 采用 $\sqrt{2}/R_*$ 倍的 raw distance，所以它的平方是 $2\E X^2$。两处公式中的 $2$ 来自单位的改变。由于 $C$ 为 $1$-Lipschitz，比较稠密网格上的值就够了。由此可见，逐个比较 raw volumes 时，要求每项误差为 $o(R_*/P)$ 就能保证 $C$ 的误差为 $o(1)$。
+
+\lead{这里有一个算术上的隐患}当 $N$ 随 $B$ 变大，不能让 data field 也因 Fourier transform 不断增大。对一个 monomial $s^i$，第 $l$ 个样本多出的因子为 $\zeta^{li}$。经 Fourier conjugation，$\diag(\zeta^{li})_l$ 正好变成移 $i$ 位的 cyclic permutation matrix。它在所有 places 的 norm 都是 $1$，且 entries 只用 $0,1$。于是 coefficient estimates 可以独立于 $N$。
+\sublead{从两个 presentations 到有限个 tensor tests}
+上述每个 presentation 都有一组 equation rows 和一组 output rows。要读出满足 equations 的输出，可以先把两组 rows 叠在一起，算总 log volume，再减去仅 equation rows 的总 log volume。这和先算 $(Ax,Bx)$ 的维数再减 $\rk A$ 得到 $\dim B(\ker A)$ 是同一条 flag additivity。空的 equation system 贡献零。
+
+每个非空 row system 可写成一个矩阵，分为 $q_*$ 个 block rows 和有限个 block columns，每块大小记为 $d_{\rm b}$，于是 row dimension 为 $d_*=q_*d_{\rm b}$。这里 $q_*$ 与最初的 $\dim Q_d$ 没有关系。M §13.3 用共同的 baseline，使得每个 row block 都可以选出一个 identity pivot，余下的 determinant correction 与 embedding 无关。暂时忽略 shifts 后，矩阵 entries 属于同一个 field 上的幂级数系数。
+
+为什么要把矩阵看成 tensor？一条 row index 可以与多个输入坐标相连，它们在后面将以不同代价被操作。把每个输入坐标当成一个 tensor leg 就保留了这些区别。column $a$ 的 shift 在最后乘入实数 $\exp(s_a/\lambda)$，称为 score。故 arithmetic coefficients 与人为指定的 scale 各自独立。下一节的 adelic theorem 只用于前一部分。
+
+\source{\MO{9086}{branches}\quad \MO{9122}{presentations}\quad \MO{9148}{tail integrals}\quad \MO{9168}{tensors}\quad\MO{9244}{pivots}\quad \AD{2035}{volume}。}
+
+
+\topic{adelic}{ADELIC COMPARISON}{为什么一个全局数能约束许多局部读数}
+第 14 节已把测量写成了 tensor tests。即使同一个矩阵由同一批 algebraic numbers 写成，也没有理由认为它的 conjugates 有相近的 singular values。比如 $2+\sqrt3$ 和 $2-\sqrt3$ 互为倒数，它们的高次幂大小越来越悬殊。算术到底能限制什么？
+
+以下三节先固定一个 arithmetic tensor，用 $\mathsf T$ 表示。$H(\mathsf T)$ 是只依赖这个 tensor 及其 placement 的实数，此处的 $H$ 与导读中使用的 subgroup 无关。我们将先找一个与 embedding 无关的基准，再证明大多数需要的局部值不会偏离它太远。最后才从这些局部值中选择 embeddings。
+
+\apart{product}{从一个 scalar 到一个 vector}
+令 $K$ 是包含所用 coefficients 的 totally imaginary number field，可先添入 $i$。每个 place $v$ 上使用延拓通常 absolute value 的 $|\cdot|_v$。若 $v$ 位于 $\Q$ 的 $v_0$ 上方，置
+\[
+ n_v=\frac{[K_v:\Q_{v_0}]}{[K:\Q]},\qquad
+ \sum_{v\mid v_0}n_v=1.
+\]
+对非零 $a\in K$，product formula 说 $\sum_v n_v\log|a|_v=0$。例如 $a=2$ 在 infinite places 贡献 $\log2$，在 dyadic places 贡献 $-\log2$，其他地方贡献零。这里的负项不可忽略。第 16 节恰要专门核算它。
+
+对非零 vector $u$，在 infinite places 取 Euclidean norm、在 finite places 取各坐标 absolute value 的最大值，统记 $F_v(u)$。取一个非零坐标 $u_j$，每处都有 $\log F_v(u)\geqslant\log|u_j|_v$。相加即得
+\[
+                 \operatorname{ht}_F(u)=\sum_v n_v\log F_v(u)\geqslant0 .
+\]
+若把 $u$ 乘以一个非零 scalar，增加的量正好由 product formula 消掉，所以这是对 projective class 的度量。对 $u=(1,2)$，所有 finite contributions 都为零，$\operatorname{ht}_F(u)=\tfrac12\log5$。这里已经是一个不等式，因为各处最显著的坐标可能不同。
+
+\sublead{为什么不把 tensor 直接拉平成一个 vector}
+比较两个 $2\times2$ matrices，
+\[
+          A=\begin{pmatrix}1&0\\0&1\end{pmatrix},
+ \qquad B=\begin{pmatrix}1&1\\0&0\end{pmatrix}.
+\]
+这两组 entries 的 $F_v$ 在每处都相同。可是如果两个 indices 分别只能在本端做 linear map，$A$ 保留两个独立方向，$B$ 只保留一个。第 14 节构造的 pivot blocks 正需要这种差别。只用 entries 的高度，无法知道某个 row index 是否真的把信息传到了另一端。
+
+A 在一个辅助 Euclidean plane 中给每个 index 指定位置，称一个这样的 index 及其 vector space 为 leg。同一点的 legs 可以合并，并对整个 tensor product 一起做 linear map。不同点的操作必须分开。这就是 placed tensor 的含义。定义 placement 的目的，是记录哪些 indices 可以共同处理，以及把一个 index 移到另一个位置应允许多大变化。
+
+\apart{geometric-value}{先算一种可以完全理解的 placed tensor}
+在点集 $\mathcal P$ 每处都写同一个 index $j$，得到 shared label
+\[
+ D_{\mathcal P}(d)=\sum_{j=1}^d\bigotimes_{x\in\mathcal P}e_j .
+\]
+当 $\mathcal P$ 只有两点时，这就是 identity matrix。记
+\[
+ W(\mathcal P)=\sqrt{2\pi}\,\E_g\max_{x\in\mathcal P}\langle x,g\rangle,
+ \qquad g\sim N(0,I_2).
+\]
+对两点，把第一点平移到原点，第二点放在 $(b,0)$，$b\geqslant0$。由于标准 Gaussian 的正部均值为 $1/\sqrt{2\pi}$，恰有 $W(\mathcal P)=b$。
+
+A 的 Theorem A.1 和 T 的几何构造给出 geometric tensor functional $H$。它对 tensor product 相加，在局部 linear restrictions 下不增，并满足 $H(D_{\mathcal P}(d))=W(\mathcal P)\log d$。对于一个非零矩阵，选行列 bases 可以把它的非零部分化成 $\rk M$ 阶 identity。两边可以互相用 local maps 得到，所以
+\[
+                         H(M)=b\log\rk M.
+\]
+上例 $A,B$ 因此分别给出 $b\log2$ 和零。对于许多 legs，单个 matrix rank 已不能同时反映全部限制。本文用到的是这个推广的存在性与以下规则。
+
+\lead{移动一个 leg 的代价}若一个 dimension 为 $d$ 的 leg 移动长度 $b$，$H$ 的变化量至多 $b\log d$。可以把这个操作理解为额外提供一条长度 $b$ 的 identity wire，将 index 从旧位置送到新位置。反向移动一次便给绝对值界。在第 17 节这条规则将产生一个单调函数。
+
+\lead{direct sum 的代价}若各个 summands 在每一点都占据分开的 blocks，$H$ 用下面的函数组合它们的值，
+\[
+ \operatorname{soft}_{w}(a_1,\ldots,a_m)=w\log\sum_i e^{a_i/w},
+ \quad w=W(\mathcal P)>0 .
+\]
+当 $w=0$ 取 maximum。因此 $m$ 个相同 summands 带来 $w\log m$ 的增量。普通求和是 direct sum 后的 local restriction，所以这个增量也给普通求和的上界。这解释了为什么证明中会千方百计把 summands 的数目控制到 subexponential。
+
+\source{\AD{326}{places}\quad \AD{338}{placements}\quad \AD{363}{matrix example}\quad \AT{234}{Thm. 1.1}\quad \AD{386}{Thm. A.1}。矩阵 $A,B$ 为说明信息损失而选取。}
+
+\apart{local-budget}{Theorem A.1 给出的算术不等式}
+固定 $\lambda>0$。在每个 place，A 构造一个 probability distribution，其样本是一个 local functional $P_v$。这意味着抽一次之后，就可以用同一个 $P_v$ 评价全部 tensors。它在 tensor product 下相加，移动 leg 也满足上面的界，且
+\[
+ H(c\mathsf T)=H(\mathsf T),\qquad
+ P_v(c\mathsf T)=P_v(\mathsf T)+\lambda\log|c|_v\quad(c\ne0).
+\]
+local functional 感受到 coefficients 的大小。在 infinite places，它的 direct sum 参数是 $W(\mathcal P)+\lambda/2$，在 finite places 仍是 $W(\mathcal P)$。这多出的 $\lambda/2$ 已经预告了下一节的 dimension correction。
+
+关键是两条方向相反、量词不同的估计。第一条对每个支持内的 $P_v$ 成立，第二条对所有 places 的加权期望成立，
+\[
+ \begin{aligned}
+ P_v(\mathsf T)&\leqslant H(\mathsf T)+\lambda\log F_v(\mathsf T),\\
+ \sum_v n_v\bigl(\E P_v(\mathsf T)-H(\mathsf T)\bigr)&\geqslant0 .
+ \end{aligned}
+\]
+这里 $F_v$ 对 tensor 的所有 entries 取上述 norm。定义一个逐点非负的量
+\[
+ \Delta_v(\mathsf T)=H(\mathsf T)+\lambda\log F_v(\mathsf T)-P_v(\mathsf T).
+\]
+把第二条代入第一条的误差和，得到
+\[
+ \boxed{\quad\sum_v n_v\E\Delta_v(\mathsf T)
+       \leqslant\lambda\operatorname{ht}_F(\mathsf T).\quad}
+\]
+这才是从全局到一个特定 packet 的入口。令 $\mathcal P_0$ 是一组指定的 infinite places，$m_0=\sum_{v\in\mathcal P_0}n_v$。因 $\Delta_v\geqslant0$，删掉其余 terms 只会使和变小，故
+\[
+ \E_{\mathcal P_0}\Delta_v
+       \leqslant\frac{\lambda\operatorname{ht}_F(\mathsf T)}{m_0},
+ \qquad
+ \Prob_{\mathcal P_0}\{\Delta_v>b\}
+       \leqslant\frac{\lambda\operatorname{ht}_F(\mathsf T)}{m_0 b}\quad(b>0).
+\]
+若直接把 $P_v-H$ 相加，该差可正可负，就不能作这次删项。这也解释了为什么第 05 节要控制 height 除以 packet mass。
+
+\point{这个估计本身还没有证明任意两个 conjugates 的读数接近。它控制的是距离当地 upper bound 的短缺。upper bound 里的 $\log F_v$ 仍然随 $v$ 变化，且矩阵的 row dimension 很大。第 16 节处理 dimension，第 17 节才产生共同目标。}
+
+\apart{envelope}{从坏方向随 place 变化到共同的分布}
+先暂时允许每个 tensor 各选自己的最优读数。对固定的 placement 和 $v$，从单个 upper bound $c_v(U)=H(U)+\lambda\log F_v(U)$ 出发，令
+\[
+ \begin{aligned}
+ r_v(\mathsf T)&=\inf_{\mathsf T=\sum U_j}
+     \operatorname{soft}_{W(\mathcal P)+\lambda}\bigl(c_v(U_j)\bigr),\\
+ p_v(\mathsf T)&=\lim_{m\to\infty}\frac1m r_v(\mathsf T^{\otimes m}).
+ \end{aligned}
+\]
+第一步考察不同 decomposition，第二步把固定的拼接开销摊到高次 tensor power 上。乘开两份 decompositions 得 subadditivity，所以第二行极限存在。A §A7 的 short decomposition 使 $\mathsf T^{\otimes m}$ 可用 $e^{o(m)}$ 个 terms 写成，每项的 $c_v$ 值不超过 $mp_v(\mathsf T)+o(m)$。此外 envelope lemma 将 $p_v$ 实现为满足所需基本规则的 additive local functionals 的最大值。这个实现涉及 convexity 和 compactness，这里作为输入。
+
+假设 $\sum_v n_v(p_v(\mathsf T)-H(\mathsf T))<0$。取有限 $\Sigma$ 已能看到严格负值，包含全部 infinite places、$2$ 上的 places 和非 integral 的 places。固定小 $\varepsilon>0$，对每个 $v\in\Sigma$ 的 short decomposition 分类。
+
+把满足 $H(U_j)<m(H(\mathsf T)-2\varepsilon)$ 的 terms 全加到 $Z_v$。由于项数为 $e^{o(m)}$，由 direct sum bound 只增加 $o(m)$。其余 terms 加到 $E_v$。这些 terms 的 $H$ 值已大，故在 $c_v$ 的上界中留给 norm 的空间很小。得到
+\[
+ \begin{aligned}
+ \mathsf T^{\otimes m}&=E_v+Z_v,\\
+ H(Z_v)/m&\leqslant H(\mathsf T)-2\varepsilon+o(1),\\
+ \lambda\log F_v(E_v)/m&\leqslant p_v(\mathsf T)-H(\mathsf T)+2\varepsilon+o(1).
+ \end{aligned}
+\]
+最后一行右端的加权和仍严格为负。下面的 height estimate 正好排除这种分解，因而得到 $\sum_v n_v(p_v-H)\geqslant0$。
+
+\source{\AD{386}{Thm. A.1}\quad \AD{1503}{local envelope}\quad \AD{1536}{short decompositions}\quad \AD{1655}{product inequality}。}
+
+\continuation{trace}{ADELIC COMPARISON}{各个 place 的坏方向不同，怎样得到矛盾}
+现在说明上面调用的 A 的 Lemma A.6 为什么有可能成立。令 $\Sigma$ 含全部 infinite places、$2$ 上的 places 以及 $T_0$ 不 integral 的 places。如果 $\sum_{v\in\Sigma} n_v a_v<0$，就不能对任意大的 $m$ 在每个 $v$ 同时写出
+\[
+ T_0^{\otimes m}=E_v+Z_v,\qquad
+ \log F_v(E_v)\leqslant ma_v,\qquad
+ H(Z_v)\leqslant m\bigl(H(T_0)-\delta_1\bigr),\quad\delta_1>0 .
+\]
+关键困难在于 $Z_v$ 可以随 $v$ 变化。逐坐标使用 product formula 时，甚至找不到一个确定在所有地方都小的非零坐标。
+
+\lead{第一步，统一 norm}令 $2\epsilon=-\sum_\Sigma n_va_v/\sum_\Sigma n_v$。由 $\Sigma$-unit theorem 选同一 scalar $c$ 满足 $\log|c|_v=-m(a_v+2\epsilon)+O(1)$。放大后所有 $E_v$ 的 log norm 都不超过 $-\epsilon m$。取很小的固定 $\alpha'>0$，在乘积展开里按 $Z_v$ 所占比例分组。若比例 $<\alpha'$，norm 指数小。若比例 $\geqslant\alpha'$，每个 $Z_v$ 降低的 $m\delta_1$ 足以支付 summation 的损失。把这一点写成估计更容易看清楚。取 $T=cT_0^{\otimes m}$ 并沿用缩放后的 $E_v,Z_v$ 记号。若一个 term 含比例 $t'$ 的 $Z_v$，则其每份平均 log norm 和每份平均 $H$ 分别至多是
+\[
+ \begin{aligned}
+        &-(1-t')\epsilon m+t' O(m),\\
+        &H(T)+(1-t')W(\mathcal P)\log2-t'm\delta_1 .
+ \end{aligned}
+\]
+第二行用到了 $E_v=T-Z_v$，所以 $H(E_v)\leqslant H(T)+W(\mathcal P)\log2$。先将分界值 $\alpha'$ 选得小，使第一行在 $t'<\alpha'$ 时严格为负，再把 $m$ 取大，使第二行在 $t'\geqslant\alpha'$ 时有足够余量。展开的选择数每份至多只增加 $\log 2$ 的组合开销。
+
+\lead{第二步，用不同增长速度分开两类误差}在单位方格内按网格放置约 $J^2$ 份缩小后的 tensor，以 shared labels 约束位置。A §§A4–A5 的 blocked comparison 将其压到固定的 retained points 上，得到边界 tensors $D,Y$ 满足 $H(Y)<H(D)$。在 $n$ 次放大中，后一类项可用 $Y$ 模拟，前一类项的 norm 至多为 $e^{-10J^2n}$，而边界 log dimension 和所需精度按 $Jn$ 增长。这段依赖 T 的 two-error bound。
+
+具体地，原文先构造一个带有许多 internal legs 的张量 $R$，可以由它按允许的 blocked maps 提取 $D^J$。只要求在 internal legs 被消去后，用 $Y$ 模拟那些含有足够多 $Z_v$ 的项。记这些项之和为 $\mathcal C_v$，其余为 $\mathcal F_v$。假如能对所有 $v$ 用同一个 $\mathcal C$，便可在产生 $D$ 的计算中把 $R^n$ 换成它，然后用 $Y$ 完成模拟。真正需要下一步的原因是，$\mathcal C_v$ 随 $v$ 变化，而且原来用于提取的矩阵在 infinity 处可能放大 $\mathcal F_v$。
+
+\lead{第三步，把各处不同的模拟拼为同一对象}将 maps 提升到有限扩张 $L/K$。每个 infinite place 留一个 lift 还原目标贡献 $P$，其余 lifts 用 centered random entries，使二阶矩的交叉项消失，故上面的 norm 余量足够同时控制全部输出。将提升后作用于 $R^n$ 的结果记为 $P'$，取逐项 trace $U=\operatorname{Tr}_{L/K}P'$。这里没有除以扩张 degree。这样指定的那一个 lift 正好贡献 $P$ 一次，也避免了在 finite places 引入额外分母。finite places 用 integral lifts 及 Chinese remainder theorem 得同一个模拟 $V$。写 $h$ 为所需精度参数，得到
+\[
+ U-V\in 2^{hn}\OO_K^{\,\text{entries}},\qquad
+ P=(U-V)+V-A_v+O(2^{-hn})\quad(v\mid\infty).
+\]
+$A_v$ 是其余 lifts 的模拟。第一个误差 $U-V$ 已在所有 finite places integral，且在 $2$ 上的 places 有高 divisibility。第二个误差只要求在 infinity 很小。先固定前一个误差，再对 $V-A_v$ 的 scalars 作 simultaneous dyadic approximation，就不会由于处理 infinity 而丢掉先前的 divisibility。这是 two-error comparison $D\preceq Y$ 所容许的两类误差。其单调性迫使 $H(D)\leqslant H(Y)$，与边界构造矛盾。
+
+上述推导说明了局部分解怎样造成全局矛盾。支撑它的 square amplification、boundary tensors 的存在、controlled lifts 和 blocked comparison 的统一估计是引用的技术结论。尤其不能从单次的 $H(Y)<H(D)$ 就直接断言所有所需的高次幂关系。
+\source{\AD{846}{Lemma A.6}\quad \AD{919}{square}\quad \AD{1174}{retained points}\quad \AD{1302}{trace}\quad \AD{1465}{two errors}。}
+
+
+\apart{distributions}{为什么一个分布可以服务于所有测量}
+现在知道每个 tensor 分别有 $\sum_v n_v(p_v-H)\geqslant0$。仍然可能出现 tensor $U$ 的最优 functional 在 $V$ 上很差。假如对每个 tensor 分别挑最优者，第 01 节中逐行换 embedding 的问题会在更早的一层重现。
+
+A §A8 先增强上式。当 tensor 带有 $b$ 个 shared binary labels 作为 factors 时，右边可提高到 $b\lambda\log2/2$。其方法是在大量 translated copies 中插入 parity checks。保留几何值的论证用 shared label 的位置，infinity 的收益则来自 independent random signs 消去交叉项，让每个内部 check 的 squared Frobenius norm 在平均意义下少一半。finite places 只用 integral operations。边界上的不完全配对占比趋零。这里引用 A 的 shared-bit lemma。
+
+接下来的一步可以完全看清。先只列 $N$ 个 test tensors $\mathsf T_i$。用同一个有限 place set 包含它们的例外 places，并含全部 infinite places。省略的每个 integral place 只能有非正的 excess，故有限和所要求的下界依然成立。对每个可选择的 tuple of local functionals，记录其余量向量
+\[
+ b_i=\sum_v n_v(P_v(\mathsf T_i)-H(\mathsf T_i))
+             -\tfrac12\lambda\,m_i\log2,\qquad 1\leqslant i\leqslant N,
+\]
+其中 $m_i$ 为测试指定的 shared bits 数。目标是找到一个 probability distribution 使 $\E b_i\geqslant0$ 对全部 $i$ 同时成立。
+
+任取非负整数 $a_i$，将测试乘成一个 $\bigotimes_i\mathsf T_i^{\otimes a_i}$。在每个 place 只需要对这个乘积选一次达到 envelope 的 functional。由 additivity 和 shared-bit lemma，所得向量满足
+\[
+                       \sum_i a_i b_i\geqslant0 .
+\]
+清除分母再用 continuity，便知道对每个非负实向量 $a$ 都存在某个 $b$ 使 $\langle a,b\rangle\geqslant0$。若所有可达 $b$ 的闭凸包与 nonnegative orthant 分离，则 separation theorem 会给出一个固定的 $a\geqslant0$，对每个 $b$ 都有 $\langle a,b\rangle<0$，矛盾。凸组合就是所求分布。最后在 probability measures 的 compact space 上用 finite intersection property，便得到适用于全部 tests 的共同分布。
+
+\lead{为何必须保留 shared-bit 的加强}单独测试一位 shared label。它在 infinity 的 Frobenius norm 是 $\sqrt2$，在 finite places 的最大 norm 为 $1$。将逐点 upper bounds 求和给出的总收益至多为 $\lambda\log2/2$，恰好等于刚才的下界。这迫使各处都达到允许值。A §A8 再由 powers 和 multinomial decomposition 推出精确的 direct sum rule。下一节从这个等号中拿到半个 log dimension。
+
+\source{\AD{1679}{shared bits}\quad \AD{1756}{parity checks}\quad \AD{1786}{selection}\quad \AD{1810}{shared labels}\quad \AD{1840}{continuity}。}
+
+
+\topic{bridge}{ADELIC COMPARISON}{为什么必须补回半个 log dimension}
+回到一个具体的 row system。把 row index 放到远端 $(h,0)$，原文称这个位置为 hub。其他 legs 留在原点附近。先用最容易算的情况理解归一化。假设所有其他 legs 都在原点，矩阵 $T$ 有 $d_*$ 行且 full row rank，singular values 为 $\sigma_i>0$。在 infinite place，unitary changes 不改变 $P_v$，因为变换和逆的 operator norm 都为 $1$。作 singular value decomposition 后，矩阵是 $d_*$ 个 scalar wires 的 direct sum。按第 15 节的规则，
+\[
+ P_v(T)=\left(h+\frac\lambda2\right)
+       \log\sum_{i=1}^{d_*}\exp\left(\frac{\lambda\log\sigma_i}{h+\lambda/2}\right).
+\]
+置 $a=h+\lambda/2$。在固定维数下，括号中的和为 $d_*+(\lambda/a)\sum_i\log\sigma_i+O(a^{-2})$，所以
+\[
+ P_v(T)=a\log d_*+\frac{\lambda}{d_*}\sum_i\log\sigma_i+O(a^{-1}).
+\]
+第一项即使对 identity 也存在，第二项才测到矩阵在各方向的平均 logarithmic stretching。A §B1 在一般 placement 上保留这个 subtraction，定义
+\[
+ \vol(T)=\lim_{h\to\infty}\bigl(P_v(T)-(h+\lambda/2)\log d_*\bigr).
+\]
+若 row rank 小于 $d_*$，第一项会换成 $a\log\rk T$，相减后趋于 $-\infty$。这正是第 14 节要求 identity pivots 的原因。一般情形下，向远处移动 hub 的增量至多为移动距离乘 $\log d_*$，故减掉主项后的函数单调不增。
+
+\sublead{为什么 product inequality 差了半项}
+在 upper bound 中 $\|T\|_{\rm F}\leqslant\sqrt{d_*}\|T\|_{\rm op}$ 的损失恰好被减掉。但从 A.1 的下界只能直接得到 $H$。少了 $(\lambda/2)\log d_*$，维数增长就会破坏目标精度。
+
+\lead{A 的 Proposition A.12}指定左右两组 legs，每组总 dimension $d$，分别向外移 $g$ 得 $T'$。写 $\mu=H(T)+2g\log d-H(T')\geqslant0$，令 $\Sigma_2$ 由 infinite places 和 $2$ 上的 places 组成。则
+\[
+ \begin{aligned}
+ &\sum_{v\in\Sigma_2} n_v(\E P_v(T)-H(T))
+       +\lambda\sum_{v\notin\Sigma_2}n_v\log F_v(T)\\
+ &\qquad\geqslant \frac{\lambda}{2}\log d-2\mu
+       - g\log_2 d\,\log\cosh\left(\frac{\lambda\log2}{g}\right).
+ \end{aligned}
+\]
+所以只需找到一个移动后 $H$ 增长接近上限的 coefficient。下一节解释怎样选。
+
+先用 identity 作检验。若 $T$ 是 dimension $d$ 的 identity wire，把两端各拉开 $g$ 就使 $H$ 增加 $2g\log d$，故 $\mu=0$。当 $\lambda/g$ 很小时，最后一项仅二阶，而所需的增益是一阶。对一般 tensor，$\mu$ 正好量化它与这种理想增长之间的差距。
+
+\apart{bridge-bit}{一对 matched bits 的完整计算}在许多 translated copies 中匹配两个相距 $g$ 的 bits $a,b$，保留输入并在中点增加 $c=0,1$，乘上 $(-1)^{c(a+b)}/2$。在 infinity，两个输出的 squared norms 相加只剩原来的一半。另添一个 shared bit 猜 parity，求和消去错误猜测，又能恢复交换位置后的输入。具体地，猜测 $t$ 时计算
+\[
+ \frac12\sum_{c=0}^1(-1)^{c(a+b+t)}=\mathbf1_{\{t=a+b\bmod 2\}} .
+\]
+只余下正确的 $t$，再把它同时加到 $a,b$，便得到 $(b,a)$。因而一个跨三点的额外 shared bit 就能把输入按对换后的位置恢复，几何代价为 $g\log 2$。输入的每一列对应不同的 $(a,b)$，所以 norm 的下降因子确实是 $1/\sqrt2$，不会因不同输入列之间的交叉项而丢失。
+
+在 $v\mid2$，两块 sign matrices 的 Smith form 都是 $\diag(1,2)$。每块的 local value 为
+\[
+ \frac g2\log(1+e^{-2\lambda\log2/g})
+ =\frac g2\log2-\frac{\lambda}2\log2
+        +\frac g2\log\cosh(\lambda\log2/g).
+\]
+这个 Smith form 可以手算。对 $\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$ 先用第二行减第一行，再用第二列减第一列，最后改变一个符号即可。两侧矩阵和逆都 integral，故在 dyadic place 不改变 $P_v$。于是两块的 linear terms 恰被 $1/2$ 的 dyadic contribution $+\lambda\log2$ 抵消。infinity 的节省保留下来。对 $\log_2 d$ 个 bits 相加，再由 $\log\cosh x\leqslant x^2/2$ 得剩余损失 $O(\lambda^2\log d/g)$。一般 $d$ 用 tensor powers 与 padding，均摊后同样成立。
+
+\point{式中的 $2\mu$ 也能直接解释。恢复交换后的输入要支付每对 $g\log 2$，因而输出的 geometric value 每份至少是 $H(T)+g\log d-\mu$。infinite 与 dyadic 两类 places 的总权重分别都是 $1$，各用了一次这个下界。}
+\source{\AD{2035}{log volume}\quad \AD{1920}{Prop. A.12}\quad \AD{1952}{matched bits}\quad \AD{1975}{dyadic calculation}\quad \MO{9504}{application}。}
+
+
+\topic{concentration}{ADELIC COMPARISON}{怎样造出一个与 embedding 无关的数}
+现在要比较第 14 节那些 row systems 的 log volumes。第 16 节已经说明，下界若用在一个近乎达到最大增长的 arithmetic tensor 上，就能补回归一化所需的项。困难在于实际矩阵的 entries 含有角度和实数 scores。角度是任取的，不能直接对这些 entries 使用 product formula。
+
+\sublead{先拿掉角度与 scores}
+把一份 row system 写成 $T_{\rm sc}(s,w)$，两变量模长暂取 $e^{-S},e^{-Ck}$。固定 $k,n_{\rm rep},B$，于是 $\lambda=(n_{\rm rep}B)^{-1/2}$、block dimension $d_{\rm b}$ 与 row dimension $d_*=q_*d_{\rm b}$ 都固定。再引入一个趋于无穷的整数 $p$ 作 tensor power。这个 $p$ 与前面选的 point 和 Fourier window 数都无关。
+
+先看 scalar 的算例。若 $(a_0+a_1s)^p$ 的两项各有 score $s_0,s_1$，则含 $i$ 个 $a_1$ 的部分在 $|s|=e^{-S}$ 上模长为
+\[
+ \left|\binom pi a_0^{p-i}a_1^i\right|
+ \exp\left(\frac{(p-i)s_0+i s_1}{\lambda}-Si\right).
+\]
+取 $\lambda\log$ 后，score 与半径给出确定的加项，余下的 coefficient 仍是 arithmetic 的。一般情形下一个 column 自身就有许多次幂，故 column 的使用次数与 $s,w$ 的次数要分开记录。
+
+具体地，每份 tensor 的各个 flag registers 都记录同一个 column。一个长为 $p$ 的 word 记录每份选了哪一列。按各列出现次数 $\nu=(\nu_a)$ 分成 sectors，$\sum_a\nu_a=p$。保留某个 sector 只需对一个 register 作 coordinate projection。令 $s_\nu=\sum_a\nu_a s_a$，在该 sector 还没有乘 score 时，记 $s^iw^j$ 的 coefficient 为 $C_{p,i,j,\nu}$。这里
+\[
+ i\in\Z_{\geqslant0},\qquad j\in e_{\rm br}^{-1}\Z,\qquad j\geqslant-pm_0,
+ \qquad \lambda m_0=O(\sqrt r).
+\]
+$e_{\rm br}$ 是 Puiseux denominator，$m_0$ 是单份的 pole order 上界。只有 $w$ 允许负的或分数的次数。把 $s,w$ 的角度和 scores 拿掉后，各个 $C_{p,i,j,\nu}$ 都在共同的 data field 上。
+
+\apart{pivots}{为什么要在 tensor powers 上取最大值}
+记 $R_*=k\sqrt r$，把 hub 放在 $(h,0)$，$h\geqslant2R_*$。对非零 coefficients 定义
+\[
+ \begin{aligned}
+ E_{h,p}&=\max_{i,j,\nu}
+ \frac{H_h(C_{p,i,j,\nu})+s_\nu-\lambda(Si+Ckj)}p-h\log d_*,\\
+ E_h&=\limsup_{p\to\infty}E_{h,p}.
+ \end{aligned}
+\]
+这里 $H_h$ 表示在该 placement 上的 geometric value。每个候选数都与 embedding 无关。还须排除两种可能，即次数跑向无穷，或者减去 $h\log d_*$ 后连最好的候选数也随 $h$ 跑向 $-\infty$。
+
+\lead{上界}暂把所有 cloud legs 移到 $(R_*,0)$。只剩两个位置，rank 至多为 $d_*^p$。由两点公式和移回去的代价，每份至多有
+\[
+ \frac{H_h}p\leqslant (h-R_*)\log d_*+
+ \left(R_*+O\left(\frac{(\lambda k)^2}{R_*}\right)\right)
+                 \bigl(\log d_{\rm b}+O(1)\bigr).
+\]
+第二个括号中的距离估计来自 cloud 的竖向坐标为 $O(\lambda k)$。横向主项相消，且 $\lambda^2\log d_{\rm b}=O(r)$，故右边至多 $h\log d_*+O(R_*)$。每份 score 是 $O(R_*)$。负次数最多赚得 $\lambda Ck m_0=O(R_*)$，正次数越高，半径惩罚越大。所以最大值能取到，并且 $E_{h,p}\leqslant O(R_*)$。
+
+\lead{下界}一个 identity pivot 只给出 $h\log d_{\rm b}$，还差 $h\log q_*$。取 $i=j=0$，仅用 $q_*$ 个 pivot columns，规定它们出现次数尽量相等。每个 word 是一串 identity wires，靠水平距离就有至少 $ph\log d_{\rm b}$ 的 value。更重要的是，hub 及每个 cloud point 都能读出 word。因此这一 sector 是一个 direct sum。设 word 的数目为 $M_p$，则第 15 节的 direct sum rule 还给出至少 $h\log M_p$。
+
+以两个 blocks、$p$ 为偶数为例，$M_p=\binom p{p/2}\geqslant 2^p/(p+1)$。一般有
+\[
+ \frac{q_*^p}{(p+1)^{q_*}}\leqslant
+ M_p=\frac{p!}{\prod_a\nu_a!}\leqslant q_*^p .
+\]
+因为总共至多 $(p+1)^{q_*}$ 种 counts，而最均匀的一种最大。固定 $h$ 让 $p$ 增大，额外的每份贡献趋于 $h\log q_*$，恰好补齐。余下 score 损失只有 $O(R_*)$。这一步解释了为什么一个 pivot 还不够，以及为什么必须先取 $p$ 的极限。
+
+hub 再移远 $u$，每份 $H_h$ 至多增加 $u\log d_*$，故 $E_h$ 单调不增。两边的估计保证
+\[
+                  E_\infty=\lim_{h\to\infty}E_h,\qquad |E_\infty|=O(R_*).
+\]
+\source{\MO{9306}{Prop. 13.1}\quad \MO{9371}{sector}\quad \MO{9390}{upper bound}\quad \MO{9410}{balanced pivots}。}
+
+\apart{height-cost}{为什么巨大的 coefficient heights 仍然可用}
+对在给定 $h$ 取到最大值的 coefficient，上下界相减给出 $\lambda(Si+Ckj)/p\leqslant O(R_*)$。由 $|j|\leqslant j+2pm_0$ 及 $Ck\geqslant S$，得到
+\[
+ \frac{\lambda}{p}(Si+Ck|j|)=O(R_*),\qquad
+ \frac{\lambda}{p}(i+|j|)=O(R_*/S).
+\]
+这一限制只用在最优的 coefficient 上。若对所有 coefficients 都要求相同的 height 上界，连一个普通的 geometric series 都未必满足。
+
+M 的 Proposition 11.2 给单份 coefficient 的 log norm 一个随次数线性增长的上界。卷积后，operator norm 满足
+\[
+ \log^+\|C_{p,i,j,\nu}\|_v\leqslant p b_v+a'_v(i+j+pm_0),
+ \qquad \sum_v n_va'_v=O(A_k),\qquad A_k=1+\operatorname{ht}(b)+\log k .
+\]
+这里 $b_v,a'_v$ 非负。finite places 取最大项即可。infinite places 需支付同一组总次数的分拆数。把 slope 加 $1$，则每份的求和代价至多为
+\[
+ \sum_{\substack{i\geqslant0\\ j\geqslant-m_0}}\exp(-i-j-m_0)
+ =\frac1{(1-e^{-1})(1-e^{-1/e_{\rm br}})} .
+\]
+在这里按上述 Puiseux mesh 求和，取对数后并入 $b_v$。所以选择出的 coefficient 每份只付
+\[
+           \lambda\sum_v n_vb_v+O(R_*A_k/S).
+\]
+第一项的截距总和可以随 $k$ 很大。它在固定 $k,n_{\rm rep}$ 后与 $B$ 无关，因而可以由 $\lambda\to0$ 消去。第二项有次数因子，正是半径对次数的限制让它保留了 $1/S$。
+
+\apart{hub-shift}{为什么在更远的 hub 位置取最大值}
+第 16 节的 bridge 需要控制 $\mu$。若只知道某个 coefficient 在 $h$ 处很大，无法判断它移远后是否继续接近容许的最大值。取 $g=\sqrt r$，在 $h+2g$ 处选取一列 $p$ 和相应的 $C_p=C_{p,i,j,\nu}$，使 $E_{h+2g,p}\to E_{h+2g}$。记
+\[
+       D_u(C_p)=\frac{H_u(C_p)+s_\nu-\lambda(Si+Ckj)}p-u\log d_* .
+\]
+对这个固定的 $C_p$，移回来的估计与取最大值的定义分别给出
+\[
+       E_{h+2g}-o(1)=D_{h+2g}(C_p)\leqslant D_h(C_p)\leqslant E_{h,p}.
+\]
+特别地，最右侧沿所选序列的上极限至多为 $E_h$。整个比较用了同一个 coefficient。
+
+指定 cloud wires 与 hub 中对应的那一部分，两端维数都是 $d_{\rm b}^p$。各向外移 $g$ 得 $C'_p$。再把整幅图向右移 $g$，$H$ 不变，左端回到原位，右端到了 $h+2g$。与直接把整个 hub 移到 $h+2g$ 相比，只剩 flags 与 hub block index 的位置有差异。它们的 log dimensions 合计 $O(p)$，故 $H(C'_p)=H_{h+2g}(C_p)+O(pg)$。于是
+\[
+ \begin{aligned}
+ 0\leqslant\frac{\mu(C_p)}p
+ &=\frac{H_h(C_p)-H(C'_p)}p+2g\log d_{\rm b}\\
+ &=D_h(C_p)-D_{h+2g}(C_p)-2g\log q_*+O(g)\\
+ &\leqslant E_h-E_{h+2g}+O(g)+o(1).
+ \end{aligned}
+\]
+固定 $k,n_{\rm rep},B$，先令 $p\to\infty$，再令 $h\to\infty$，差项 $E_h-E_{h+2g}$ 消失。bridge 的另一个余项每份为 $O(\lambda^2\log d_{\rm b}/g)=O(\sqrt r)$，与 $O(g)$ 同阶。
+
+\sublead{把 bridge 写成非负误差的总和}
+在每个 infinite place 令
+\[
+ \Delta_v=H_h(C_p)+\frac{\lambda p}{2}\log d_*+
+ \lambda\bigl(p b_v+a'_v(i+j+pm_0)\bigr)-P_v(C_p).
+\]
+比较 $P_v$ 与 $H_h$ 所用的 Frobenius norm 至多为 $d_*^{p/2}$ 倍的 operator norm，故 $\Delta_v\geqslant0$。把它代入第 16 节的 bridge inequality。对 $v\mid 2$ 用 $P_v-H_h\leqslant\lambda\log F_v$，再对全部 finite places 用上面的 coefficient bound。infinite places 的总权是 $1$，因此两个 dimension 项合起来每份只剩
+\[
+ \frac\lambda2\log d_*-\frac\lambda2\log d_{\rm b}
+        =\frac\lambda2\log q_* .
+\]
+由于 $q_*$ 固定，这一项可并入 $O(\sqrt r)$。综合即得
+\[
+ \begin{aligned}
+ \frac1p\sum_{v\mid\infty} n_v\E\Delta_v
+ &\ll E_h-E_{h+2g}+\sqrt r+\lambda\sum_v n_vb_v\\
+ &\hspace{10mm}+\frac{R_*}{S}\left(1+\sum_v n_va'_v\right)+o(1).
+ \end{aligned}
+\]
+期望来自第 15 节选定的 local functionals。各项非负，所以即使只关心某一个 packet，也可以先用这个全域估计，再舍去 packet 以外的项。在使用 bridge 以前就改变 weights，会失去 product formula 的抵消。
+\source{\MO{9429}{coefficient bound}\quad \MO{9504}{dimension loss}\quad \MO{9533}{hub shift}\quad \MO{9559}{full weights}。}
+
+\continuation{torus}{ADELIC COMPARISON}{从一个 coefficient 回到两个角度的平均值}
+即使某个 coefficient 很大，代入特定角度时也可能消去。$1-s$ 的两项在 $s=1$ 就会发生这种事。我们要控制的是抽取角度时的平均误差。做法是先在较小的 torus 上找到一个好点，再利用 subharmonicity 把好点的存在变成较大 torus 上的平均估计。
+
+\sublead{第一步，先给两处共同的上界}
+称 $a'_v<S/2$ 的 infinite place 为 good。对 $\rho=0,1$ 定义
+\[
+ \begin{aligned}
+ \mathcal T_\rho&=\{\,|s|=e^{-S-\rho},\ |w|=e^{-Ck-\rho}\,\},\\
+ V_h(s,w)&=P_v(T_{\rm sc}(s,w))-(h+\lambda/2)\log d_* ,\\
+ L_{h,v}&=E_h+\lambda b_v+c_0(1+a'_v)R_*/S .
+ \end{aligned}
+\]
+在两处都要证明 $V_h\leqslant L_{h,v}$。看 $p$ 次幂的任意一项。用刚才给 $\Delta_v$ 定号的估计，加上 scores 和半径并作同一归一化，其每份 value 至多为
+\[
+ D_h(C_{p,i,j,\nu})+\lambda b_v+
+    \frac\lambda p\bigl(a'_v(i+j+pm_0)-\rho(i+j)\bigr).
+\]
+当 $\lambda(i+|j|)/p\leqslant c_1 R_*/S$ 时，把 $D_h$ 换成 $E_{h,p}$ 即可。在此以外，若 $j\geqslant0$，$a'_v<S/2$ 使半径惩罚至少留下一半。若 $j<0$，所有涉及 $|j|$ 的正贡献每份共为 $O(R_*)$，负次幂本身的范围又有限。取足够大的 $c_1$ 后，两种情形都还可多减去 $\lambda S(i+|j|)/(4p)$。
+
+还要从单项过渡到和。第 15 节使用的 sum inequality 以 $\kappa\log\sum_b\exp(u_b/\kappa)$ 控制 value 为 $u_b$ 的各项之和，$\kappa$ 在固定 placement 和 $\lambda$ 后与 $p$ 无关。截断内的 $(i,j,\nu)$ 只有 polynomially many，代价每份 $O(\log p/p)$。截断外的整项有 $\lambda S(i+|j|)/4$ 的衰减，可以求两个 geometric series。令 $p\to\infty$，由 tensor power 的 additivity 得到所需上界。这个估计对两处的全部角度成立。
+
+\apart{fourier-recovery}{第二步，为什么一个好 coefficient 保证小 torus 上有好点}
+在 $\mathcal T_1$ 上先投影到选定的 sector $\nu$。设 $\widetilde w=w^{1/e_{\rm br}}$，对 $s,\widetilde w$ 的角度各取 $p^2$ 个等距点，作 frequency $(i,e_{\rm br}j)$ 的 discrete Fourier average。理由就是
+\[
+ \frac1{p^2}\sum_{l=0}^{p^2-1}\exp(2\pi\mathrm i\,l(m-i)/p^2)
+       =\mathbf1_{\{m\equiv i\bmod p^2\}} .
+\]
+两个变量共 $p^4$ 个 summands。乘 phase 不增加 value，投影是 contraction，求和成本除以 $p$ 趋零。剩下一个问题是同余的其他 frequencies 也会混进来。
+
+所有前置参数固定时，所选 frequencies 与 pole order 都是 $O(p)$。向下错开 $p^2$ 就出了 support。向上错开，至少一个原变量多出 $p^2/e_{\rm br}$ 量级的次数。由第一步的衰减，这些额外项的和的每份 value 趋于 $-\infty$。而 pivot projection 保证整个 tensor 的 value 有限且有下界，所以用同一个 sum inequality 扣掉额外项后仍有
+\[
+ \frac{P_v(C_p)+s_\nu-\lambda((S+1)i+(Ck+1)j)}p
+      -(h+\lambda/2)\log d_*
+ \leqslant\sup_{\mathcal T_1}V_h+o(1).
+\]
+左边代入 $\Delta_v$ 后包含 $D_h(C_p)$，它至少是 $E_{h+2g}-o(1)$。半径多缩一次带来的损失至多 $\lambda(i+|j|)/p$。故
+\[
+ 0\leqslant L_{h,v}-\sup_{\mathcal T_1}V_h
+ \leqslant E_h-E_{h+2g}+\Delta_v/p+O((1+a'_v)R_*/S)+o(1).
+\]
+沿所选 $p$ 取下极限。$\Delta_v/p\geqslant0$ 让我们可以用 Fatou's lemma 把下极限的期望控制在期望的下极限以内。上一小节的 bridge 估计现在能控制左边的加权平均。
+
+\apart{poisson}{第三步，为什么最好的一点控制平均损失}
+$V_h$ 来自包含全部 branches 的 presentation。绕 $w=0$ 只会同时置换它们，故 $V_h$ 在底空间上单值。由 local functional 的 subharmonicity，它对 $s$ 是 subharmonic 的。对 $w$，先在 cover 上乘 $w^{m_0}$ 清除 pole。于是
+\[
+                   V_h+\lambda m_0\log|w|
+\]
+在底空间上可 subharmonically 延过零点。这一处理很要紧。若直接在 cover 上做 Poisson comparison，半径比会是 $e^{-1/e_{\rm br}}$，随分母增大趋近 $1$。
+
+在底空间上两个半径比都是 $a=e^{-1}$。每个归一化 Poisson kernel 满足
+\[
+  \frac{1-a^2}{1-2a\cos\theta+a^2}
+   \geqslant\frac{1-a}{1+a}=\frac{e-1}{e+1}=:\gamma_P .
+\]
+固定 $\mathcal T_1$ 上一点，对两个变量先后应用 Poisson inequality。若用 $K_s,K_w$ 表示相应 kernels，移项后得到
+\[
+ \E_{\mathcal T_0}\bigl[K_s K_w(L_{h,v}-V_h)\bigr]
+      \leqslant L_{h,v}-V_h(s,w)+\lambda m_0 .
+\]
+最后的正项来自较小圆上的 $\log|w|$ 恰少 $1$。左边括号处处非负，故可用 $\gamma_P^2$ 代替乘积，再在右边选最好的点。这样就有
+\[
+ \gamma_P^2\,\E_{\mathcal T_0}(L_{h,v}-V_h)
+ \leqslant L_{h,v}-\sup_{\mathcal T_1}V_h+\lambda m_0 .
+\]
+这解释了为什么需要两层半径。只在同一条圆周上，知道 supremum 很好，不能推出平均值很好。
+
+\sublead{最后才按 packet 归一化}
+令 $h\to\infty$，$V_h$ 降到 log volume，$E_h$ 降到 $E_\infty$。对非负的损失再次使用 Fatou's lemma。由于 $V_h\leqslant L_{h,v}$，绝对偏差可用 $L_{h,v}-V_h$ 与 $L_{h,v}-E_h$ 之和控制。所以对任一 packet $\mathcal P$，
+\[
+ \begin{aligned}
+ &\sum_{\substack{v\in\mathcal P\\v\ \mathrm{good}}}
+ n_v \E_{P_v,\mathcal T_0}
+ \bigl|\vol(T_{\rm sc})-E_\infty\bigr|\\
+ &\hspace{12mm}\ll\sqrt r+\lambda\sum_v n_vb_v+
+      \frac{R_*}{S}\left(1+\sum_v n_va'_v\right).
+ \end{aligned}
+\]
+舍弃的 places 满足 $a'_v\geqslant S/2$，全域总权至多 $2\sum_v n_va'_v/S$。将第一项估计除以 $R_*$，再把两项估计都除以 packet mass 的下界 $\delta$。固定 $k,n_{\rm rep}$ 令 $B\to\infty$，归一化平均误差加上舍弃的条件概率至多为
+\[
+       O\left(\frac1{\delta k}+\frac{A_k}{\delta S}\right)
+       =O\left(\frac{A_k}{\delta S}\right).
+\]
+\point{共同目标 $E_\infty$ 可以随 test、$k,n_{\rm rep},B$ 改变。所需的结论是，对同一个 test，所有 packets 使用同一个目标。于是可以用两次绝对误差估计来比较两个 packets，无需先证明目标本身收敛。}
+\source{\MO{9450}{two tori}\quad \MO{9486}{tail}\quad \MO{9586}{Fourier recovery}\quad \MO{9630}{Poisson}\quad \MO{9650}{error}。}
+
+\topic{selection}{SIMULTANEOUS CHOICE}{怎样把每项平均正确变成一次全部正确}
+现在可以回答第 01 节的量词问题。每个 packet 抽一个 embedding 和一份 local functional，所有测试共用。先固定有限张测试表。每项允许坏角度占比至多 $\tau$，在好角度上希望误差至多 $\tau R_*/P$。
+
+\lead{误差预算}把一次抽样记为 $\omega$，两个角度合记为 $\varphi$。对一个 test，令 $Z(\omega,\varphi)$ 是绝对误差除以 $R_*$。在保留的 places 上，
+\[
+ \mathbf1_{\{Z>\tau/P\}}\leqslant PZ/\tau .
+\]
+对角度和抽样一起平均，另把被舍弃的 places 直接计为失败。由第 17 节，第一次 Markov inequality 给出单个 test 的失败概率上界 $O(PA_k/(\tau\delta S))$。现在固定 $\omega$，令 $f(\omega)$ 为至少有一项失败的角度比例。把所有 tests 与 packets 的失败概率相加就控制了 $\E_\omega f$。再用 $\Prob_\omega(f>\tau)\leqslant\E_\omega f/\tau$。两个 $\tau$ 各有来历。若总项数为 $N_0$，由第 05、13、17 节，固定 replica number 时得到
+\[
+ \begin{aligned}
+ \limsup_{B\to\infty}\Prob(\text{failure})
+ &\ll \frac{N_0}{\tau^2}\frac{P A_k}{\delta S}\\
+ &\ll \frac{N_0}{\tau^2}\frac{k A_k}{\delta S^2}
+ \leqslant \frac{O(N_0)}{\tau^2}k^{1+\alpha-2\beta_-}.
+ \end{aligned}
+\]
+原文选 $\max\{\gamma,7/10,(1+\alpha)/2\}<\beta_-<\beta_+<1$。其中 $\gamma$ 管理 fine sheet 的 gap，$7/10$ 来自上游 analytic estimates，$2\beta_->1+\alpha$ 恰好支付这里的损失。故可以逐渐扩展表，逐渐缩小 $\tau$。
+
+\lead{为什么还需要第二次选择}上式在取完 $B$ 的极限后对所有 dyadic replica numbers 一致。它并没有说有限 $B$ 时每个 replica number 都能同时成功。固定 $k$，用同一次抽样产生成功序列 $(b_0,b_1,\ldots)$，其中 $b_j$ 对应 $n_{\rm rep}=2^j$。取其 laws 在 $\{0,1\}^{\mathbb N}$ 上的 weak ultralimit。对足够慢增长的表，每个 $\Prob(b_j=1)\geqslant1/2$。于是
+\[
+ \Prob(b_j=1\ \text{infinitely often})
+ =\lim_{J\to\infty}\Prob\left(\bigcup_{j\geqslant J}\{b_j=1\}\right)\geqslant1/2 .
+\]
+不需要 independence。选 support 中有无穷多次成功的一点。它的每个有限前缀都具有正的极限概率，而第 08 节构造所要求的任意有限批 admissibility 条件的概率趋于 $1$。故两者能同时实现。对每个 $B$ 要求能实现的最长前缀和相应数量的条件，长度至多取 $B$。这个长度沿 ultrafilter 趋于无穷。每个 $k$ 只有有限多个 embeddings，沿 ultrafilter 就固定下来了。
+
+\lead{最后才看 grid}在预列的 rational exponents 中逼近各 grid 共同的 continuity point。再选足够大的成功 replica number 和共同好角度。每个 test 的目标相同，所以两处 volume 相差至多 $2\tau R_*/P$。第 14 节恢复距离时会乘 $P/R_*$，剩下 $2\tau$。固定有限网格后让 $\tau$ 趋零，再细化网格，两处测得的 $d_{\rm test}$ 就一致。
+
+还要核对测量对象。若把第 12 节的近似精度记成 $\varepsilon$，M §14 给理想 array 的均方根误差 $2\varepsilon+o(1)$，再用 contraction 换到实际 array 得 $5\varepsilon+o(1)$。第 13 节选中间窗乘 $\sqrt2$，中心比较再付 $2\varepsilon$，故每处都有
+\[
+ |d_{\rm test}-d_{\rm sought}|\leqslant(5\sqrt2+2)\varepsilon+o(1).
+\]
+要比较的 $d_{\rm sought}$ 在作这些选择以前就固定了。取 macroscopic limit 后令 $\varepsilon\to0$，即使好角度随精度改变也无妨。对固定 $u$，距离有界，平方也就相等到 $o(1)$。最后让第 11 节的 $u\to\infty$，用两次 quotient length 相减，再除以共同的 cap width，得到整张表的 size 等式。此时第 03 节的每个 $X_{0,J}$ 确实来自同一个 $X_0$。
+
+\point{整个证明用到了两次不同的同时选择。第 15 节对所有 tensors 选择共同的 distributions。本节从这些 distributions 中抽样，为预先指定的有限张测量表选出一组共同有效的 embeddings。两次的量词不能互换。}
+\source{\MO{9693}{order of limits}\quad \MO{9780}{Markov}\quad \MO{9831}{replica numbers}\quad \MO{9859}{phases}\quad \MO{9947}{distance}。}
+
+
+\topic{close}{SCHANUEL}{回到主文，先验证 H 与两个 frames}
+取 $\theta,z_1,\ldots,z_s$ rationally independent 且 $y_1=\exp z_1$ transcendental。这是 S 的 Proposition 2.1 的情形。第 05 节中的 $\alpha_0,\gamma$ 可以在任何 $d,n$ 和新增的固定 spreading 之前选定，因而 $\beta_+$ 也可事先固定。用 $\mathcal S$ 表示一张 fine sheet，$\ell=\log y$ 为选定的 logarithms。在承载 $\mathcal S$ 的 variety 的 function field 中令
+\[
+ L=\{\lambda\in\Z^s:y^\lambda\ \text{is a root of unity}\},\qquad
+ r_\lambda=\lambda\ell/\theta\in\Q .
+\]
+S 的 Kummer image lemma 给出 $H$ 的全部方程 $\lambda b=r_\lambda(a-1)$。
+
+\lead{为什么没有别的方程}在 function field 上选相容的 marked roots $\rho_{i,j}=\exp(\ell_i/2^j)$ 与 $\zeta_j=\exp(\theta/2^j)$。Galois action 由
+\[
+   g\rho_{i,j}=\rho_{i,j}\zeta_j^{b_i(g)},\qquad
+   g\zeta_j=\zeta_j^{\chi(g)}
+\]
+给出，指数按模 $2^j$ 理解。若 $y^\lambda$ 的 order 是 $D$，则 $\prod_i\rho_{i,j}^{D\lambda_i}=\zeta_j^{Dr_\lambda}$。两边取 $g$ 作用后的值与原值之比，得到 $D\lambda b(g)\equiv Dr_\lambda(\chi(g)-1)\pmod{2^j}$。先对所有 $j$ 取 inverse limit，才在 $\Q_2$ 里除以 $D$。即使 $D$ 为偶数，这个次序也合法。置 $a=\chi(g)$ 就得到所需方程。
+
+反过来，若一个 $\Q_2$-row $u$ 杀掉 $\ker\chi$ 上的 translations，则 $ub$ 通过 abelian cyclotomic image 分解。比较 $g_0g$ 和 $gg_0$，其中 $\chi(g_0)\ne1$，得 $ub(g)=(\chi(g)-1)c_0$。把 $u,c_0$ 同时乘以 $2$ 的幂变为 integral，取 $u_j\equiv u\bmod 2^j$。用 $\zeta_{2^j}^{c_0}$ 消去 marked roots 的 Galois action，得到 $y^{u_j}$ 在本域有 $2^j$ 次根。$\langle y_i\rangle$ 的 saturation 由 divisors 与 $S$-unit theorem 可知 finitely generated。故取掉 torsion 再作 $2$-adic completion 后，$u$ 的像被所有 $2^j$ 整除，只能为零。于是 $u\in L\otimes\Q_2$。再用 $\chi$ 的像无限即得所需 density。
+
+\lead{第一次使用 gap}由第 06 节对 $A_1^\vee$ 的估计可选一组 subpower height 的 equations。对这组 equations，
+\[
+ \lambda Z-r_\lambda t=\lambda(Z-\log y)+r_\lambda(\theta-t)=o(e^{-Ck})
+\]
+对每个固定 $C$ 都成立。左边是 polynomial。fine sheet 上，固定 number field、bounded degree、subpower logarithmic height 的 polynomial 非零时至少有 $e^{-k^\gamma}$ 大，$\gamma<1$。故左边恒零，这给出 $\lambda Z=r_\lambda t$，而 $\lambda\log y=r_\lambda\theta$。两式相减并除以 $\theta$ 就是 $\Phi$ 落在 $H$ 的方程。由于 $H$ 对群运算封闭，左乘 $\Phi(p)^{-1}$ 仍在 $H$ 中，故 $\Phi_p(\mathcal S,p)\subseteq(H,1)$。同一 identity 使每条 defining line 是 type $(1,1)$，乘 $A_{d-1}$ 并相加便知 $I_d$ 是 sub-mixed Hodge structure。由 $A_d=\operatorname{Sym}^d A_1$ 得 $a=2d$。
+
+\lead{第二次使用 gap}在整个 $U$ 上先将 Betti flag 的 $c=(\theta,\log y)$ 换成 $\sigma=(t,Z)$，再与第 04 节的 chain 相交。两者在 $x$ 相同，误差 $o(e^{-Ck})$。换后所有 rank minors 都服从 gap，故在连通的 $\mathcal S$ 上各自全零或处处非零。Cramer 给出 active frame 及其 inverse 的界 $\exp(O(k^\gamma))$，可被 $\exp(k^\beta)$ 吸收。dormant frame 用 Deligne splitting，移到 weight coordinates 后仅有 subpower 损失。
+\source{\SC{859}{Kummer image}\quad \SC{1193}{gap}\quad \SC{1227}{Tate lines}\quad \SC{1569}{Hodge frame}\quad \SC{1607}{jet frame}。}
+
+\continuation{contradiction}{SCHANUEL}{为什么这个上界恰好逼出 subgroup inclusion}
+关于第 19 节的最后一步有一个必要的次序。两条线 $\C e_1$ 与 $\C(e_1+\epsilon e_2)$ 可以极近，但与 $\C e_1$ 的交的维数分别是 $1,0$。因此必须在 $U$ 上使用 flag stability，然后在新的 algebraic frame 中做 intersections。只控制原来两个 flags 的距离，无法控制它们与 chain 的交。
+
+\lead{由一个点推广到整张 sheet}第 03 节先给出所选 points 的 $\limsup$ 界。对固定 $d,n$，前面第二次使用 gap 保证 $q$ 与每个 $\dim(F'_p)^j$ 在一张 sheet 上恒定。它们都是有界整数。若有无穷多张 sheet 违反上界，取 subsequence 使这些整数全部固定，便与所选 points 上的估计矛盾。故最终处处有
+\[
+ \frac{h(F'_p)}q\leqslant C_{\rm ar}d,\qquad
+ C_{\rm ar}=\frac{3-\eta_0}{\eta_0}.
+\]
+
+\lead{若 $(H,1)\nsubseteq Y_p$ 会怎样}将 $Y_p$ 的 graph equations 限制到 $h$ 维 plane 上。其 Taylor coefficients 对 $p$ 与 plane parameters 是 regular 的。由 Noetherianity，这些 coefficients 生成的 ideals 在统一的某一阶 $C$ 稳定。只要有一条 equation 非零，就有一条 order 为 $u\leqslant C$ 的 equation。
+
+若 $P$ 的最低非零项次数为 $v<j-u$，乘这条 equation 的最低项是两个非零 homogeneous polynomials 的积，次数 $v+u<j$。所以这个乘法在 degree $<j-u$ 的 polynomials 上模 $\mm^j$ 仍 injective。于是第 04 节右边的 quotient 维数至多
+\[
+ \binom{j+h-1}{h}-\binom{j-u+h-1}{h}\leqslant C_1j^{h-1},
+\]
+$j\leqslant u$ 时第二项取零。故 $(F'_p)^j$ 的 codimension 至多 $C_1j^{h-1}$。对 $n=Ld$ 求和，
+\[
+ \frac{h(F'_p)}q\geqslant Ld-
+ \frac{C_1\sum_{j=1}^{Ld} j^{h-1}}{\binom{d+h}{h}}
+ \geqslant Ld-C_1 h!L^h .
+\]
+
+\point{先固定 $\beta_+$，再取整数 $L>C_{\rm ar}$。取 $d$ 使 $(L-C_{\rm ar})d>C_1 h!L^h$ 对 $1\leqslant h\leqslant s+1$ 全部成立。固定 $n=Ld$ 后，才让 $k$ 充分大。两个估计相冲突，得到 $\Phi_p(\mathcal S,p)\subseteq(H,1)\subseteq Y_p$。}
+
+$y_1$ 是 sheet 的局部坐标，故可取移动 $y_1$ 的 tangent vector。有限阶检验使所需 $H$ 和该 vector 的存在性成为 constructible condition。沿 sheets 趋近 $x$，这个 constructible set 的 Zariski closure 包含 $x$。它定义在 $\kk$ 上，故由 genericity 等于 $W$。稠密的 constructible set 包含一个非空的 $\kk$-open，因而包含 $x$。这里无需对变化的 $H$ 取极限。
+
+\lead{回顾}低 degree equations 的 coefficients 由 orbit estimate 控制，因而 $\Phi_p(\mathcal S,p)$ 必须落入 $H$。平均 jet order 则迫使整个 $H$ 落入 $Y_p$。前一条给出移动 $y_1$ 的方向，后一条让 S §2 在 $\Phi^{-1}(H)$ 上使用\jump{germ-intro}{导读中的 residue argument}。这给出 $(0,m)\in A_x$，其中 $m\in\Z^s$ 且 $m_1\ne0$，与最小反例的 $A_x\cap(\{0\}\times\Q^s)=\{0\}$ 矛盾。若所有 $y_i$ 都是 algebraic，则已由\jump{fixed}{fixed line test} 排除。于是 $w$ 保持所需的 rank，再用 $\dim_{\C}\langle dK\rangle=\trdeg_\Q K$ 就得到 Schanuel’s conjecture。
+\source{\SC{1290}{Lemma 5.1, contact}\quad \SC{1718}{uniformity}\quad \SC{1728}{§7, inclusion}\quad \SC{1747}{constructibility}。}
+
+
+
+\par\Needspace{13\baselineskip}\addvspace{16pt}
+\phantomsection\label{pg:refs}\hypertarget{refs}{}\pdfbookmark[1]{原文、符号与证明范围}{bookmark-refs}
+{\sffamily\bfseries\small\color{copper}SOURCES\quad /\quad 索引\par}
+{\LARGE\bfseries\color{ink}原文、符号与证明范围\par}
+以下四篇论文的作者均为 OpenAI，扉页署期为 December 9, 2026。本文沿用公开仓库中 December 11, 2026 版的目录名。下列标题链接到固定版本的 PDF。各节的原文标记链接到同一版本的 TeX 行号，便于检查公式的假设和邻近的证明。
+
+\lead{S}\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{\emph{Schanuel's conjecture}}\hfill 21 pp.\\
+§§4–7 给出应用。重点是 p. 16 的 Lemma 5.2、p. 17 的 Proposition 6.1 和 p. 20 的最终比较。
+
+\lead{M}\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{\emph{Monodromy and algebraic relations among periods}}\hfill 125 pp.\\
+pp. 39–40 的 Proposition 7.1 对应\jump{ineq}{第 03 节}。p. 65 的 Lemma 9.2 对应\jump{activation}{第 09 节}。p. 79 的 Theorem 10.1 与 pp. 116–123 的 volume comparison 对应\jump{specialize}{第 11–18 节}。
+
+\lead{A}\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{\emph{Adelic comparison for tensors and Hodge filtrations}}\hfill 218 pp.\\
+§A 的 height estimate、bridge inequality 和 §F 的 small shear detection 是三处可以分别深读的输入。§§B–G 构造并验证 metric、grading 与 grid。
+
+\lead{T}\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}\hfill 104 pp.\\
+Theorem 1.1 提供 planar spectral functionals 与 two-error bound。\jump{trace}{第 15 节}说明该输入如何用于同时处理 infinite places 的近似和 finite places 的整除条件。
+
+\lead{怎样使用下面的索引}数字指本讲义页码。上文按 S、M、A、T 标出的命题及估计来自原文。直线上的 $u^\nu$、$\log 2$ 的三行矩阵、双 block 的相反 shifts、同 norm 不同 rank 的矩阵和二项式计算，都是为解释原理补写的算例。
+
+\clearpage
+\apart{lookup}{按问题查阅}
+\begin{tabular}{@{}lp{.70\linewidth}r@{}}
+\route{导读}{germ-intro}{怎样从 subgroup germ 找到 integral translation}
+\route{03}{ineq}{由 rows 得到 mean jet order bound}
+\route{03}{fixed}{为什么能推出 $\log 2$ 和 $2\pi i$ 的 algebraic independence}
+\route{08}{metric}{从 relative law 到 distance}
+\route{08}{stabilization}{replicas 与 spectators 各解决什么问题}
+\route{08}{anchors}{anchor 与 length 的归一化}
+\route{08}{shears}{shear 的 displacement 怎样读出信息}
+\route{08}{split}{怎样分开 active 与 dormant}
+\route{09}{one-square}{为什么不同 grid edges 上的读数一致}
+\route{09}{small-shear}{为什么 active length 有统一的正下界}
+\route{15}{product}{从 product formula 到 placed tensors}
+\route{15}{trace}{two-error bound 的作用}
+\route{15}{distributions}{怎样为所有 tests 选取共同的 distributions}
+\route{16}{bridge-bit}{matched bits 与 dyadic contribution}
+\route{17}{pivots}{balanced pivots 补回哪一项}
+\route{17}{hub-shift}{怎样使 bridge margin 足够小}
+\route{17}{fourier-recovery}{从 coefficient 回到小 torus}
+\route{17}{poisson}{从 supremum 回到角度平均}
+\route{18}{selection}{从平均估计到共同的 embeddings}
+\route{19}{contradiction}{为何两个不同方向的 inclusion 都成立}
+\end{tabular}
+
+\clearpage
+\apart{symbols}{容易混淆的参数}
+原文各篇有独立的记号。以下按论证中的用途区分。涉及局部算例时以该处定义为准。
+\par\smallskip
+\begin{tabular}{@{}p{.25\linewidth}p{.71\linewidth}@{}}
+\toprule
+$d,n,q$ & polynomial degree、jet cutoff、$\dim Q_d$。取定 $n=Ld$ 后才让 $k$ 增大。\\[4pt]
+$H,h$ & S 中的 subgroup 及其 dimension。第 15–17 节 $H$ 是 geometric value，$h$ 表示 hub 的横坐标。$h(F)$ 始终表示 filtration 的加权和。\\[4pt]
+$k,r,R$ & arithmetic scale、$r=\log k$、digit band 的上端点。$R$ 足够容纳全部 indices，在第 03 节相减时消去。\\[4pt]
+$\eta,\eta_{(0)},\eta_0$ & active increment、起始 packet 的该增量、所有 packets 通用的正下界。最后一个仅依赖 $\beta_+$。\\[4pt]
+$T,t,\mathcal S$ & 第 08–09 节 $T=1/2$ 是 cap width，$t=e^{-k^\beta}$ 是小尺度。导读及第 19 节 $t$ 是 $W$ 的坐标，$\mathcal S$ 是 fine sheet。\\[4pt]
+$\delta,A_k$ & packet mass 下界和 $1+\operatorname{ht}(b)+\log k$。第 05 节控制的是两者的比 $A_k/\delta$。\\[4pt]
+$S,R_*,P$ & $S=k^\beta$，$R_*=k\sqrt r$，$P$ 是 window count。$P_v$ 是 local functional，$v$ 指 place。\\[4pt]
+$n_{\rm rep},B,\lambda$ & replica number、cloud block length、$\lambda=(n_{\rm rep}B)^{-1/2}$。M §§11–14 的 $n$ 在这里写为 $n_{\rm rep}$。\\[4pt]
+$d_{\rm b},q_*,d_*$ & block dimension、row blocks 的个数、总 row dimension $q_*d_{\rm b}$。第 16 节的 $d$ 局部指 bridge 两端的 dimension。\\[4pt]
+$p,e_{\rm br}$ & 第 17 节的 tensor exponent 与 Puiseux denominator。第 19 节的 $p$ 仍是 sheet 上的 point。\\
+\bottomrule
+\end{tabular}
+
+\lead{核对范围}本文由 AI 生成。已对照固定版本核对主要命题、适用条件和下游用法，并逐式推导 mean order、选择误差与最后的矛盾。对 cusp extraction、stabilized spaces、sweep 和 blocked comparison 说明其作用与关键计算，完整构造请按原文核对。本文没有独立复验全部上游证明或运行 Lean。\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md}{OpenAI 的 Lean scope} 区分了 Schanuel 结论和未单列为 Comparator statements 的一般性上游结果。
+\source{\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1}{OpenAI math，commit 0a7d702ba75d}\quad \jump{start}{回到阅读路线}\quad \jump{ineq}{回到主要不等式}\quad \jump{selection}{回到同时选择}。}
+
+\end{document}

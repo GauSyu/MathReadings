@@ -1,0 +1,1649 @@
+% !TeX program = xelatex
+% One-file lecture handout. Compile twice with XeLaTeX (TeX Live 2026).
+\documentclass[12pt,noamsfonts,a4paper]{amsart}
+\usepackage[margin=25mm,headheight=16pt,headsep=13pt,footskip=29pt]{geometry}
+\usepackage{mathtools,needspace}
+\usepackage{array}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=6500
+\brokenpenalty=8000
+\usepackage{newtxtext}
+\usepackage[varg]{newtxmath}
+\usepackage[cal=euler,bb=dsfontserif]{mathalpha}
+\usepackage{booktabs,xcolor,mathcommand,physics2,fancyhdr,tikz}
+\usephysicsmodule{ab}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,pdflang={en-US},bookmarksnumbered,colorlinks,pdfstartview=FitH]{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{182D43}
+\definecolor{ocean}{HTML}{006C70}
+\definecolor{copper}{HTML}{A14B24}
+\definecolor{slate}{HTML}{486376}
+\definecolor{mist}{HTML}{ECF5F4}
+\definecolor{blue}{HTML}{184E8A}
+\hypersetup{linkcolor=blue,urlcolor=ocean,citecolor=ocean,pdftitle={Arithmetic rigidity in Schanuel's conjecture},pdfsubject={A reading of the mean order bound and simultaneous specialization},pdfauthor={AI-generated reading guide}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt plus 1pt minus 0.7pt}
+\setlength{\emergencystretch}{1.8em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}SCHANUEL'S CONJECTURE}
+\fancyhead[R]{\small\sffamily\color{ocean}ARITHMETIC RIGIDITY}
+\fancyfoot[L]{\footnotesize\color{slate}\hyperlink{start}{Reading guide}\quad / \quad\hyperlink{refs}{Sources and notation}}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcounter{unit}
+\mathtoolsset{showonlyrefs,showmanualtags}
+\numberwithin{equation}{unit}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\sz}{size}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\GL}{GL}
+\declaremathcommand{\Z}{\mathbb{Z}}
+\declaremathcommand{\Q}{\mathbb{Q}}
+\declaremathcommand{\C}{\mathbb{C}}
+\declaremathcommand{\E}{\mathbb{E}}
+\declaremathcommand{\kk}{\overline{\mathbb{Q}}}
+\declaremathcommand{\OO}{\mathcal{O}}
+\declaremathcommand{\mm}{\mathfrak{m}}
+\declaremathcommand{\HH}{\mathcal{H}}
+\declaremathcommand{\RR}{\mathcal{R}}
+\declaremathcommand{\VV}{\mathcal{V}}
+\declaremathcommand{\Prob}{\mathbb{P}}
+\declaremathcommand{\sg}{\sigma}
+\declaremathcommand{\high}{\mathrm{hot}}
+\declaremathcommand{\low}{\mathrm{cold}}
+\NewDocumentCommand{\spot}{m}{\textcolor{ocean}{\sffamily\bfseries #1}}
+\NewDocumentCommand{\lead}{m}{\par\Needspace{3.4\baselineskip}\smallskip\textcolor{ink}{\sffamily\bfseries #1}\quad\ignorespaces}
+\NewDocumentCommand{\point}{m}{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par}
+\NewDocumentCommand{\topic}{mmm}{\par\Needspace{9\baselineskip}\addvspace{16pt}\refstepcounter{unit}\label{pg:#1}\hypertarget{#1}{}\pdfbookmark[1]{#3}{bookmark-#1}\noindent{\sffamily\bfseries\small\color{copper}#2\enspace /\enspace \ifnum\value{unit}<10 0\fi\theunit}\par\vspace{2pt}{\LARGE\bfseries\color{ink}#3\par}\vspace{3pt}}
+\NewDocumentCommand{\reflink}{mmm}{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/#1/build/main.tex\#L#2}{#3}}
+\NewDocumentCommand{\SC}{mm}{\reflink{Schanuels-conjecture-December-11-2026}{#1}{S\,·\,#2}}
+\NewDocumentCommand{\MO}{mm}{\reflink{Monodromy-and-algebraic-relations-among-periods-December-11-2026}{#1}{M\,·\,#2}}
+\NewDocumentCommand{\AD}{mm}{\reflink{Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026}{#1}{A\,·\,#2}}
+\NewDocumentCommand{\AT}{mm}{\reflink{Arithmetic-tensor-geometry-December-11-2026}{#1}{T\,·\,#2}}
+\NewDocumentCommand{\source}{m}{\par\nobreak\smallskip\noindent\begin{minipage}{\linewidth}\raggedright\color{slate}\footnotesize\hrule height .35pt\vspace{5pt}\noindent\textsf{Sources}\enspace #1\par\end{minipage}\par}
+\NewDocumentCommand{\jump}{mm}{\hyperlink{#1}{#2}}
+\NewDocumentCommand{\route}{mmm}{\textcolor{copper}{\sffamily\bfseries #1}\enspace & \jump{#2}{#3}&\hyperlink{#2}{\pageref*{pg:#2}}\\[4pt]}
+\NewDocumentCommand{\continuation}{mmm}{\par\Needspace{7\baselineskip}\addvspace{13pt}\phantomsection\label{pg:#1}\hypertarget{#1}{}\pdfbookmark[2]{#3}{bookmark-#1}\noindent{\sffamily\bfseries\small\color{copper}#2\enspace /\enspace \ifnum\value{unit}<10 0\fi\theunit\enspace ·\enspace DETAIL}\par\vspace{2pt}{\LARGE\bfseries\color{ink}#3\par}\vspace{3pt}}
+\NewDocumentCommand{\apart}{mm}{\par\Needspace{6\baselineskip}\addvspace{12pt}\phantomsection\label{pg:#1}\hypertarget{#1}{}\pdfbookmark[2]{#2}{bookmark-#1}{\large\bfseries\color{ocean}#2\par}\nobreak}
+\NewDocumentCommand{\sublead}{m}{\par\Needspace{5\baselineskip}\addvspace{9pt}{\large\bfseries\color{ink}#1\par}\nobreak}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\rk}{rk}
+\begin{document}
+\fontsize{11.6pt}{16.0pt}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\hypertarget{start}{}\pdfbookmark[0]{Arithmetic rigidity in Schanuel's conjecture}{handout}
+{\small\sffamily\bfseries\color{copper}OPENAI MATH \quad /\quad FAMILY 382 \quad /\quad AI-GENERATED GUIDE \hfill 13 DEC 2026}\par
+\vspace{8pt}
+{\fontsize{30}{35}\selectfont\bfseries\color{ink}Arithmetic rigidity\par}
+{\Large\bfseries\color{ink}The uniform bound in Schanuel's conjecture\par}
+\vspace{6pt}
+
+If a polynomial vanishes identically on an analytic germ, it passes every test that asks for its first few Taylor coefficients to vanish. If many independent polynomials do this, their mean order of vanishing, truncated at $n$, may grow in proportion to $n$. OpenAI's proof of Schanuel's conjecture needs to rule out precisely this behavior.
+
+Take the space $Q_d$ of polynomials of degree at most $d$ on an affine $h$-plane. Test them only on a prescribed intersection. Let $F^j$ consist of those whose Taylor terms of degree below $j$ vanish there. At specially chosen points the main paper proves
+\[
+ \boxed{\quad
+ \frac{1}{\dim Q_d}\sum_{j=1}^{n}\dim F^j\leqslant C_{\rm ar}\,d
+ \quad}
+ \qquad C_{\rm ar}\ \text{independent of }d,n.
+\]
+With $d$ fixed, doubling the cutoff could in principle almost double the left side. How does arithmetic prevent this? We use \emph{arithmetic rigidity} for the sequence of arguments that answers this question.
+
+\lead{Prerequisites}The main argument uses linear algebra, field extensions, polynomial rings, local rings and Taylor series. We explain what a $2$-adic lattice, a Hodge filtration and a $\mathrm{CAT}(0)$ space do as each appears. For deeper constructions we specify the results used and the conditions under which they apply.
+
+\lead{Reading guide}Click a topic or its page number. Readers familiar with the reduction in the main paper can start with \jump{ineq}{the calculation in Section 03}.
+\par\smallskip
+\begin{tabular}{@{}lp{.74\linewidth}r@{}}
+\route{Intro}{motivation}{From Schanuel to the mean order of vanishing}
+\route{01–03}{rows}{Why the rows must be compared simultaneously}
+\route{04–07}{jets}{A transverse flag and the index of the orbit lattice}
+\route{08–09}{flags}{Stabilization and the lower bound for active length}
+\route{10–14}{generate}{Turning jet conditions into log volume tests}
+\route{15–18}{adelic}{Adelic comparison and a single choice of embeddings}
+\route{19}{close}{Checking the hypotheses and reaching a contradiction}
+\route{Index}{refs}{Sources, notation, examples and scope of verification}
+\end{tabular}
+\source{\SC{1464}{Prop. 6.1, p. 17}\quad \MO{3046}{Prop. 7.1, p. 39}\quad \MO{2633}{Thm. 5.5, p. 34}. See the index for S, M, A and T.}
+
+\clearpage
+\phantomsection\label{pg:motivation}\hypertarget{motivation}{}\pdfbookmark[1]{From Schanuel to the mean order of vanishing}{bookmark-motivation}
+{\sffamily\bfseries\small\color{copper}INTRODUCTION}\par
+{\LARGE\bfseries\color{ink}Why Taylor coefficients enter Schanuel's conjecture\par}
+\medskip
+For every $z=(z_1,\ldots,z_m)\in\C^m$, Theorem 1.1 of S asserts that
+\[
+ \trdeg_{\Q}\Q(z_1,\ldots,z_m,e^{z_1},\ldots,e^{z_m})
+ \ \geqslant\ \dim_{\Q}\langle z_1,\ldots,z_m\rangle_{\Q}.
+\]
+The right side counts independent directions after allowing for rational linear relations. Field derivations measure the left side. They turn a question about all polynomial relations into a count of independent first-order directions.
+
+\sublead{Two meanings of the differential}
+Write $y=e^z$. Ordinary differentiation along a holomorphic curve satisfying $y=\exp z$ gives $dz=dy/y$. Now retain only the field operations on complex numbers. A field derivation $\delta:\C\to\C$ is additive and satisfies the Leibniz rule. It need not be continuous. It respects every polynomial identity, but the exponential chain rule need not hold.
+
+Kähler differentials encode all such derivations at once. For $z\in\C$ put
+\[
+ w(z)=dz-\frac{d(e^z)}{e^z}\in\Omega^1_{\C/\Q}.
+\]
+Evaluating a complex linear functional on $w(z)$ gives exactly $\delta z-\delta(e^z)/e^z$. For instance, $w(1)=-de/e$, whereas $w(\theta)=d\theta$ for $\theta=2\pi i$. The exponential addition law and the Leibniz rule imply $w(z+z')=w(z)+w(z')$, so $w$ is $\Q$-linear.
+
+Theorem 1.5 of S proves the stronger equality
+\[
+ \dim_{\C}\langle w(z_1),\dots,w(z_m)\rangle_{\C}
+ =\dim_{\Q}\langle z_1,\dots,z_m\rangle_{\Q}.
+\]
+Why does this suffice? Take a transcendence basis of $K=\Q(z,e^z)$. In characteristic zero, differentiating the remaining algebraic relations expresses every element of $dK$ in the span of the differentials of this basis. Extending the basis to a transcendence basis of $\C$ shows that these differentials remain independent. Thus the complex span of $dK$ has dimension $\trdeg_\Q K$ and contains every $w(z_i)$.
+
+\sublead{A direction forbidden by minimality}
+Suppose the rank equality fails. By rational linearity we may adjoin $\theta$ and choose a rational basis starting with it. The rank deficit cannot decrease. Take $s$ minimal such that $\theta,z_1,\ldots,z_s$ are rationally independent while $d\theta,w(z_1),\ldots,w(z_s)$ are complex linearly dependent. If every $y_i=e^{z_i}$ is algebraic then $dy_i=0$, a case excluded by the \jump{fixed}{fixed line test in Section 03}. Relabel so that $y_1$ is transcendental.
+
+Take a smooth open neighborhood $W$ of $x=(\theta,z,y)$ in its algebraic locus over $\kk$, with coordinates $(t,Z,y)$. This retains precisely the polynomial relations at $x$, so $Z$ and $\log y$ can now vary separately. Choose the logarithm with $\log y(x)=z$ and set
+\[
+ \Phi=\left(\frac t\theta,\frac{Z-\log y}{\theta}\right),\qquad
+ (a,b)(a',b')=(aa',b+ab').
+\]
+This multiplication makes the target the affine group $M=\mathbf G_m\ltimes\mathbf G_a^s$, with $\Phi(x)=1$. Translating tangent vectors back to the identity on the left gives an algebraic differential
+\[
+ \omega=\Phi^{-1}d\Phi
+       =\left(\frac{dt}{t},\frac{dZ-dy/y}{t}\right).
+\]
+Here $d$ differentiates on $W$ and $\theta$ in the denominator of $\Phi$ is a fixed complex constant. Since $x$ is generic over $\kk$, every tangent vector at $x$ comes from a derivation $\kk(x)\to\C$ and extends to a derivation on $\C$. Thus the components of $\theta\omega_x$ measure exactly the field differentials above.
+
+Write $A_x=\omega_x(T_xW)$. Our dependence says that $A_x$ is a proper subspace of $\C^{s+1}$. Given $0\ne m\in\Q^s$, take an integral matrix $L$ of rank $s-1$ with $\ker L=\C m$. Project along $(0,m)$. The remaining components come from $d\theta$ and $w((Lz)_i)$. By minimality of $s$ the projection has image $\C^s$. Consequently $\dim A_x=s$ and the projection is injective on $A_x$. In particular,
+\[
+              A_x\cap(\{0\}\times\Q^s)=\{0\}.
+\]
+It now suffices to produce a nonzero integral translation in $A_x$.
+
+\apart{germ-intro}{What a subgroup germ would give us}
+Proposition 2.1 of S supplies an algebraic subgroup $H\subset M_\C$ with $(H,1)\subseteq\Phi(W,x)$ and a vector $v\in T_xW$ satisfying $\omega_x(v)\in\Lie H$ and $dy_1(v)\ne0$. The notation $(H,1)$ means we only ask about the germ at the identity. By constant rank, $B=\Phi^{-1}(H)$ maps submersively to $H$ locally and $y_1$ varies on $B$.
+
+Why not take a residue on $B$ immediately? Near $x$, $y_1$ is a unit. Its zeros and poles are elsewhere, and we must retain the value of $\Phi$ to bring their residues back to $A_x$. Take the Zariski closure $G$ of the graph of $\Phi|_B$ in $W_\C\times H$, with second coordinate $u=(a,b)$. On $G$ we have $t=\theta a$. Set
+\[
+ F_{\rm gr}=(Z-\log y)/\theta-b,\qquad
+ dF_{\rm gr}=(dZ-dy/y)/\theta-db .
+\]
+Although $F_{\rm gr}=0$ on the original graph, $dF_{\rm gr}$ can be nonzero on the full tangent space of $G$. Its image on the locus of maximal rank is a fixed space $D$. Indeed, near a graph point of maximal rank the constant rank theorem gives a single local image manifold. Nearby graph points all map to the same point $0$ and give the same tangent space there. Every nonempty open patch of the graph is Zariski dense in $G$, so the algebraic Gauss map is constant wherever defined.
+
+On a normal projective model of $G$, choose a prime divisor $E$ where $y_1$ has a zero or pole. Write $y_i=\xi^{m_i}h_i$ in a local parameter $\xi$, with $h_i$ a unit. Then
+\[
+ \frac{dy_i}{y_i}=m_i\,\frac{d\xi}{\xi}+\frac{dh_i}{h_i},
+ \qquad \Res_E(-\theta\,dF_{\rm gr})=(m_i)_i.
+\]
+An exact meromorphic differential has zero residue, as one sees by differentiating a Laurent series term by term. Every constant linear functional annihilating $D$ therefore annihilates the residue. Thus $0\ne m\in D\cap\Z^s$.
+
+Differentiating $\Phi u^{-1}$ at graph points gives
+\[
+ (0,dF_{\rm gr})=\Ad(u)(\omega-u^{-1}du).
+\]
+Here $\Lie H\subseteq A_p$ and $\Ad(a,b)(0,m)=(0,am)$, so $(0,m)\in A_p$. Let graph points of maximal rank tend to $x$. Since $A_p$ has constant dimension, $(0,m)\in A_x$, exactly the direction excluded by minimality.
+\source{\SC{379}{§1.1, differentials}\quad \SC{571}{§2, minimality}\quad \SC{645}{Prop. 2.1}\quad \SC{660}{graph}\quad \SC{695}{residue}.}
+
+\apart{whymean}{Turning the existence of a subgroup into a count}
+We can now specify what arithmetic has to supply. The main paper constructs small analytic sheets $\mathcal S$ approaching $x$, on which $y_1$ varies freely. The Galois action gives a candidate $H$ on each sheet. Fix $p\in\mathcal S$, put $\Phi_p(w)=\Phi(p)^{-1}\Phi(w)$ and $Y_p=\Phi_p(W,p)$. We need
+\[
+ \underbrace{\Phi_p(\mathcal S,p)\ \subseteq\ (H,1)}_{\text{one direction in }\Lie H}
+ \quad\subseteq\quad
+ \underbrace{Y_p}_{\text{image germ of }W} .
+\]
+The first inclusion uses low-height linear equations and a gap estimate. It puts the image of the sheet in $H$. For the second we must reach \emph{every} nearby point of $H$ from $W$. Finding a single direction that satisfies the equations is far from sufficient.
+
+\lead{Try a line}Suppose the intersection on a line with coordinate $u$ is defined by $u^\nu=0$. Restrict $Q_d=\langle1,u,\ldots,u^d\rangle$ to it, then reduce modulo $u^j$. The visible dimension is at most $\min(j,\nu)$. Every $u^a$ with $a\geqslant\nu$ is invisible at every order. For $n=Ld$, at least $d+1-\nu$ basis vectors contribute $n$, so the mean is at least
+\[
+ \frac{(d+1-\nu)Ld}{d+1}\geqslant Ld-L\nu \qquad (d\geqslant\nu).
+\]
+If the whole line lies in $Y_p$, there is no such equation. For $n\geqslant d$ the orders are $0,1,\ldots,d$, with mean $d/2$. The direction of the effect matters. A smaller intersection makes more polynomials vanish, raising the mean order.
+
+\lead{Return to dimension $h$}If $H$ fails to lie in $Y_p$, one nonzero equation reduces the visible jet dimension to $O(j^{h-1})$. Crucially the constant is uniform in $p,H$, by the Noetherian argument in \jump{contradiction}{Section 19}. Meanwhile $\dim Q_d=\binom{d+h}{h}$ grows like $d^h$. For $n=Ld$, most of the space therefore contributes the full $Ld$. An arithmetic bound $C_{\rm ar}d$ independent of $L$ gives a contradiction by choosing $L>C_{\rm ar}$ first and $d$ large afterwards.
+
+\point{The next eighteen sections answer one question. Evaluation at the identity sees only a constant term. How can different Galois realizations use this information to control the average of all the higher vanishing conditions?}
+\source{\SC{1031}{§4, two inclusions}\quad \SC{1248}{§5, contact}\quad \SC{1436}{§6, mean}\quad \SC{1728}{§7, contradiction}. The line is an illustrative example.}
+
+\topic{rows}{MEAN ORDER}{Why comparing one row at a time fails}
+Set the geometry aside for a moment. Let $Q$ be a rational vector space of dimension $q$ and $\Lambda$ a lattice, the free $\Z$-module generated by a rational basis. We want to record vanishing conditions on $Q_\C$ and a Galois action on $\Lambda/2^l\Lambda$. One choice of lattice gives both operations a common set of coordinates.
+
+Let $F^j\subseteq Q_\C$ be the space of elements of order at least $j$. This gives a descending filtration
+\[
+ Q_\C=F^0\supseteq F^1\supseteq\cdots\supseteq F^n\supseteq F^{n+1}=0.
+\]
+The final zero is imposed by hand. Even a vector vanishing identically on the intersection receives order only $n$. Starting with the smallest nonzero subspace, extend a basis at each step to get an adapted basis. Every step is spanned by a subset of it. Write $a_1,\ldots,a_q$ for the last indices at which the basis vectors occur. Exactly $\dim F^j$ of them have index at least $j$. Counting by layers or by vectors gives
+\[
+ h(F)=\sum_{j=1}^{n}\dim F^j=\sum_{\nu=1}^{q}a_\nu .
+\]
+The integral row $e$ of evaluation at the identity satisfies $eF^1=0$. This alone gives no bound on $h(F)$. Evaluation at zero has the same matrix on $1,z^m,\ldots,z^{dm}$ and on $1,z,\ldots,z^d$, yet the untruncated mean grows from $d/2$ to $md/2$.
+
+\sublead{Why we need another realization}
+An integral row is a homomorphism $\Lambda\to\Z$, hence a row of integers in any lattice basis. We can compute it to any precision $2^l$. Its complex kernel contains $F^1$. Imagine finding many such rows annihilating the same $F^1$. If they spanned the dual, $F^1$ would vanish. In actual examples $F^1$ can be a hyperplane.
+
+M assigns each row a receiving embedding at which to perform ordinary evaluation. Treating the embeddings as realizations of a single algebraic point lets us specify all these operations using the same algebraic data.
+
+\lead{Packets}A packet consists of embeddings of one closed point that carry a finite marking, a basis chosen to the required precision, to a prescribed lift. Packet $0$ keeps the original marking. Packet $i$ realizes the marking for $g_i$. See \jump{packets}{Section 05} for existence and size.
+
+\lead{The additional data}Let $\Gamma$ be the arithmetic image acting on $\Lambda\otimes\Z_2$. Choose $q$ translates $e_i=e g_i$ whose span has sufficiently small index in the dual lattice. We absorb the representation into $g_i$. Even for rational $g_i$, the identity $eF^1=0$ would not imply $e_iF^1=0$. In general $e_i$ has $2$-adic coefficients and cannot act directly on a complex flag. What we use is the following comparison at finite level.
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth]
+\node (x) at (0,1.25) {$\Lambda/2^l\Lambda$};
+\node (y) at (6.3,1.25) {$\Lambda/2^l\Lambda$};
+\node (a) at (0,0) {$\Z/2^l\Z$};
+\node (b) at (6.3,0) {$\Z/2^l\Z$};
+\draw[->,thick,ocean] (x) -- node[above] {$g_i\bmod 2^l$} (y);
+\draw[->] (x) -- node[left] {$e_i$} (a);
+\draw[->] (y) -- node[right] {$e$} (b);
+\draw[->] (a) -- node[below] {$\mathrm{id}$} (b);
+\node[anchor=east,text=slate] at (-1.2,1.25) {packet $0$};
+\node[anchor=west,text=slate] at (7.5,1.25) {packet $i$};
+\end{tikzpicture}
+\end{center}
+On the right we use $e$, so $eF^1=0$ is available there. The horizontal transport only works up to the known precision $l\leqslant m$. The instruction $e_i$ on the left becomes precisely $e_i g_i^{-1}=e$ on the right. Thus the source has $q$ different rows to estimate, while every receiver needs only the same fact about its own first filtration step. Equality of the corresponding \emph{sizes} will require Theorem 5.5 of M.
+
+\lead{A test of the quantifiers}Take the coordinate rows on $\mathbf F_2^2$. Test the first on $U_1=\langle(0,1)\rangle$ and the second on $U_2=\langle(1,0)\rangle$. Both images vanish. Together the rows form the identity, yet neither space vanishes.
+
+\point{We need $\exists\,\sigma_0,\sigma_1,\ldots,\sigma_q\ \ \forall i$. If every row has its own source $\sigma_{0,i}$, the individual comparisons cannot be added to bound a single source.}
+\source{\MO{213}{§1, pp. 2–3}\quad \SC{1646}{§6.2, pp. 18–19}\quad \MO{3074}{§7, pp. 39–40}. The second real coordinate is suppressed.}
+
+\topic{bands}{MEAN ORDER}{Covering a digit band with limited precision}
+Let $k$ be the growing arithmetic scale and $r=\log k$. Other logarithm bases will be indicated. We call $D_k$ \emph{subpower}, written $k^{o(1)}$, when $\log D_k/\log k\to0$. Constants and $(\log k)^5$ qualify, while $k^{0.001}$ does not. The unit is natural. About $\epsilon\log_2 k$ binary digits distinguish $k^\epsilon$ values, giving a normalized log count of $\epsilon$.
+
+The papers often take the macroscopic limit along a nonprincipal ultrafilter. This selects limits of bounded real sequences simultaneously and respects finite sums and inequalities. If an ordinary $\limsup$ bound fails, we can take such a limit along a subsequence violating it by a fixed amount. A limiting comparison can therefore rule out the original failure. Two inequalities, with different directions, govern the argument. First check them for finite groups.
+
+\lead{Rule I. Combine rows}For a subgroup $B\subseteq A$ and $f=(f_i)_i$, counting gives
+\[
+ |B|=|B\cap\ker f|\cdot|f(B)|
+ \leqslant |\ker f|\prod_i |f_i(B)|.
+\]
+Write $\Lambda_2=\Lambda\otimes\Z_2$. Suppose the $q$ rows have nonzero Smith factors $2^{v_1},\dots,2^{v_q}$. On $l$ digits with two real copies the joint kernel has size
+\[
+ 2^{2\sum_i\min(l,v_i)}\leqslant D^2,
+ \qquad D=2^{\sum_i v_i}=[\Lambda_2^\vee:\textstyle\sum_i\Z_2 e_i].
+\]
+Indeed, multiplication by $2^v$ on $\Z/2^l\Z$ has kernel the multiples of $2^{l-v}$ if $v<l$, hence $2^v$ elements. If $v\geqslant l$ the whole group lies in the kernel. Multiply over the independent directions, including a second copy for the imaginary part. This explains the exponent and why $D\leqslant k^{o(1)}$ suffices.
+
+\lead{Two properties of a state}For $B\subseteq A$, the number $\log|B|/r$ measures its normalized digit content. A complex flag cannot simply be reduced modulo $2^l$ to give such a $B$. M turns it into a geometric object $X$ on a finite label set, called a state. The operation $f_!X$ plays the role of image, and $\sz$ is an additive normalized measurement. Section 08 constructs these objects. For flag states Lemma 5.1 of M supplies the counting substitute
+\[
+ 0\leqslant\sz X-\sz(f_!X)\leqslant\lim\frac{\log|\ker f|}{r}.
+\]
+The right side is zero here. The image of the combined map is bounded by the product of the row images, giving
+\[
+ \tag{I}\sz X\leqslant\sum_i\sz((f_i)_!X).
+\]
+
+\lead{Rule II. Reassemble a row}Digit $j$ sits at $j\log 2/r$. Each complex wire has two real copies. Split a long band into a bounded number of short intervals $J$ using powers of two. To see the inequality direction, take a filtered map $f$ with steps $A_j,B_j$. For $U\subseteq A$,
+\[
+ f(U\cap A_j)\ \subseteq\ f(U)\cap B_j.
+\]
+The left requires a preimage in that step. The right requires only the image to belong to the step. Passing to $B_j/B_{j+1}$ preserves the inclusion. Grading the arrow $X\to f_!X$ gives
+\[
+ (f_J)_!X_J\leqslant(f_!X)_J,\qquad
+ \tag{II}\sum_J\sz((f_J)_!X_J)\leqslant\sz(f_!X).
+\]
+Here $X_J$ is obtained by restricting to a subgroup and then dividing out a deeper step. The papers call this graded state a \emph{residue}. This use of the word refers to retained information, distinct from the meromorphic residue in the introduction. The size of the entire band is the sum of the sizes of its intervals. Acting on $2^b\Lambda/2^{b+l}\Lambda$ requires only $f\bmod 2^l$, regardless of $b$.
+
+Given $\epsilon>0$, fix $R$ first. Even on a band of width $2R$, splitting into slightly more than $2R/\epsilon$ intervals keeps the precision needed for each transport within $\lfloor\epsilon\log_2 k\rfloor$ digits for large $k$. A bounded number of $o(1)$ losses still sums to $o(1)$.
+
+\point{\textbf{Strict inequality.} Take $f(x)=2^a x$ on $\Z/2^{2a}\Z$ and split at $2^a$. The two induced maps vanish, yet the full image has $2^a$ elements. For $a\asymp\log k$ the discrepancy survives normalization. This explains the direction of (II).}
+\source{\MO{2145}{Lemma 5.1 and (5.1)–(5.2), pp. 28–29}\quad \AD{8196}{Thm. D.9, p. 108}. For general states see \jump{flags}{Section 08}.}
+
+\topic{ineq}{MEAN ORDER}{Deriving the mean order bound row by row}
+We can now turn Proposition 7.1 of M into a calculation. For the moment grant three inputs. First, $q$ Galois translates generate a module of subpower index in the dyadic dual (Sections 06–07). Second, a state records flag indices and obeys both rules of Section 02 for integral maps (Sections 08–09). Third, a prescribed finite table of measurements can be compared simultaneously across the packets (Sections 10–18). These inputs require, in particular, a low-height chain and frames with suitable bounds. Section 19 verifies the hypotheses.
+
+Fix the rank $q$ of $Q$ and the cutoff $n$. Choose a sufficiently wide band $[-R,R]$. Let $X_i$ be the flag state at the chosen point of packet $i$. Assume weights and Hodge indices have absolute value at most $a$. Write $\wt(Q)=\sum_m m\dim\gr_m^W Q$, so $|\wt(Q)|\leqslant aq$. All sizes below are normalized limiting values.
+
+\sublead{Why two flags enter the formula}
+On the same $Q$ we have the jet filtration $F$ we want to measure and the original Hodge filtration $G$. Orders in $F$ may grow with $n$. The weights of the initial system constrain the indices of $G$. Call them the \emph{active} and \emph{dormant} flags respectively. For a finite descending filtration $J$ set $\gr^p_J=J^p/J^{p+1}$ and $h(J)=\sum_p p\dim\gr^p_J$. For nonnegative indices this is the count in Section 01.
+
+A weight $m$ Hodge piece splits into types $(p,m-p)$. Conjugation interchanges the two positions, whose average is $m/2$. Summing with multiplicities on each piece and then over $m$ gives $2h(G)=\wt(Q)$. This turns the unwanted contribution from $G$ into a controlled number.
+
+\lead{Read the source}Write $\eta_{(i)}$ for the active length at the chosen realization in packet $i$. For the original packet, Section 08 gives $2Rq-\wt(Q)+2\eta_{(0)}h(F)+2(1-\eta_{(0)})h(G)$. Substituting the identity above yields
+\[
+ \tag{1}\sz X_0=2Rq+\eta_{(0)}\bigl(2h(F)-\wt(Q)\bigr).
+\]
+
+\lead{Bound a receiver}Give a one-dimensional target weight $-a$, active index $0$ and dormant index $a$. Its active filtration is zero for $j\geqslant1$ and full for $j\leqslant0$. Thus $eF^1=0$ makes $e$ compatible with that filtration. The increasing weight filtration is already full at $-a$, and the descending dormant filtration is still full at $a$. All three conditions on the map hold at once. The target need only be a permissible test wire. It need not come from a mixed Hodge structure. Thus $e$ gives an arrow, and the target bounds the size of the image,
+\[
+ \tag{2}\sz(e_!X_i)\leqslant 2R+a+2(1-\eta_{(i)})a
+ \leqslant 2R+(3-2\eta_0)a .
+\]
+The values $\eta_{(i)}$ may differ. The number $\eta_0$ is a common positive lower bound. In (2) the $3a$ splits into $a$ from the negative sign on the target weight and $2a$ from the largest allowed dormant contribution.
+
+\lead{One simultaneous comparison}List every test $(i,J)$ before choosing embeddings. Apply Theorem 5.5 of M to this entire table for the marked equality below.
+\[
+\begin{aligned}
+ \sz X_0
+ &=\sum_J\sz X_{0,J}
+ \ \overset{\mathrm{I}}{\leqslant}\ \sum_{i,J}\sz((e_i)_!X_{0,J})\\
+ &\overset{\mathrm{M\,5.5}}{=}\sum_{i,J}\sz(e_!X_{i,J})
+ \ \overset{\mathrm{II}}{\leqslant}\ \sum_i\sz(e_!X_i)
+ \ \leqslant\ 2Rq+(3-2\eta_0)aq .
+\end{aligned}
+\]
+The order of operations matters. On the left we control the joint kernel for each $J$ because all $e_i$ measure the same realization in packet $0$. On the right we fix $i$ and sum over $J$ to use the bound on the entire band at a single receiver. Compare with (1), cancel $2Rq$, use $\wt(Q)\leqslant aq$ and divide by $\eta_{(0)}q>0$. We obtain
+\[
+ \boxed{\displaystyle
+ \frac{2h(F)}q\leqslant a+\frac{3-2\eta_0}{\eta_{(0)}}a
+ \leqslant\frac{3-\eta_0}{\eta_0}a .}
+\]
+Strictly this bounds a $\limsup$ at the selected points. In S we have $a=2d$. The width $R$ can grow with $n$ because it has canceled. The one remaining constant that needs uniform control is $\eta_0$.
+
+\point{Keep three costs separate. The index causes a normalized error tending to zero. Finite precision affects the number of intervals. The receiver never uses a jet condition beyond the first step, so its target size contains no $n$.}
+\source{\MO{3046}{Prop. 7.1, pp. 39–40}\quad \MO{2314}{Thm. 5.2, p. 30}\quad \SC{1464}{Prop. 6.1, p. 17}.}
+
+\continuation{fixed}{MEAN ORDER}{Rigidity at a single point}
+First hold the endpoint fixed. Let $V$ be a system over a number field satisfying the presentation hypotheses of M, let $c_V$ be its Betti to de Rham comparison and $e$ an integral Betti row. Suppose the Galois orbit of $e$ still spans the entire $\Q_2$-dual after every finite extension. Corollary 7.2 of M asserts
+\[
+ \ker(e\,c_V^{-1})\ \cap\ V_{\rm dR}(\kk)=0 .
+\]
+Over $\C$ this kernel is typically a large hyperplane. The force of the assertion is that it contains no line defined over $\kk$.
+
+\lead{Place a line arbitrarily high}Suppose $v\ne0$ belongs to that intersection. Put
+\[
+ F^0=V_{\rm dR},\qquad F^1=\cdots=F^n=\kk v,\qquad F^{n+1}=0 .
+\]
+Transversality is automatic at a point. Pass to a finite extension defining $v$ and the required data. Every packet now fixes the data of the line and at every receiver $e$ annihilates the first step. The orbit index is a fixed constant. Neither $q=\dim V$ nor the weight bound $a$ depends on $n$. Yet the estimate above gives
+\[
+ \frac{n}{q}=\frac{h(F)}q\leqslant\frac{3-\eta_0}{2\eta_0}a .
+\]
+Increasing $n$ contradicts this. If $\eta$ could decay like $1/n$, the argument would fail.
+
+\lead{Compute the rows}Take $z=\log 2$, $y=2$, $\theta=2\pi i$. No nontrivial integral power of $2$ is a root of unity. The Kummer image is Zariski dense in $\mathbf G_m\ltimes\mathbf G_a$ and its translation subgroup contains some $u\ne0$. Choose a cyclotomic value $a_0\ne1$. In the basis $1,a,b$ of $A_1$ three evaluations have matrix
+\[
+ \begin{pmatrix}1&1&0\\1&1&u\\1&a_0&b_0\end{pmatrix},
+ \qquad \det=-u(a_0-1)\ne0 .
+\]
+We may invert orbit elements here. For every fixed $d$, a polynomial in $A_d$ killed by every row vanishes on a Zariski dense set, hence is zero. If $P(\theta,\log2)=0$ with algebraic coefficients, take $d\geqslant\deg P$ and apply the fixed line test to $e_0\rho(c)^{-1}P=P(\theta,\log2)$. This gives $P=0$, proving algebraic independence of $\theta$ and $\log 2$ from the mean bound.
+
+\point{When the endpoint varies, an arbitrarily chosen line generally violates transversality. We will use a whole jet filtration in place of raising a single line.}
+\source{\MO{3176}{Cor. 7.2, fixed line test}\quad \SC{859}{Lemma 3.1}\quad \SC{950}{polynomial action}\quad \SC{999}{Prop. 3.2}.}
+
+\topic{jets}{ARITHMETIC DATA}{Putting variable jets in a fixed system}
+Let $\theta=2\pi i$, $x=(\theta,z,\exp z)$, and let $W$ be a smooth affine open in the locus of $x$ over $\kk$, with coordinates $(t,Z,y)$. Choose $\log y(x)=z$ near $x$. Set
+\[
+ M=\mathbf G_m\ltimes\mathbf G_a^s,\qquad
+ \Phi=\left(\frac{t}{\theta},\frac{Z-\log y}{\theta}\right),\qquad
+ \Phi_p(w)=\Phi(p)^{-1}\Phi(w).
+\]
+Let $Y_p$ be the image germ of $\Phi_p$ at $p$. A sheet is the image of an analytic section of a finite cover over a polydisk. On each selected sheet, the Zariski closure $H$ of $\Gamma$ is the part of an affine $h$-plane lying in $M$. Let $A_d$ denote polynomials of degree at most $d$, and $I_d$ those vanishing on $H$. Then
+\[
+ Q_d=A_d/I_d,\qquad q=\binom{d+h}{h},\qquad e_0(P)=P(1).
+\]
+How can the same $Q_d$ occur in analysis and arithmetic? Integrating $du/u$ along a path in $\mathbf G_m$ from $1$ to $y_i$ gives a branch of $\log y_i$. Changing the winding adds an integral multiple of $\theta$. In degree one, a loop and a path in relative homology record the change. For compatible $2^j$-th roots the same change multiplies the root by a root of unity. The marking in the next section fixes both coordinate systems.
+
+The action is $\rho(g)P(u)=P(g^{-1}u)$. For $g=(a_0,b_0)$ this sends $a$ to $a/a_0$ and $b$ to $(b-b_0)/a_0$, fixing constants. Thus $A_1$ is stable. Padding with the constant $1$ gives $A_d=\operatorname{Sym}^d A_1$. Section 3.3 of S verifies compatibility in the Betti, de Rham and dyadic realizations, as required for the systems in M.
+
+\sublead{Why restricting a polynomial to the image is insufficient}
+To test order $j$ on $H\cap Y_p$ we may first add corrections to $P$ consisting of equations of $H$ times analytic functions. For instance, if $H$ is given by $b=0$, then $P=b$ vanishes identically on $H\cap Y_p$ but may vanish only to order one on $Y_p$. Omitting the possible correction changes the filtration.
+
+There is also an order of choices. The subgroup $H$ varies with the sheet, while M requires the system to be fixed first. Reserve space for every possible Taylor multiplier at the outset. Once $H$ is known, specify which corrections are legal.
+
+\lead{Build a transverse filtration first}Let $\mathcal T$ consist of all monomials of degree below $n$ in fixed étale coordinates on $W$. In the algebraic frame $\sigma=(t,Z)$ of $U=A_d\oplus A_d^{\mathcal T}$ define $F^j(p)$ by
+\[
+ P\circ\Phi_p+\sum_{T\in\mathcal T}T\,(P_T\circ\Phi_p)\in\mm_p^j .
+\]
+A horizontal extension transports initial data at $p$ to $w$ by the flat connection. In this frame its matrix is $\rho(\Phi(w)^{-1}\Phi(p))$. Evaluation at the identity then gives exactly $P(\Phi_p(w))$. The displayed condition takes jets of the fixed row
+\[
+ \lambda_w(P,(P_T))=P(1)+\sum_T T(w)P_T(1)
+\]
+along horizontal extensions. Even constant $P_T$ can supply arbitrary scalar jets, so the kernels are subbundles. Their defining rows are the covariant derivatives of evaluation of orders below $j$. One more derivative increases the order by at most one, hence $\nabla F^j\subseteq F^{j-1}\otimes\Omega_W^1$.
+
+No choice of $H$ has been made. If $\lambda_\alpha$ is the dual covariant derivative of order $|\alpha|$ and $\xi$ a local section of $F^j$, then for $|\alpha|<j-1$,
+\[
+ 0=d\langle\lambda_\alpha,\xi\rangle
+   =\langle\nabla^\vee\lambda_\alpha,\xi\rangle
+     +\langle\lambda_\alpha,\nabla\xi\rangle .
+\]
+The first term uses only rows of order below $j$, so it vanishes. The second therefore vanishes too, which puts $\nabla\xi$ in $F^{j-1}$ with differential form coefficients. This one-step drop is how Section 10 can generate the flag from Hodge data.
+
+\lead{Now take the subquotient}On a fixed sheet use the chain with saturated lattices
+\[
+ B_0=I_d\oplus I_d^{\mathcal T}\ \subseteq\
+ B_1=A_d\oplus I_d^{\mathcal T}\ \subseteq U .
+\]
+Write $\OO=\OO^{\mathrm{an}}_{M,1}$, with ideals $J_H,J_Y$ of the two germs. Intersect with $B_1$ and project to $B_1/B_0$. The result is
+\[
+ (F'_p)^j=\ker\bigl(Q_{d,\C}\longrightarrow\OO/(J_H+J_Y+\mm^j)\bigr).
+\]
+Indeed, after pullback the $J_Y$ part disappears. The coefficients of the linear generators of $J_H$ can be truncated at order $j-1$, precisely the corrections supplied by $P_T\in I_d$. Conversely pull back along a local section of $W\to Y_p$ and extend coefficients to the ambient germ. In particular $(F'_p)^1=\ker e_0$. It is the intersection of the \emph{whole} $F^j$ with $B_1$ that we project. Setting $P_T=0$ repeats the erroneous test above.
+
+\lead{Why saturation matters}Intersecting a rational subspace with a lattice gives a saturated sublattice. Its quotient is torsion-free and reduction modulo $2^l$ preserves exactness. For the unsaturated inclusion $2\Z\subset\Z$, reduction modulo $2$ gives the zero map $2\Z/4\Z\to\Z/2\Z$. Saturation keeps the diagram of Section 01 valid on the quotient.
+\source{\SC{598}{§2, affine group}\quad \SC{950}{§3.3}\quad \SC{1171}{§4.2, plane}\quad \SC{1338}{§5, jet test}\quad \SC{1395}{Lemma 5.2, p. 16}.}
+
+\topic{packets}{ARITHMETIC DATA}{Returning to one Galois orbit}
+Section 04 separates two kinds of variation. The system $U$ and its filtration $F$ live over a fixed base. The chosen sheet determines $I_d$. Define the systems, maps and local coordinates over a number field, shrinking the base and taking a fixed finite étale cover if necessary. M calls this a \emph{fixed spreading}. Determine the arithmetic image $\Gamma$ on these data. Later covers that record more and more digits specify only a local marking. Replacing $\Gamma$ each time by the smaller group fixing that marking could remove the very $g_i$ we need.
+
+On the finite cover for the marking we want a closed point $u$ with many conjugates on every prescribed lift. The embeddings realizing one lift form a packet. Write $\delta$ for the least packet mass among all embeddings and $b$ for the projected point.
+
+Here $\operatorname{ht}(b)$ denotes absolute logarithmic height with standard weights over all places. For a reduced rational number $a/b$ it is $\log\max(|a|,|b|)$. If a packet contains one percent of the embeddings, a global mean error could be amplified a hundredfold on that packet. This explains the ratio $(1+\operatorname{ht}(b)+\log k)/\delta$. Proximity of a single algebraic point to $x$ gives little control of it.
+
+\lead{Controlling the ratio}Proposition 2.1 of M selects center coordinates $a$, a number $\kappa>0$ and scales $K$. Every nonzero integer polynomial with $\deg P+\log\|P\|_{\rm c}\leqslant K^\kappa$ satisfies $|P(a)|>\exp(-K^{1-\kappa})$. The degree restriction matters. We will need sections of arbitrarily high powers. Section 2 of M proves a separate estimate on the polydisk of radius $e^{-2K}$ about $a$. For some fixed $\xi>0$ and every $D'\geqslant1$, no nonzero integer polynomial of degree at most $D'$ satisfies both
+\[
+ \log\|P\|_{\rm c}\leqslant D' K^\xi,\qquad
+ \log\|P\|_{\rm ball}\leqslant-D'K^{1-\xi}.
+\]
+The second norm is the supremum on the polydisk. Smallness throughout a region forces many Taylor coefficients to be small at once. This is the extra information used in elimination.
+
+Let $u_K$ be a cutoff concentrated near the target polydisk and its conjugate. Choose $\eta_{\rm app}<\xi$. If the arithmetic divisor $H_{\rm ht}+[2-K^{1-\eta_{\rm app}}u_K]$ were pseudo-effective, adding $H_{\rm ht}+[2]$ would give a big divisor. Some positive multiple $j$ would have a nonzero small section. Its affine polynomial has degree at most $2j$. Cauchy's estimates give $\log\|P\|_{\rm c}=O(j)$, while $\log\|P\|_{\rm ball}\leqslant O(j)-jK^{1-\eta_{\rm app}}$. With $D'=2j$ this violates the two bounds above for large $K$, uniformly in $j$.
+
+Subtracting the cutoff rewards concentration of mass in the target region. Arithmetic intersection duality produces an ample test with measure $\nu$ satisfying
+\[
+ M_{\rm ht}+2<K^{1-\eta_{\rm app}}\rho,\qquad
+ \rho=\int u_K\,d\nu.
+\]
+Here $M_{\rm ht}$ is a normalized height intersection. Section 4 of M takes $k=\lceil K^\lambda\rceil$ with $\max(1-\kappa,1-\eta_{\rm app})<\lambda<1$. The approximation error $\exp(-K^{1-o(1)})$ is then $o(e^{-Ck})$, while $K^{1-\eta_{\rm app}}=o(k)$ on the height side. Each lift receives equal mass upon pullback. Approximating all the lift cutoffs and the height in one list of tests realizes both estimates at \emph{one} closed point,
+\[
+ 1+\operatorname{ht}(A)\leqslant K^{1-\eta_{\rm app}}\rho,\qquad
+ \delta\geqslant\frac{\rho}{4e[E:\Q]} .
+\]
+Here $A$ denotes the affine coordinates downstairs, $e$ the total degree over them and $E$ the field of definition. Division cancels $\rho$, so even small packets are possible. The cost of the fixed shrinking, $[E:\Q]$ and the original cover degree are subpower. Thus $e\leqslant Dk^{o(1)}$ for a new cover of degree $D$. Using $K^{1-\eta_{\rm app}}\ll k^{(1-\eta_{\rm app})/\lambda}$ leaves room for $\log k$ and other subpower factors. This step uses the arithmetic intersection and point approximation results of M §2.
+
+\lead{Keeping the cost affordable}Choose $(1-\eta_{\rm app})/\lambda<\alpha_0<\alpha<1$. On the fine sheet M §4 gives $(1+\operatorname{ht}(b)+\log k)/\delta\leqslant D k^{\alpha_0}$. Write $r_U=\operatorname{rank}U$. Mark only $m=\lfloor\epsilon\log_2 k\rfloor$ digits and take $\epsilon r_U^2<\alpha-\alpha_0$. Then
+\[
+ D\leqslant 2^{m r_U^2},\qquad
+ A_k/\delta\leqslant k^\alpha,\quad A_k=1+\operatorname{ht}(b)+\log k,\quad \alpha<1.
+\]
+A coarse sheet with the same marking also gives $1+\operatorname{ht}(b)\leqslant k^{o(1)}$ and $1/\delta\leqslant D k^{o(1)}$, allowing a change to larger scales. Section 07 will use this freedom.
+
+\point{A large $n$ can make $r_U$ very large. Reduce $\epsilon$ accordingly. The cost is more intervals in Section 02, still a bounded number once $d,n$ are fixed before $k\to\infty$.}
+\source{\MO{399}{Prop. 2.1}\quad \MO{709}{polydisk}\quad \MO{1180}{Lemma 2.6}\quad \MO{1243}{§2, height tests}\quad \MO{1801}{§4, returns}\quad \SC{1659}{§6, marking}.}
+
+\topic{index}{ARITHMETIC DATA}{Why the orbit index is subpower}
+Having $\Gamma e$ span the desired $\Q_2$-space is insufficient. The matrix $\diag(1,2^m)$ is invertible over $\Q_2$, yet its second coordinate is invisible on $m$ digits. Theorem 6.1 of M addresses rationality, height and index together.
+
+\lead{Count characters on the dual}Let $V$ stand for the system containing the integral vector $e$. In the application it is the dual system containing evaluation. Take $Y$ to be a Tate twist of $V^\vee$ with nonnegative Hodge indices. The twist contributes a $2$-adic unit and leaves the submodules under study unchanged. Now put $m=\lceil\log_2 k\rceil$ and define
+\[
+ S_2=\langle\Gamma e\rangle_{\Q_2},\qquad c=\operatorname{codim}S_2,\qquad
+ \Delta_*=\operatorname{Ann}_{Y[2^m]}(\Gamma e).
+\]
+Here $Y[2^m]=2^{-m}\Lambda_Y/\Lambda_Y$ and $\Delta_*$ is stable. If the nonzero elementary divisors of the orbit module are $2^{l_i}$, Smith normal form gives the exact equality
+\[
+ \tag{3}\log_2|\Delta_*|=mc+\sum_i\min(m,l_i).
+\]
+For example, $e_1,2^\nu e_2$ span a rank two module in $\Z_2^3$. Characters killing both have unrestricted third coordinate, $2^\nu$-torsion second coordinate and zero first coordinate. This gives $m+\min(m,\nu)$ free bits. Codimension forces the first term. The second detects the additional index.
+
+At this point $S_2$ is only a $\Q_2$-space. Using a low-height rational basis to eliminate variables would assume what we want to prove. Instead find a rational space containing the annihilators at finite level and then count to force equality.
+
+\lead{Exclude short annihilating rows}Allow passage to subsequences. Among rational spaces with a basis of numerators and denominators $k^{o(1)}$, choose the least possible dimension subject to
+\[
+ D\subseteq e^\perp,\qquad \Delta=2^j\Delta_*\subseteq D[2^m],\qquad j=o(m).
+\]
+Here $D[2^m]=2^{-m}(D\cap\Lambda_Y)/(D\cap\Lambda_Y)$. Let $c_e$ be the gcd of the coordinates of $e\ne0$. The primitive row $e/c_e$ extends to a unimodular basis. If $e$ kills a character, $e/c_e$ kills the character multiplied by $2^{v_2(c_e)}$, since the odd part of $c_e$ is invertible. The entries of $e$ are subpower, so this costs only $o(m)$ digits. Thus $D=e^\perp$ is a possible starting point.
+
+If for every $\epsilon>0$ a nonzero integral row on $D$ of norm at most $k^\epsilon$ annihilated $\Delta$ arbitrarily late, diagonal selection would give a sequence of norm $k^{o(1)}$. Intersect $D$ with its kernel. Removing the content costs only another $o(m)$ digits and contradicts minimality.
+
+\lead{The missing step}Section 07 shows that the absence of short rows forces $D_{\Q_2}$ to be stable. Since $D$ annihilates $e$, every $y\in D_{\Q_2}$ then satisfies $\langle y,ge\rangle=\langle g^{-1}y,e\rangle=0$, up to a unit from the Tate twist. Thus $D$ annihilates the orbit and $\dim D\leqslant c$. In combination with (3),
+\[
+ mc+\sum_i\min(m,l_i)\leqslant o(m)+\log_2|\Delta|
+ \leqslant o(m)+m\dim D\leqslant o(m)+mc .
+\]
+Hence $\dim D=c$, eventually every $l_i<m$, and $\sum l_i=o(m)$. The space $D^\perp$ supplies the low-height rational form and the index is $2^{o(m)}=k^{o(1)}$. Choose a basis modulo $2$ in the orbit module itself, then use Nakayama's lemma to get the required $q$ actual translates.
+
+In S take $V=A_d^\vee$ and $e=e_0$. Since $\rho(g)P(u)=P(g^{-1}u)$, we have $e_0\rho(g)P=P(g^{-1})$. Thus $S_2^\perp=I_d\otimes\Q_2$ and the saturated lattice in $S_2$ is precisely the dyadic lattice of $Q_d^\vee$. This is the index needed in Section 02.
+\source{\MO{2730}{Thm. 6.1, pp. 35–36}\quad \MO{2783}{proof}\quad \SC{1187}{§4.2, evaluation orbit}\quad \SC{1646}{§6, index}.}
+
+\topic{density}{ARITHMETIC DATA}{How the absence of short characters forces stability}
+What can short characters tell us about stability at infinite level? In their absence, $\Delta$ looks dense in $D$ at a sufficiently coarse resolution. If an element $g$ moved $D$ outside itself, a direction invisible at the source would become visible after transport. We design a size measurement to detect just this change.
+
+Keep in mind the two endpoints defined in the next section. Cold has size zero and hot reads all digits. The recipient of a surjective arrow from hot must also be hot. Intuitively, retaining all inputs and mapping onto all outputs leaves no room to omit an output.
+
+Suppose $D_{\Q_2}$ is unstable. Let $t$ be the last level at which every element of $\Gamma$ preserves $D[2^t]$, and choose $g$ violating stability at the next level. We may assume $t=O(\log k)$. If $t\geqslant m$, M §6 resets the scale to $2^t$ and replaces $\Delta$ by $D[2^t]$. This is where the coarse sheet is needed.
+
+\lead{A few digits past the first failure}Write $r_Y=\operatorname{rank}Y$. Choose $\tau<1/(4r_Y^2)$ and put $N=\lfloor k^{a_0}\rfloor$, $s=\lceil\tau\log_2 N\rceil$ and $R'=D[2^{t+s}]$. The first $t$ levels are fixed, so only the last $s$ digits of a matrix of size $r_Y$ need to be specified. The orbit of $R'$ has size at most $2^{r_Y^2s}$. The coarse returns in Section 05 give a height-to-mass ratio at most $N^{r_Y^2\tau+o(1)}$. At scale $N$, $\alpha=1/2$ therefore suffices to compare the packets for $R'$ and $gR'$.
+
+Choose a long band of $h_0$ digits with left endpoint $-B$ deep in the cold region. Put $X=L_H(Y)$ and let $\pi$ be reduction modulo $\Delta$. Does the map on the left induce the arrow on the right?
+\[
+ R'\xrightarrow{\ \pi\ }Y[2^{h_0}]/\Delta
+ \quad\overset{?}{\Longrightarrow}\quad \high_{R'}\longrightarrow \pi_!X .
+\]
+Write $Z=\pi_!X$. By strict increase of size in the order, this is equivalent to $\sz(Z\vee(\pi|_{R'})_!\high)=\sz Z$. Since $\Delta$ is stable, M 5.5 can compare these two sizes simultaneously. At the second realization we must replace $R'$ by $gR'$.
+
+\lead{The original packet passes}Give $D$ a common upper weight bound $w$ and put both flags at zero. Inclusion is then an arrow. It suffices to show that the residue on $D[2^{h_0}]/\Delta$ is hot. Its labels belong to $G=\Delta^\perp$. Every nonzero label has periodic sup norm above $k^\epsilon$, whereas each box reading the high digits has side length
+\[
+ L=N^{B+w/2+o(1)}<k^{\epsilon/2}
+\]
+by choosing $a_0$ small after fixing $B$. In the label group modulo $G$ choose a maximal $L$-separated net. Cluster by nearest point and lift each cluster within radius $L$. Read the cluster and the full $G$ coordinate instead. Old and new cells both have size $\asymp L^{2\dim D}$ and each new cell meets a bounded number of old cells. Both conditional entropies are $O(1)$, so the readings have distance $O(1/\sqrt{\log N})$, still tending to zero after taking residues. The new reading on $G$ is exactly hot.
+
+The original test maps $R'$ first to this hot quotient, then into $\pi_!X$ by inclusion. The first step permits any map between hot objects. The second remains valid after taking the common quotient by $\Delta$. This proves the claim. The entropy bound from A used here, for partitions $P,P'$, is
+\[
+ d\leqslant\frac{\sqrt{H(P\mid P')}+\sqrt{H(P'\mid P)}}{\sqrt{\log N}} .
+\]
+
+\lead{Failure at the translated packet}Choose a row of valuation exactly $t$ in the block of $g$ from $D$ to the quotient by $D$. The corresponding functional kills $D$ and maps $gR'$ onto the $2^s$-torsion. Give the target weight zero and sufficiently high indices on both flags. Success would force the leftmost residue of width $\tau$ to be hot, of size $2\tau$. In fact it is cold, of size zero. Indeed, $2^s$-torsion on the wire is dual to the quotient retaining the lowest $s$ label digits. The valuation $t$ consumes exactly $t$ digits, leaving that interval of $s$ digits. Opposite answers to the same test contradict M 5.5.
+
+This argument uses simultaneous comparison only for the Hodge flag of $Y$. M establishes that comparison independently, proves the orbit estimate with it, then applies both results to the jet flag. Sections 06–07 therefore do not depend circularly on Section 03.
+\source{\MO{2772}{Lemma 6.2}\quad \MO{2839}{two packets}\quad \MO{2889}{cold}\quad \MO{2906}{hot}. Only the Hodge case of M 5.5 is used.}
+
+\topic{flags}{FLAG STATES}{Turning a flag into a measurable state}
+Section 02 used a construction that turns $F$ and $G$ into $X$. Why enlarge the class of objects? Consider the line spanned by $(1,\xi)$ in $\C^2$, where $\xi$ is a period. Without a chosen $2$-adic realization of $\xi$ there is no natural way to reduce this line modulo $2^l$. Knowing just $\dim F^j$ also loses the relative position of the flag and a given row.
+
+We want changes of complex flag to have a controlled effect on the object. At the same time we must specify tests involving rows, subgroups and quotients by operations on finite abelian groups. M separates these tasks. A metric space holds the continuous geometry. Only finite label operations have to travel between embeddings. We build up this picture from a small example.
+
+\apart{metric}{Why we need distance as well as log volume}
+Consider two blocks of equal dimension. Raise the log scale of the norm on the first block by $b$ and lower it on the second by $b$. The total log volume stays constant, yet for large $b$ the two scales are very far apart. A single total cannot control the error of a measurement made after restricting to one direction.
+
+Section B of A describes admissible outputs by a linear presentation consisting of inputs, linear equations and a final output map. Taking independent inputs and adding outputs gives the join. Requiring equal outputs gives the meet. Write $v$ for normalized log volume per output dimension. For ordinary matrices think of the mean log singular value times a scale factor. The precise definition uses the local functional of Sections 15–16. We need only its valuation and shift formulas here.
+
+Given presentations $A,C$, shift $C$ down by a real number $s$, join it to $A$ and measure the increase
+\[
+ F_{AC}(s)=v(A\vee C[-s])-v(A).
+\]
+For $C=A[b]$ this gives $(b-s)_+=\max(b-s,0)$. For the two blocks with shifts $b$ and $-b$, where $b>0$, we get
+\[
+ F_{AC}(s)=\tfrac12(b-s)_++\tfrac12(-b-s)_+.
+\]
+Already $F_{AC}(0)=b/2$ detects the change that canceled in the total.
+\begin{center}
+\begin{tikzpicture}[x=1.7cm,y=1.0cm,>=Stealth,font=\small]
+\draw[->,slate] (-2.25,0)--(2.45,0) node[right] {$s$};
+\draw[->,slate] (0,-.1)--(0,2.6) node[above] {$F_{AC}(s)$};
+\draw[densely dashed,slate] (-1,0)--(-1,1)--(0,1);
+\draw[densely dashed,slate] (-1,1)--(0,0);
+\draw[line width=1.3pt,ocean] (-2.1,2.1)--(-1,1)--(1,0)--(2.15,0);
+\foreach \xx/\txt in {-1/-b,0/0,1/b}{\draw (\xx,.05)--(\xx,-.05) node[below] {$\txt$};}
+\fill[copper] (0,.5) circle(1.8pt) node[above right] {$b/2$};
+\node[anchor=west,slate] at (.45,1.9) {slope $-1,\ -1/2,\ 0$};
+\end{tikzpicture}
+\par{\footnotesize\color{slate}The two corners locate the shifts. Each jump in slope gives mass one half.}
+\end{center}
+
+Section B3 of A proves that for bounded presentations this function is decreasing and convex with slopes in $[-1,0]$. Thus $-F'_{AC,+}(s)$ is the right tail of a probability law. For $\xi_{AC}$ with that law,
+\[
+ F_{AC}(s)=\E(\xi_{AC}-s)_+,\qquad
+ \E\xi_{AC}=v(C)-v(A),\qquad
+ d_{\rm raw}(A,C)^2=\E\xi_{AC}^2 .
+\]
+In the example $\xi_{AC}$ takes the two values $\pm b$ with equal probability. The mean is zero and the distance is $b$. Section 14 will use this in reverse to recover distance from a series of volume comparisons.
+
+\sublead{Where $\mathrm{CAT}(0)$ enters}
+The papers complete the presentations in the metric and prove nonpositive curvature on suitable centered spaces. The following squared-distance inequality captures the $\mathrm{CAT}(0)$ property we need. Write $[x,y]_t$ for the point a fraction $t$ along the geodesic from $x$ to $y$. For every $z$,
+\[
+ d(z,[x,y]_t)^2\leqslant
+ (1-t)d(z,x)^2+t\,d(z,y)^2-t(1-t)d(x,y)^2.
+\]
+In Hilbert space expansion of the square gives equality. Here the left side may be smaller. Geodesics are unique and every nonempty closed convex subset has a unique nearest point. If $p$ is the projection of $z$ and $y$ lies in that subset, apply the inequality to $[p,y]_t$, use $d(z,p)\leqslant d(z,[p,y]_t)$ and let $t\downarrow0$. We get
+\[
+ d(z,p)^2+d(p,y)^2\leqslant d(z,y)^2.
+\]
+This projection inequality will extract quotient and kernel data from an object that need not split. Section 12 also uses the negative term along a geodesic to control recovery error. Ordinary convexity would lose the quantitative term in both arguments.
+\source{\AD{2143}{§B2, presentations}\quad \AD{2347}{§B3, metric}\quad \AD{2407}{two blocks}\quad \AD{7500}{§D1, register spaces}.}
+
+\apart{stabilization}{What stabilization adds and what it preserves}
+Distinguish three terms. A \emph{label} is a possible value, for example an element of $\Z/2^l\Z$. Index a basis by all the possible values to obtain a \emph{register}. A point of the associated geometry is a \emph{state} on the register. One register has many states. A permutation of labels acts on the entire space, and whether it fixes a given state is a substantive question.
+
+Take a finite alphabet $X$ whose cardinality is a power of two. Start with $B$ independent repetitions, indexing a basis by $X^B$ in dimension $|X|^B$. In A §B these growing registers define a limiting space called the cloud. Here $B$ is the block length. The number $m$ of samples in a mode window is a separate parameter. In the cloud a continuous real parameter can already describe different strengths of reading the same coordinate.
+
+\lead{Why enlarge the space again?}Suppose the labels factor as $X_1\times X_2$. A state on them need not factor as $x_1\otimes x_2$. Make a copy and swap just the two $X_1$ registers, leaving both $X_2$ registers in place. A product stays fixed. In the reverse direction, turning a small displacement under this swap into a small distance to a product requires room to add copies repeatedly, rearrange, average and project. This motivates stabilization in A §D1.
+
+\lead{Auxiliary registers}Add extra spaces at the origin and permit rearrangements of isomorphic copies. Retain objects independent of how the extra copies are numbered. Two constructions can then use disjoint auxiliary coordinates, and the embedding preserves their original distances.
+
+\lead{Replicas}At level $n_{\rm rep}=2^j$, replace each register by $n_{\rm rep}$ copies and divide squared distances by $n_{\rm rep}$. Doubling two states doubles their squared distance by the product metric and doubles the denominator as well. Thus $x\mapsto x\otimes x$ is an isometric embedding. Take the union along these embeddings and complete it. Operations at every fixed level now coexist. Here we double the entire register, after using $B$ to form the cloud.
+
+\lead{Spectators}We also want to add registers in prescribed states. For example, a swap may require a known hot label. In the enlarged space impose invariance under finite rearrangements of identical spectators. After swaps and projections the result is independent of which extra register was used.
+
+These operations take place for fixed $k$. Only after constructing the spaces do we send $k$ to infinity to measure order. Conflating the two limits would make the simultaneous selection in Section 18 look like ordinary termwise extraction.
+
+\apart{anchors}{An anchor supplies a unit for reading information}
+Reading an entire alphabet $X$ should yield $\log_2|X|$ times as much information as reading a binary alphabet. How can the metric realize this scale? The shared-label template $R(b,t)$ of A §B6 places one label at several sites. Its simplest model is $\sum_x e_x\otimes e_x\otimes e_x$. The parameters $b,t$ are the temperatures of the two ends. Here temperature is a real coordinate along a direction.
+
+Keep the bottom fixed and move the top from $ks$ to $kt$. Put $\mathcal L_X=\log|X|$. The template theorem gives raw squared distance
+\[
+ \frac{\mathcal L_X}{2}(kt-ks)^2,\qquad
+ \frac1B\log |X|^B=\mathcal L_X .
+\]
+Use $R(-M_0,0)$ as basepoint and let $M_0\to\infty$, making every fixed real coordinate available at the top. The units in A §D2 multiply squared distances by $2/k^2$. The entire \emph{anchor line} therefore satisfies
+\[
+ c_t=\lim_{M_0\to\infty}R(-M_0,kt),\qquad
+ d_{\rm reg}(c_s,c_t)^2=\mathcal L_X(t-s)^2 .
+\]
+This is a pointed limit. Every label permutation fixes the line. The resulting scale treats all labels alike.
+
+\lead{Partial readings}If $X=U\times V$, put $U$ at $c_t$ and leave $V$ at $c_0$. Call this ray $r_U(t)$. Only the partition by equal $U$ values matters. Replacing $V$ by $V+\psi(U)$ just permutes labels within each fiber of $U$ and leaves the reading ray unchanged.
+
+Under uniform sampling an equal-cell partition $U$ has Shannon entropy $H_{\rm Sh}(U)=\log|U|$. Approximate uniformization on long blocks gives readings for general statistics as well, with squared speed $H_{\rm Sh}(U)$. For a state $x$ measure its distances to points farther and farther along this ray and put
+\[
+ h_x(U)=\lim_{t\to\infty}
+ \frac{d_{\rm reg}(x,r_U(t))^2-t^2 H_{\rm Sh}(U)}{2t}.
+\]
+This is a Busemann function scaled by speed. In the Euclidean model $r_U(t)=tv$, expansion of the square leaves $-\langle x,v\rangle$ in the limit. Thus distances recover a coordinate of the state in the reading direction. The papers also call $h_x(U)$ entropy. It may be negative, whereas $H_{\rm Sh}(U)$ is nonnegative. On an anchor, $h_{c_b}(U)=-bH_{\rm Sh}(U)$.
+
+\lead{From length to size}On the parallel set of the full anchor put $\ell(x)=-h_x(X)$. This set is the union of complete geodesic lines parallel to the anchor. It lets us translate the entire reading and then translate back. We have $\ell(c_b)=b\log|X|$, and length adds on products. M chooses
+\[
+ l_0=\tfrac14,\qquad u_0=\tfrac34,\qquad T=u_0-l_0=\tfrac12 ,
+ \qquad r=\log k.
+\]
+The state $c_{l_0}$ is cold and $c_{u_0}$ is hot. Take cold as zero and divide the length difference by $T$ and $r$. Together with the corresponding distance normalization this gives the signal units
+\[
+ \sz x=\lim\frac{\ell(x)-l_0\log|X|}{rT},
+ \qquad d_{\rm sig}=\frac{d_{\rm reg}}{T\sqrt r}.
+\]
+The symbol $l_0$ denotes the fixed cold temperature. The function $\ell(x)$ denotes length.
+
+\point{Take $X=(\mathbf F_2)^m$ and read just the first $j$ bits. Keeping the other $m-j$ cold gives $\ell=u_0j\log2+l_0(m-j)\log2$. After normalization only $j\log2/r$ remains. An interval with $j\sim a\log_2 k$ contributes $a$. Changing a fixed number of boundary digits does not affect the limit.}
+\source{\AD{3031}{§B6, template}\quad \AD{7500}{stabilization}\quad \AD{7561}{replicas}\quad \AD{7669}{anchors}\quad \AD{7822}{entropy}\quad \MO{1982}{units}.}
+
+\apart{shears}{Why a shear tests inclusion}
+Let $f:A\to B$ be a homomorphism of finite abelian groups. For subgroups $A',B'$ we can restate the inclusion test as invariance under a permutation,
+\[
+ (a,b)\longmapsto(a,b+f(a))
+ \quad\text{preserves }A'\oplus B'
+ \quad\Longleftrightarrow\quad f(A')\subseteq B'.
+\]
+For the forward implication set $b=0$. Conversely apply the inclusion to $f$ and $-f$ to get invariance in both directions. Inclusion has an immediate meaning for subgroups. Permutation invariance makes just as much sense in the metric space.
+
+\lead{Why the labels run backwards}The wires of M carry $A,B$ and their labels are the character groups $A^\vee,B^\vee$. For $\xi\in A^\vee$ and $\upsilon\in B^\vee$, pullback by the inverse gives
+\[
+ \xi(a)+\upsilon(b-f(a))=(\xi-f^{\mathsf t}\upsilon)(a)+\upsilon(b).
+\]
+The actual shear on labels is therefore $(\xi,\upsilon)\mapsto(\xi-f^{\mathsf t}\upsilon,\upsilon)$. For the next calculation call the controlling label $U$, the changing label $V$ and the map $g$. Thus $U=\upsilon$, $V=\xi$ and $g=f^{\mathsf t}$. Remember this reversal when reading off the arrow direction.
+
+\lead{Measuring a failure of invariance}Compare two readings on a product state $z$ by the defect
+\[
+ e_g=h_z(V-gU)-h_z(V).
+\]
+The transformation $(U,V)\mapsto(U,V-gU)$ is invertible and leaves the full reading unchanged. Entropy adds on products and is subadditive on a pair of readings, so
+\[
+ h_z(U)+h_z(V)=h_z(U,V)
+       =h_z(U,V-gU)\leqslant h_z(U)+h_z(V-gU).
+\]
+In particular $e_g\geqslant0$. If the shear fixes $z$ then $e_g=0$. The converse requires a bound on metric displacement. For that we need a state to lie between cold and hot.
+
+\lead{What the caps require}A lower cap $l$ means that adding the current label to a fresh $c_l$ label preserves the product. An upper cap $u$ means that adding a fresh $c_u$ label to the current label preserves the product. This uses the template control rule. A hotter anchor can control addition to a colder anchor. The two operations specify both the input and output roles, information that the single number $\ell$ cannot supply.
+
+\sublead{Deriving the shear displacement bound}
+Suppose both states have caps $[l,u]$ and set $b=u-l$. Lower the target of the addition by $b$. Its upper cap now agrees with the source's lower cap $l$. Using the same $c_l$ as intermediary, the two control rules imply that the shear fixes the adjusted product $z_0$. Travel from $z_0$ along the ray $\gamma$ reading $V$, for time $b$, to return to $z=\gamma(b)$. Put $L_V=H_{\rm Sh}(V)$.
+
+Let $z'$ be the sheared state. The shear is an isometry fixing $z_0$, so $d(z',z_0)^2=b^2L_V$. Sending the far endpoint along the ray to infinity in the $\mathrm{CAT}(0)$ inequality gives
+\[
+ d(z',\gamma(b))^2\leqslant d(z',z_0)^2+b^2L_V
+                  +2b\bigl(h_{z'}(V)-h_{z_0}(V)\bigr).
+\]
+Along the ray, $h_z(V)-h_{z_0}(V)=-bL_V$. Also $h_{z'}(V)-h_z(V)=e_g$. Substitution cancels both positive squares,
+\[
+ d_{\rm disp}^2\leqslant b^2L_V+b^2L_V+2b(e_g-bL_V)=2b\,e_g .
+\]
+This is Proposition D.6 of A. The Lipschitz bound for the Busemann function also gives $e_g\leqslant\sqrt{L_V}\,d_{\rm disp}$. In a band of bounded width, $L_V=O(r)$. Therefore $e_g=o(r)$ is equivalent to $d_{\rm disp}=o(\sqrt r)$.
+
+\lead{From approximate equality to order}Take as objects sequences satisfying the caps and both self-arrow conditions for $\pm1$. Write $f:x\to y$ when the inverse transpose shear has zero limiting displacement in signal units. Set $x\leqslant y$ precisely when the wire identity is an arrow. Mutually comparable objects with arrows in both directions agree in the limiting metric. Section D7 of A proves that this is a modular lattice, with strictly increasing size satisfying
+\[
+ \sz(x\vee y)+\sz(x\wedge y)=\sz x+\sz y .
+\]
+Now the test in Section 07 has a precise meaning. If $Z\vee P$ has the same size as $Z$, then $Z\leqslant Z\vee P$ and strict increase force equality. Hence $P\leqslant Z$. This is how two numerical measurements decide an arrow condition.
+\source{\AD{7883}{defect}\quad \AD{7931}{caps}\quad \AD{7999}{Prop. D.6}\quad \AD{8287}{order}\quad \MO{2035}{wire convention}.}
+
+\apart{grading}{Isolating digits independently of representatives}
+Given a group extension
+\[
+ 0\longrightarrow K\longrightarrow X\longrightarrow Q\longrightarrow0
+\]
+choose a set-theoretic section to identify $X$ with $Q\times K$. For example, the odd class in $\Z/4\Z$ can be represented by $1$ or by $3$. The two choices differ by a translation of $K$ controlled by $Q$. Projecting an arbitrary state directly onto split products can give different answers for different choices.
+
+Section D6 of A first strengthens the reading of $Q$. Once it is sufficiently strong, translations controlled by $Q$ leave no trace in the limit. We then subtract the extra reading time. Let $F_s$ be the flow in the $Q$ reading direction. It is nonexpansive on the whole space. On split products it translates just the $Q$ coordinate and hence acts isometrically. Project $F_sx$ to split products and translate the $Q$ component back by $s$. Call the result $p_s$.
+
+For a fixed split point $p$ put $\Psi_s(p)=d(F_sx,F_sp)^2$ and $m_s=\Psi_s(p_s)$. By contraction, $\Psi_t(p)\leqslant\Psi_s(p)$ for $t\geqslant s$. Thus the minima $m_s$ decrease and are nonnegative. The projection inequality from the beginning of this section gives
+\[
+ d(p_s,p_t)^2\leqslant\Psi_t(p_s)-m_t\leqslant m_s-m_t .
+\]
+The family $p_s$ is Cauchy and converges to a pair of graded states $x_Q\otimes x_K$. The grading theorem of A shows that under the cap conditions they are independent of the original section, and
+\[
+ \ell(x_Q)=-h_x(Q),\qquad \ell(x_K)=\ell(x)+h_x(Q).
+\]
+The lengths sum to $\ell(x)$. Both the decomposition of band size in Section 02 and the distance formula for quotient length in Section 11 come from this calculation.
+
+\lead{Which residue gives the pushforward?}A map $f:A\to B$ need not be surjective. Extend it to $[f,1]:A\oplus B\to B$, placing cold on the extra $B$. The wire quotient residue of this surjection gives $f_!x$. In testing $f_!x\leqslant y$, the extra summand only asks for an arrow from cold to $y$, which always exists. Hence
+\[
+                    f_!x\leqslant y\quad\Longleftrightarrow\quad f:x\to y .
+\]
+Thus $f_!x$ is the least target admitting the image of $x$. For a surjection the loss is the size of the kernel residue, at most the hot size on the kernel. An injection loses nothing. Factoring a general $f$ recovers the kernel estimate in Section 02.
+\source{\AD{8130}{§D6, grading}\quad \AD{8196}{Thm. D.9}\quad \MO{2111}{pushforward}\quad \MO{2145}{Lemma 5.1}.}
+
+\apart{split}{Splitting one Hodge grid into active and dormant parts}
+We have a space, an order, quotients and arrows. How does a complex flag enter? A general complex change of basis has no natural reduction modulo $2^l$. Section E of A extends binary digits in both directions to a space called the \emph{pad}, on which complex matrices act. Residues recover finite bands. Localization shows that the distant cold and hot digits added at the ends do not affect the required precision. Only the final finite bands enter Galois comparison.
+
+There is a second obstacle. In appropriate weight coordinates the Hodge flag needs a frame with subpower condition number. Generating the jet filtration requires deformation along a parameter $s$ followed by specialization. When two subspaces approach coincidence at $s=0$, a simultaneously adapted basis may involve $1/s$. On $|s|=t=e^{-k^\beta}$ the inverse matrix can grow like $t^{-1}$. Which part of the reading can tolerate any fixed power of this amplification?
+
+\lead{The Hodge grid gives the scale}Theorem G.9 of A supplies nodes $W_{ij}$ for $-N\leqslant i,j\leqslant N$. A complex direction of type $(i,j)$ in a conventional Hodge decomposition can be placed at $W_{ij}$. The two indices track the flag and its conjugate. Meet and join take coordinatewise minima and maxima. Conjugation interchanges the indices. Each step increases length by one in signal units. We invoke the theorem for existence and the small energy properties of the grid. Here is how to separate the two scales.
+
+Call the least and greatest nodes $A_-,B_+$. For $x$ between them write $|x|$ for length relative to $A_-$. Scalar action satisfies $ux\leqslant x$ for $0<u\leqslant1$. Think of
+\[
+ I_u=A_-\vee uB_+,\qquad K_u=u^{-1}A_-\wedge B_+
+\]
+as the image and kernel of multiplying by $u$ and discarding everything below $A_-$. Indeed $ux\wedge A_-=u(x\wedge K_u)$. Apply the valuation to $A_-,ux$ and use preservation of length differences under common scaling. This gives
+\[
+             |A_-\vee ux|=|x|-|x\wedge K_u|.
+\]
+It is the rank-nullity formula in this interval.
+
+\lead{Why multiplying twice has the effect of multiplying once}First take the limit for each fixed $b$ and consider the limiting function $b\mapsto |I_{\exp(-k^b)}|$. It is monotone with at most countably many discontinuities. Avoid them for all grids in use and let $\beta$ approach a common continuity point $\beta_*$. Since
+\[
+ t^c=\exp(-k^{\beta+\log c/\log k})\qquad(c>0\text{ fixed}),
+\]
+we can squeeze the exponent between any two fixed exponents on opposite sides of $\beta_*$. First take the limit, then let both bounds approach $\beta_*$. Thus $I_{t^c}$ and $I_t$ have equal length. They are comparable, so strict increase gives equality. Rank-nullity at $B_+$ likewise gives $K_{t^c}=K_t$.
+
+\lead{Derive the splitting}Write $I=I_t$ and $K=K_t$. Since $A_-\vee tI=I$, rank-nullity gives $I\wedge K=A_-$. Put $x_a=x\wedge I$ and $x_d=x\wedge K$. As $A_-\vee tx\leqslant x_a$,
+\[
+ |x|=|A_-\vee tx|+|x_d|
+ \leqslant |x_a|+|x_d|=|x_a\vee x_d|\leqslant |x|.
+\]
+Every inequality must be an equality. Consequently
+\[
+ x=x_a\vee x_d,\qquad x_a=A_-\vee t^cx\quad(c>0).
+\]
+This gives the active part a concrete meaning. After contraction by any fixed positive power of $t$, exactly $x_a$ remains above $A_-$. The dormant part $x_d$ collapses to $A_-$. This explains why only the active part can carry deformations involving meromorphic poles.
+
+\lead{Read off the value}Section 09 proves that each step contributes the same active increment $\eta$, leaving $1-\eta$ dormant. Put $F$ and its conjugate on the active part, $G$ and its conjugate on the dormant part. Adding the two directions gives $2\eta$ per active index step and $2(1-\eta)$ per dormant one. Here M §9 proves independence of the construction from the two frames. We need no preliminary choice of a basis adapted to both flags.
+
+For weight $m$ rescale the basis vector by $k^{-m/2}$. Both real coordinate markers read from position $m/2$ to $R$, contributing a baseline $2(R-m/2)=2R-m$. Summing on a band containing every transition gives the original formula behind Section 03,
+\[
+ \boxed{\sz L(V,F;G)=2R\dim V-\wt(V)+2\eta h(F)+2(1-\eta)h(G).}
+\]
+For $\eta=0$ this would forget $F$ altogether. Even if $\eta$ merely shrank with increasing $n$, dividing by it would destroy uniformity. We need a separate argument for a positive lower bound.
+\source{\MO{2259}{pad}\quad \AD{13206}{Thm. G.9}\quad \MO{5135}{rank formula}\quad \MO{5186}{Lemma 9.1}\quad \MO{5503}{two flags}\quad \MO{2314}{Thm. 5.2}.}
+
+\topic{activation}{FLAG STATES}{Detecting a shear with a tiny coefficient}
+Section 08 split the unit increment along each edge into two parts. If very little active length remained on each edge, even a long jet flag could contribute very little size. There are two separate questions. Why is the active fraction the same on every edge? Why does it stay away from zero as the grid grows?
+
+\apart{grid-inc}{Moving an edge across the grid}
+In the preceding order write $D(z,x)=|x\vee z|-|x|$. This is the increase in length on adjoining $z$, also the normalized defect in the corresponding direction. For $x\leqslant y$ we have $x\vee ty=x\vee y_a$. In the product decomposition into active and dormant parts the latter has coordinates $(y_a,x_d)$. Thus
+\[
+                D(ty,x)=|y_a|-|x_a|.
+\]
+This identity turns the active part of an edge into a defect test in which we can insert the scalar $t$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,x=2.45cm,y=1.33cm]
+\foreach \i in {0,1,2}{\draw[ink!25] (\i,0)--(\i,1);}
+\foreach \j in {0,1}{\draw[ink!25] (0,\j)--(2,\j);}
+\draw[very thick,->,ocean] (0,1)--node[above] {$a$}(1,1);
+\draw[very thick,->,ocean] (1,0)--node[below] {$b$}(2,0);
+\draw[very thick,->,copper] (1,1)--node[above] {$c$}(2,1);
+\draw[dashed,thick,->,slate] (0,1)--(1,0);
+\draw[dashed,thick,->,slate] (1,1)--(2,0);
+\foreach \i in {0,1,2}{\foreach \j in {0,1}{\fill[ink](\i,\j) circle(1.6pt);}}
+\node[above left] at (0,1) {$x$};\node[above] at (1,1) {$y$};
+\node[below left] at (1,0) {$x'$};\node[below right] at (2,0) {$y'$};
+\node[right,align=left,text=slate] at (2.3,.5) {$a=b$ \quad sweep\\[4pt]$b=c$ \quad valuation};
+\end{tikzpicture}
+\par{\footnotesize\color{slate}The labels $a,b,c$ are active increments. A dashed arrow moves both endpoints together.}
+\end{center}
+
+First apply the valuation to the square on the right. The meet of its upper left and lower right nodes is the lower left node, and their join is the upper right node. Active projection preserves both operations, so the top and bottom edges give equal differences, $b=c$. This compares corresponding edges in two rows. Different columns could still have different increments.
+
+To compare $a,b$ move in direction $(1,-1)$. Theorem G.4 and Corollary G.5 of A compare defects before and after this move. The two pairs are $(ty,ty')$ and $(x,x')$. We need elliptic energy $o(r/k)$ for variation in two specified tangent directions, and distance $o(r)$ within each pair. Theorem G.9 of A supplies the energy and orbit speed bounds. Bounded grid increments give the distance bound $O(\sqrt r)$. Scaling the first pair together by $t$ is an isometry, and $\log(1/t)=O(k)$ stays within the localization range. Hence in signal units
+\[
+              D(ty,x)=D(ty',x').
+\]
+We have made no assumption that $ty$ is close to $x$. This is precisely what the test measures. The equality $a=b=c$ makes all horizontal increments equal, moving boundary edges first to a row with an adjacent square. Since $t$ is real, conjugation preserves active projection and interchanges the indices. The same $\eta\in[0,1]$ therefore works vertically.
+
+\apart{one-square}{How a fixed square controls arbitrarily high jets}
+Let $m_{\rm real}$ be the real marker, cold on digits below position zero and hot above it, up to limiting equivalence. Real activation $\RR$ is a second state constructed in A §F. Theorem F.14 gives it one more unit of signal length than the marker. The difference is visible on about $\log_2 k$ digits immediately below the threshold. Activation also has phase properties needed for the shear test, so its length alone does not characterize it.
+
+Opposite corners of the first square are $W_{00}=m_{\rm real}^{\otimes2}$ and $W_{11}=\RR^{\otimes2}$. Travel two edges and use additivity on products to obtain
+\[
+ 2\eta=D(tW_{11},W_{00})=2D(t\RR,m_{\rm real}).
+\]
+On $m_{\rm real}\otimes\RR$, consider the shear adding $t$ times the marker label to the activation label. Scaling the activation wire turns this into a unit shear on $m_{\rm real}\otimes t\RR$. Section 08 gives $d_{\rm disp}^2\leqslant2T e_g$. Divide squared distance by $rT^2$ and defect by $rT$ to obtain
+\[
+            \frac{d_{\rm disp}^2}{rT^2}\leqslant 2D(t\RR,m_{\rm real})=2\eta .
+\]
+We need just one more estimate. A displacement at least $c\sqrt r$ with $c$ independent of the grid would give $\eta\geqslant c^2/(2T^2)$. But $t=\exp(-k^\beta)$ is smaller than every negative power of $k$. At what scale can we still detect it?
+\source{\MO{5226}{Lemma 9.2}\quad \AD{12561}{sweep}\quad \AD{12753}{Cor. G.5}\quad \AD{13206}{Thm. G.9}\quad \AD{11149}{Thm. F.14}\quad \MO{5305}{one square}.}
+
+\apart{small-shear}{Turning a tiny coefficient into a cyclic translation}
+Consider Proposition F.15 of A. Suppose $\log(1/t)\leqslant k^{\beta_+}$ for fixed $\beta_+<1$. Assume for a contradiction that a sequence of admissible data gives displacement $o(\sqrt r)$. The first step eliminates the integer part and rounding errors. The remaining test takes place on a finite cyclic group. We separate the inputs for that reduction from the quantitative argument.
+
+\lead{Keep enough digits}Take dyadic $K\asymp k^{(1-\beta_+)/2}$. Write the fractional part as $j/K+\epsilon$ with $0\leqslant j<K$ and $0\leqslant\epsilon<1/K$. Reflecting $j\mapsto K-1-j$ leaves the step reading the integer part unchanged. Subtracting the two queries cancels the tail $\epsilon$ and leaves $(2j-K+1)/K$ from the first block. Use opposite half frequencies and remove the constant to get a test for $tj/K$.
+
+This reduction uses the matched drift estimates in A §F and stability of the tests under bounded carries. Replacing the marker by the step costs bounded displacement. The integer part is already read, so a common term controlled by it can be canceled. Finitely many possible carries have bounded entropy. The rounding error vanishes with the mesh. None of these losses changes $o(\sqrt r)$ into an error of order $\sqrt r$.
+
+\lead{Unify the phases}On an extra Fourier register let $m'$ range over symmetric representatives in an interval of length $O(K)$, twice per residue. Let $D_*(q)$ be the displacement of the Laurent diagonal that multiplies the basis element $(j,m')$ by $q^{jm'}$. If $|q-1|\leqslant t/(4K^2)$ then
+\[
+ |w|=\left|\frac{Km'\log q}{kt}\right|\ll 1/k,\qquad
+ \exp\bigl(k w\cdot tj/K\bigr)=q^{jm'}.
+\]
+Thus all these diagonals use frequencies allowed by the small displacement test. If the supremum on this small disk were too large, choosing an offending frequency for each such $k$ would contradict the test. The holomorphic action and phase estimates of A give subharmonicity of $D_*$ on $\C^*$ and
+\[
+ \sup_{|q-1|\leqslant t/(4K^2)}D_*(q)=o(\sqrt r),\qquad
+ D_*(q)\leqslant 2T\sqrt{\log K}+O(K^2/k)\,\bigl|\log|q|\bigr|.
+\]
+
+\lead{From the small disk to the unit circle}The first term on the right is already of order $\sqrt r$, so substituting $|q|=1$ directly gains nothing. To the supremum on the small disk add a sufficiently large positive multiple of
+\[
+       U(q)=\frac{K^2}{k}\left(2\log\frac{8K^2|q-1|}{t}-\log|q|\right).
+\]
+This function is harmonic outside the disk away from zero, positive on the small boundary circle and grows logarithmically both at zero and at infinity. First fix $k,K$ and take an inner circle small enough and an outer circle large enough for comparison on those boundaries as well. Apply the maximum principle and send the two circles to zero and infinity. On the unit circle $|q-1|\leqslant2$, so the cost is at most
+\[
+ O\!\left(\frac{K^2}{k}\log\frac{16K^2}{t}\right)
+   = O\!\left(k^{-\beta_+}(\log k+k^{\beta_+})\right)=O(1).
+\]
+This explains the choice of $K$. It keeps the error bounded, yet $\log K/r\to(1-\beta_+)/2>0$, so sufficiently many bits survive.
+
+\lead{Fourier inversion gives the contradiction}Set $q=\exp(2\pi i/K)$. For fixed $j$, multiplication by $q^{jm'}$ becomes translation by $j$ under Fourier transform, up to sign convention. The cyclic crossing lemma of A transfers small displacement on the extra Fourier register to small displacement on a hot classical label $U$. Translate both sides at once and move continuously along a ray from cold to hot. Displacement along this ray is convex and bounded ahead, so it cannot increase. At the hot end cancel the original Fourier translation.
+
+Now $j$ is a cold label and $U$ an independent hot label. Invertibility of $(j,U)\mapsto(j+U,U)$ and subadditivity give
+\[
+ h(j)+h(U)=h(j,U)=h(j+U,U)\leqslant h(j+U)+h(U).
+\]
+The displacement is $o(\sqrt r)$ and the Lipschitz constant of $h$ is $\sqrt{\log K}=O(\sqrt r)$. Thus $h(j+U)=h(U)+o(r)$. The anchor calculation yields
+\[
+          -l_0\log K=h(j)\leqslant -u_0\log K+o(r).
+\]
+This forces $T\log K=o(r)$, contradicting the positive limit of $\log K/r$. Arbitrarily small normalized shear displacement is impossible.
+
+\point{If uniformity failed as $n$ or the thermal data varied, a sequence of failures would give the same contradiction. Thus $c=c(\beta_+)>0$ can be chosen uniformly, and $\eta_0=c^2/(2T^2)$ works over any fixed grid range. A longer grid repeats the same increment more times without changing the lower bound.}
+\source{\AD{11232}{Prop. F.15, p. 147}\quad \AD{10248}{matched drift}\quad \AD{10537}{phase estimates}\quad \AD{10675}{cyclic crossing}\quad \AD{10775}{entropy argument}.}
+
+\topic{generate}{SPECIALIZATION}{How Hodge data generate the jet filtration}
+We now have the size formula for a pair of flags and know that high vanishing orders make a detectable contribution. This does not yet give equality of measurements at different embeddings. We must express them in a table of instructions that can be fixed before the embeddings are chosen.
+
+The filtration $F$ of Section 04 satisfies transversality. Each step is a specific vanishing test. The input available for adelic comparison, however, is Hodge data. Theorem 8.8 of M connects the two. The key issue is how differential order arises in the proof.
+
+\lead{Order of construction}Let $K$ be the function field of the base, $A=K[[s]]$ and $L=K((s))$. Pull back a deformed Hodge flag along an algebraic arc by horizontal transport and extend to $L$. This gives a seed. First take direct sums and permissible subquotients over $L$, then specialize once by
+\[
+ \operatorname{sp}(F)^j=\im(F^j\cap V_A\longrightarrow V_A/sV_A).
+\]
+Finally take direct sums and subquotients at the center. For example, project $L(e_1+s e_2)$ onto the second coordinate. Projecting first and specializing afterwards gives the entire line. Specializing first gives zero upon projection. To make the second coordinate $1$, the first must be $s^{-1}$, which has no value at the center. Taking $F^j\cap V_A$ first requires every relevant coordinate to have a central value and excludes this spurious lift.
+
+\lead{Which directions does a vector force?}Let $J_m(v)$ be the $K$-span of the results of applying words of length at most $m$ in the base connection derivatives to $v$. The key identity is
+\[
+ \bigcap_{\substack{F\ {\rm generated}\\v\in F^i}}F^{i-m}=J_m(v).
+\]
+The right side lies in the left by transversality. Each covariant derivative drops at most one step, so $m$ derivatives cannot pass below $i-m$. For $m=1$, every such $F^{i-1}$ must contain $v$ and all $\nabla_jv$. For the reverse inclusion we must show that the tests together force no other directions.
+
+\lead{From vectors to operators}Take $w$ in the intersection. Seek an operator $T$ dropping at most $m$ steps on every relevant test, with $T(v)\bmod s=w$. Treat the coefficients of all output power series as unknowns. These requirements are linear equations. Take finitely many first. Collect the inputs in one direct sum, placing $v$ first, and form the joint graph of the maps to be tested. Shift indices so that the input conditions sit at $i$ and the output conditions at $i-m$.
+
+Specialize the induced flag on the entire graph before projecting to its first component. The resulting generated flag contains $v$ at $i$, hence $w$ at $i-m$. By the definition of projection, $w$ has simultaneous lifts satisfying all the conditions. The preceding two-coordinate example explains why the entire graph must be specialized together. Every finite subsystem is now solvable. Each row has finite support, so the assigned right sides define a linear functional on the span of the rows. Extend it to the free vector space on all formal variables to solve the whole system.
+
+\lead{One commutator removes one step of loss}Equating the Tate outputs of two Kummer paths gives $x_1\log(1+u)=x_2\log(1+s)$. Divide by the second logarithm to obtain the scalar graph $x_2=ax_1$, where $a=\log(1+u)/\log(1+s)$. Taking $u=bs$ gives arbitrary residue $b$ and $u=s^2$ gives a uniformizer. Tensor this graph with a test $B$. Its step $j$ is
+\[
+ (B^j\oplus B^j)+\{(v,av):v\in B^{j-1}\}.
+\]
+If $v\in B^h$, the pair $(Tv,T(av))$ lies in step $h+1-m$. Subtract $a$ times the first coordinate from the second to get $[T,a]v\in B^{h+1-m}$. After $m+1$ commutators the operator must raise the filtration by one step. Compare $[\nabla_j,a]v=(\partial_j a)v$, where one commutator removes a derivative.
+
+Section 8 of M must also prove continuity to pass from the constructible scalars $a$ to all of $A$, and use moving sections to show that the order zero operators passing every test are scalar. Vanishing commutators alone would allow general matrix-valued operators. These are substantial inputs in the argument.
+
+It follows that $T$ on the required objects is a linear combination of connection words of length at most $m$. The parameter derivative $\nabla_s=\partial_s$ kills the constant lift of $v$, and the base derivatives $\nabla_i$ preserve constant series. Evaluation at the center therefore leaves an element of $J_m(v)$.
+
+Finite dimensionality reduces the intersection to a finite one. Realize the corresponding $J_m$ steps for each adapted basis vector of the desired flag and sum to recover that flag. This is why any fixed $n$ is allowed.
+\source{\MO{4399}{generation rules}\quad \MO{4438}{Thm. 8.8}\quad \MO{4526}{scalar graphs}\quad \MO{4617}{differential order}\quad \MO{4714}{joint graph}\quad \MO{4782}{conclusion}.}
+
+\topic{specialize}{SPECIALIZATION}{Prepare on a circle and measure at the center}
+Theorem 5.5 of M permits a prescribed finite collection of positive primitive (pp) operations, such as products, subquotients, images under maps and the joins built from them. The number of operations stays bounded while finite labels and band cuts may vary with $k$. An instruction given on algebraic fibers can have quite different matrices in the various Betti bases.
+
+For example, Section 08 writes $f_!x$ as adding a cold coordinate and then taking the quotient by the kernel of $[f,1]$. If $f$ is a map of finite fibers, the instructions can be executed at any embedding. Proving that the resulting numbers agree is the central comparison problem.
+
+\sublead{The two circles serve different purposes}
+The first parameter $w$ describes a degeneration with a cusp at $w=0$. The seeds in M come from a family of polarized blocks near the cusp. To extract $V$, fix $U_0\subset U_1$ in the tangential marking. Monodromy must preserve both spaces and act trivially on $V=U_1/U_0$. They must also be subobjects of the limiting mixed Hodge structure at the required points. Under these hypotheses Theorem 5.4 shows that a residue at small nonzero $w$ approximates the Hodge state of $V$ uniformly. Keeping all continuations allows any choice of path.
+
+The second parameter $s$ is used for generation in Section 10. We want information from varying $s$ to survive at $s=0$. The first operation supplies starting objects on the circle. The second recovers the center from the circle.
+
+\lead{Implement the two stages}Put $S=k^\beta$. On $|s|=e^{-S}$ and $|w|=e^{-Ck}$ use cusp extraction to produce the deformed Hodge state. The change in the Hodge flag along $s$ is $O(e^{-S})$, so the dormant slot can be frozen at the center. The active slot retains the deformation and permits meromorphic poles of fixed order. Residues implement the operations over the Laurent field.
+
+Theorem 5.3 of M supplies a $W$ disk $Y$, independent of $w$, on $|s|\leqslant e^{-4S/5}$. Here $W$ disk is the name used in A §C for a metric interpolation, unrelated to the variety $W$ of the introduction. It extends circular data to a disk with distance comparison and harmonicity of log volume. In a general metric space a vector-valued Cauchy integral is unavailable. Theorem 10.1 of M needs
+\[
+ \begin{aligned}
+ \sup_{|s|=e^{-S},\,|w|=e^{-Ck}} d(Y(s),Y_{\rm sample}(s,w))&=o(1),\\
+ \sup_{|s|\leqslant e^{-C'k}}d(Y(s),Y(0))&=o(1).
+ \end{aligned}
+\]
+The first line includes every continuation. The second comes from holomorphic extension at the center and flag stability. The two frame bounds reflect this asymmetry. The active frame and its inverse can grow like $t^{-O(1)}$, where $t=e^{-S}$. The dormant frame and its inverse must stay within $k^{o(1)}$ in moving coordinates. Only the former bound tolerates a basis involving $1/s$. On the circle we must prepare the entire state. At the center we need only its length after further operations.
+
+\lead{Reading length from distances}Translate the cold anchor to zero. For a label quotient $X\to Q$, let $r_Q(u)$ heat only $Q$ to $u$, at speed $\sqrt{L_Q}$. For a central state $x$ the Busemann estimate in M §10 gives
+\[
+ 0\leqslant\frac{d(x,r_Q(u))^2-u^2L_Q}{2u}+\ell(x_Q)
+ \leqslant \frac{d(x,c_0)^2}{2u}.
+\]
+This is the analogue of expanding $\|x-uv\|^2$ to recover $\langle x,v\rangle$. The caps bound the right side uniformly by $O(1/u)$. For $U\subseteq V\subseteq X$, subtract the readings for $X/U$ and $X/V$ to get the length for $V/U$.
+
+Theorem 10.1 permits one prescribed residue on the circle and further residue tests at the center. The first must produce a state for disk interpolation. The latter only measure length. Recentering in M §10 approximates the first with finitely many products, permutations and geodesic interpolations, and the latter with the reference readings above. This is the order of Section 10.
+
+\point{For each fixed large $u$, compare $d(Y(0),r_Q(u))$ across all packets. Send $u$ to infinity only after that comparison is complete.}
+\source{\MO{2633}{Thm. 5.5}\quad \MO{2469}{Thm. 5.3}\quad \MO{2520}{Thm. 5.4}\quad \MO{6310}{disk}\quad \MO{6358}{Thm. 10.1}\quad \MO{6485}{length}.}
+
+\topic{swap}{SPECIALIZATION}{Approximating an unknown seed arithmetically}
+Choosing an analytic frame separately at each embedding would break arithmetic compatibility. Near a cusp, M §11 replaces parallel transport with algebraic Taylor operations. The resulting matrices are evaluations of a single formula.
+
+At one embedding analytic continuation produces a transport matrix. Following the same complex path has no evident meaning across embeddings. Instead the papers use finite Taylor expansions to pass between affine charts. The path identifies the ideal transport to approximate at a calibration point. What travels to every embedding is a formula with algebraic coefficients.
+
+\lead{Frames with a right inverse}On the finite étale torsor recording a level of marking, the diagonal idempotent detects whether two points in a fiber coincide. Write it as a finite sum $\sum_\nu a_\nu(\xi)b_\nu(\xi')$. Permute the two arguments by group elements, use the results as rows and columns and multiply. Only pairs with the same group element survive. Division by the group order yields $FF'=1$. The matrix $F$ can be rectangular. The prime in $F'$ marks a chosen right inverse.
+
+\lead{A construction we can check term by term}Normalize one path step $p\to q$ to $0\to1$. Use frames $FF'=1$ and let brackets denote truncation at the indicated center and length. For an input $V$ of degree below $D$ put
+\[
+ \Phi=F[F'V]_{0,D},\qquad T_{pq}V=[[\Phi]_{1,C_1D}]_{0,D}.
+\]
+The difference $F'V-[F'V]_{0,D}$ is divisible by $z^D$. So is $FF'V-\Phi$. Hence $[\Phi]_{0,D}=V$ and $z^{-D}\Phi$ has the same principal part at zero as $z^{-D}V$. Keeping more coefficients at $1$ reduces the error of changing centers. Returning to $D$ modes makes successive steps composable. The forward and reverse loops give $A_+,A_-$. Truncation can destroy invertibility, so use
+\[
+ U=\begin{pmatrix}1&A_+\\0&1\end{pmatrix}
+ \begin{pmatrix}1&0\\-A_-&1\end{pmatrix}
+ \begin{pmatrix}1&A_+\\0&1\end{pmatrix}
+ \begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+We always have $\det U=1$. If $A_-=A_+^{-1}$, direct multiplication gives $\diag(A_+,A_-)$. The construction controls coefficients of the inverse as well.
+
+\lead{Eliminate an unknown vertex}In the cloud carrying these tensor presentations, $o$ is the origin, $E$ contains only the external reading, $P$ also holds the unknown seed, and $u=UE$. Write $a=d(o,E)$ and, locally, $d_*=d(E,u)$. The diagram shows the Euclidean equality case.
+\par\smallskip
+\begin{minipage}[c]{.33\linewidth}
+\centering
+\begin{tikzpicture}[font=\small,scale=.92]
+\coordinate (o) at (0,0);\coordinate (e) at (2.3,0);\coordinate (p) at (2.3,2.3);\coordinate (u) at (0,2.3);
+\draw[thick,slate] (o)--(e)--(p)--(u)--cycle;
+\draw[densely dotted] (o)--(p);
+\draw[very thick,ocean] (u)--node[pos=.45,above right] {$d_*$}(e);
+\foreach \x/\pos/\txt in {o/below left/o,e/below right/E,p/above right/P,u/above left/u}{\fill[ink] (\x) circle[radius=1.65pt] node[\pos] {$\txt$};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.64\linewidth}
+Calibration of the four sides and the $\mathrm{CAT}(0)$ quadrilateral inequality give $d_*^2\leqslant2a^2+o(1)$. For the reverse estimate calibrate the ideal shear at fixed $w=c$. Its Smith factors lose only boundedly many bits, so tangent distance is at least $\sqrt2a-o(1)$. In annular comparison the inner circle has harmonic measure of order $1/k$. Divide both sides by it to obtain $\E|d_*^2-2a^2|=o(1)$.
+\end{minipage}
+
+The two bounds use different information. The mean lower bound comes from ideal transport at a fixed distance from the cusp. The integral directions transferred to the main wires form a fixed full-rank matrix there, accounting for the bounded loss. When the estimate is carried through an annulus to the small sampling circle, its harmonic measure occurs on both sides and cancels. We obtain no lower bound at each angle. The upper bound does hold pointwise, so a small mean signed deficit suffices to control the mean absolute deficit.
+
+\lead{Recover the vertex from the diagonal}Let $E(Z)$ amplify the external reading by $Z$, put $t=1/Z$, and take $X=[u,E(Z)]_t$. Write $B'=E(Z)$. First estimate $d(P,X)$ on the geodesic from $u$ to $B'$. Then use $E=[o,B']_t$ to bound from below the squared distance entering the negative term,
+\[
+ \begin{aligned}
+ d(P,X)^2&\leqslant(1-t)d(P,u)^2+t d(P,B')^2-t(1-t)d(u,B')^2,\\
+ t\,d(u,B')^2&\geqslant d_*^2-(1-t)d(u,o)^2+t(1-t)d(o,B')^2.
+ \end{aligned}
+\]
+Set $D_0=d(P,E)$. Product geometry gives $d(P,B')^2=D_0^2+(Z-1)^2a^2$ and $d(o,B')=Za$. Calibration gives $d(P,u)^2=D_0^2+o(1)$, $d(u,o)^2=a^2+o(1)$ and $D_0^2=a^2+o(1)$. Substitute and use $tZ=1$. The two terms involving $(Z-1)^2$ cancel, leaving
+\[
+ d(P,X)^2\leqslant t^2a^2+(1-t)(2a^2-d_*^2)+o(1).
+\]
+The root mean square error is at most $a/Z+o(1)$. Preparing $X$ uses only transportable data. Fix $Z$ large enough at the start and subsequent products and geodesic interpolations keep errors within the prescribed tolerance.
+
+\point{In the equality case $o=(0,0)$, $E=(a,0)$ and $u=(0,a)$. Then $P=(a,a)$ and $X=(a,(1-1/Z)a)$, giving exactly $d(P,X)=a/Z$. In curved geometry the extra cost depends only on the deficit of the measurable diagonal.}
+\source{\MO{7195}{frames}\quad\MO{7234}{Taylor transport}\quad \MO{7377}{Prop. 11.2}\quad \MO{8052}{diagonal}\quad \MO{8121}{annulus}\quad \MO{8252}{recovery}.}
+
+\topic{windows}{SPECIALIZATION}{Recovering the center from noisy circular data}
+The arithmetic array $A$ of Section 12 approximates the boundary values of a disk $G$ in mean square, but $A$ need not itself be a disk. Even for a holomorphic matrix $M(s)$, averaging norms or volumes can lose the information needed to select individual directions. Section 12 of M retains linear constraints between Fourier coordinates.
+
+\lead{What is an innovation?}Take $N$ equally spaced samples and perform a unitary Fourier transform. Group $m$ modes per window, giving $P=N/m$ windows. Construct output $I_p$ of window $p$ in the indicated order. The future is free and discarded at the last projection.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\fill[ink!6] (0,0) rectangle (4.4,1.0);
+\fill[ocean!18] (4.4,0) rectangle (7.4,1.0);
+\fill[ink!6] (7.4,0) rectangle (11.8,1.0);
+\foreach \pos in {0,4.4,7.4,11.8}{\draw[slate] (\pos,-.05)--(\pos,1.05);}
+\node at (2.2,.51) {past $=0$};
+\node[ocean] at (5.9,.51) {\textbf{present} $\longrightarrow I_p$};
+\node at (9.6,.51) {future free};
+\end{tikzpicture}
+\end{center}
+In the holomorphic model $M(s)=M_0+M_1s+\cdots$, multiplication sends mode $j$ to modes $j,j+1,\ldots$, with $M_0$ on the main diagonal. First take three terms without wraparound. Multiplying a column series $v_0+v_1s+v_2s^2$ by $M(s)$ gives first coefficients
+\[
+ \begin{pmatrix}
+ M_0&0&0\\M_1&M_0&0\\M_2&M_1&M_0
+ \end{pmatrix}
+ \begin{pmatrix}v_0\\v_1\\v_2\end{pmatrix}.
+\]
+For invertible $M_0$, setting the first output to zero forces $v_0=0$. The second output is then $M_0v_1$, and the third is unrestricted. This reads exactly the action of the center on the present block. With singular $M_0$ the elimination fails. The general argument uses a common lower bound and volume. Finite Fourier transform also wraps high modes back to the beginning, and changing radii rescales modes within each window.
+
+\lead{Two competing scales}Write $R_*=k\sqrt{\log k}$ for the raw scale, distinct from the band endpoint $R$. Let $B$ be the block length, $n_{\rm rep}$ the replica number and $\lambda=(n_{\rm rep}B)^{-1/2}$. For large $H$ and small $\vartheta$ choose
+\[
+ N\asymp\frac{HR_*}{\lambda S},\qquad
+ m\asymp\frac{\vartheta R_*}{\lambda k},\qquad
+ P\asymp\frac{Hk}{\vartheta S}.
+\]
+Wraparound then costs at least $\lambda NS\asymp HR_*$, while rescaling within a window costs only $O(\lambda mk)=O(\vartheta R_*)$. Compare the sampling circle $|s|=e^{-S}$ with the inner circle $|s|=e^{-C'k}$, where $G$ is already close to $G(0)$. Let $b$ measure the two rescaling errors together and $f$ the fraction of windows discarded for wraparound. For other windows the holomorphic triangular part supplies a common lower bound for the innovations on the two circles.
+
+By harmonicity of volume, the angular average on either circle gives the central volume. Subtract twice the volume of the meet from the sum of both volumes. The valuation makes this a nonnegative two-sided discrepancy. Section 12 of M bounds its mean by $b+8Lf+o(1)$.
+
+By the relative law of Section 08 this discrepancy is the normalized $\E|\xi|$. With order bounds $\pm L R_*$ on both sides, the rescaled $\xi$ is supported in $[-(4L+b),4L+b]$. Hence $\E\xi^2\leqslant(4L+b)\E|\xi|$. For $d_p$ the raw distance between corresponding windows divided by $R_*$ we obtain
+\[
+ \frac1P\sum_p d_p^2\leqslant(4L+b)(b+8Lf+o(1)),
+ \quad b=O(\vartheta),\qquad f=O(L/H)+O(1/P).
+\]
+Oscillation on the inner circle tends to zero, so the window mean square error on the outer circle can be made arbitrarily small. Passing to an approximate array increases the root mean square error by at most the root mean square perturbation of the samples, by contraction under grading and the triangle inequality.
+
+\lead{Choose one window in advance}A small mean error might leave the first window good at one embedding and the last at another. However, cyclically shifting window $p+1$ left into window $p$ multiplies each sample by a phase and preserves the object represented by the array. The new past imposes an extra condition, so $I_{p+1}\leqslant I_p$.
+
+For a fixed target $D$, $F_{I_p,D}(t)$ therefore increases with $p$ and $F_{D,I_p}(t)$ decreases. At the middle the former is controlled by the average over the second half and the latter by the first half. Integrating both over the positive half-line and adding recovers the squared distance with a common factor. Since each half used covers at least half the windows,
+\[
+ d(I_{P/2},D)^2\leqslant \frac2P\sum_p d(I_p,D)^2 .
+\]
+We may use the middle window everywhere, at a cost of at most $\sqrt2$ on the root mean square error. At this stage the approximation error need not yet decay faster than $1/P$.
+\source{\MO{8550}{window inequalities}\quad \MO{8600}{scales}\quad \MO{8627}{Prop. 12.3}\quad \MO{8881}{volume gaps}.}
+
+\topic{volumes}{SPECIALIZATION}{Isolating a window with two log volumes}
+Section 13 reduced recovery of the center to comparing a pair of fixed middle windows. The desired quantity is a distance. The arithmetic inequality underneath compares individual tensor values. We now express the former through the latter.
+
+Some matrix entries are Puiseux series in $w^{1/e}$, allowing fractional powers with bounded denominator. As $w$ winds once around zero, $w^{1/e}$ acquires an $e$-th root of unity. Individual embeddings could pick different branches. Take the direct sum over all Puiseux branches in $w$. Winding around zero now merely permutes branches, making the measurement single-valued. This works even if label operations do not commute with inertia. Denote the Fourier array by $A_0$, the repeated reference by $D_0$ and a common upper bound by $G_0[MR_*]$. Brackets denote a central shift.
+
+\lead{The dimension model}For $Z\subseteq X_-\oplus X_0\oplus X_+$, eliminate past, present and future in order to get
+\[
+ \dim Z=\dim\pi_-Z+\dim\pi_0(Z\cap\ker\pi_-)
+             +\dim(Z\cap X_+).
+\]
+Adjoin all of $X_+$ to $Z$ and compare with additionally adjoining $D$ in the present. The first terms agree, both third terms equal $\dim X_+$, and the difference is precisely $\dim(I+D)-\dim I$.
+
+\lead{The same elimination in the cloud}Use independent inputs to construct
+\[
+ \begin{aligned}
+ U&=A_0+\Pi_{\rm fut}G_0[MR_*],\\
+ U_v&=A_0+\Pi_{\rm fut}G_0[MR_*]+\Pi_{\rm pres}D_0[v].
+ \end{aligned}
+\]
+Here $\Pi$ keeps only the indicated interval. Apply flag additivity in the same three steps. Both future contributions are at most the upper bound and both contain it. The present contributes the increase from $I$ to $I\vee D_{\rm pres}[v]$. For the raw relative position variable $\xi$, with M's direction convention,
+\[
+ \boxed{\vol(U_v)-\vol(U)=\frac1P F_{I,D_{\rm pres}}(-v)
+                   =\frac1P\,\E(\xi+v)_+ .}
+\]
+The factor $1/P$ is the fraction of all rows belonging to the present. The branch count cancels. This is where the eventual estimate loses a factor of order $k/S$.
+
+\lead{Recover distance from the tails}Put $X=\xi/R_*$, $|X|\leqslant L=2M$ and $C(t)=\E(X-t)_+$. Integrating $2\int_{-L}^L(X-t)_+\,dt=(X+L)^2$ pointwise yields
+\[
+ \E X^2=L^2-2LC(-L)+2\int_{-L}^{L}C(t)\,dt .
+\]
+Section 08 uses $\E\xi^2$ for raw squared distance. Here M uses $\sqrt2/R_*$ times raw distance as its macroscopic distance, so the square is $2\E X^2$. This accounts for the factor of two in changing units. As $C$ is $1$-Lipschitz, a sufficiently fine grid suffices. In particular, errors $o(R_*/P)$ in the individual raw volumes give error $o(1)$ in $C$.
+
+\lead{An arithmetic pitfall}As $N$ grows with $B$, the Fourier transform must not keep enlarging the data field. For a monomial $s^i$, sample $l$ picks up $\zeta^{li}$. Fourier conjugation turns $\diag(\zeta^{li})_l$ into a cyclic permutation matrix shifting by $i$. Its norm is one at every place, with entries only $0,1$. This permits coefficient bounds independent of $N$.
+
+\sublead{From two presentations to finitely many tensor tests}
+Each presentation has equation rows and output rows. To read outputs satisfying the equations, stack both sets of rows, compute total log volume and subtract the total log volume of the equation rows alone. This is the same flag additivity that gives $\dim B(\ker A)$ by subtracting $\rk A$ from the image dimension of $(Ax,Bx)$. An empty system of equations contributes zero.
+
+Each nonempty row system is a matrix with $q_*$ block rows and finitely many block columns. Write $d_{\rm b}$ for the block dimension, so the row dimension is $d_*=q_*d_{\rm b}$. The number $q_*$ is unrelated to $\dim Q_d$ above. A common baseline in M §13.3 supplies an identity pivot for every row block and leaves a determinant correction independent of the embedding. Before shifts, the matrix series have coefficients over the same field.
+
+Why view a matrix as a tensor? A row index can connect several input coordinates that will be manipulated at different costs. A separate tensor leg for each input coordinate preserves this distinction. The shift of column $a$ enters at the end through the real factor $\exp(s_a/\lambda)$, with score $s_a$. This keeps arithmetic coefficients separate from imposed scales. The adelic theorem applies to the former.
+\source{\MO{9086}{branches}\quad \MO{9122}{presentations}\quad \MO{9148}{tail integrals}\quad \MO{9168}{tensors}\quad\MO{9244}{pivots}\quad \AD{2035}{volume}.}
+
+\topic{adelic}{ADELIC COMPARISON}{How one global number constrains local readings}
+Section 14 turned the measurements into tensor tests. There is no reason for the conjugates of a matrix of algebraic numbers to have similar singular values. Even $2+\sqrt3$ and $2-\sqrt3$ are reciprocal, and the magnitudes of their powers diverge dramatically. What can arithmetic constrain?
+
+In the next three sections fix an arithmetic tensor $\mathsf T$. The real number $H(\mathsf T)$ depends only on the tensor and its placement. Here $H$ is unrelated to the subgroup of the introduction. First find a reference value independent of the embedding. Then show that most local readings we need stay near it. Only at the end will we choose embeddings.
+
+\apart{product}{From a scalar to a vector}
+Take a totally imaginary number field $K$ containing the coefficients, adjoining $i$ if necessary. Use the absolute value $|\cdot|_v$ extending the usual one at the place below $v$. For $v$ over a place $v_0$ of $\Q$, put
+\[
+ n_v=\frac{[K_v:\Q_{v_0}]}{[K:\Q]},\qquad
+ \sum_{v\mid v_0}n_v=1.
+\]
+For $0\ne a\in K$ the product formula says $\sum_v n_v\log|a|_v=0$. For $a=2$ the infinite places contribute $\log2$, the dyadic places $-\log2$ and the rest zero. The negative term is essential. Section 16 will account for it explicitly.
+
+For a nonzero vector $u$ write $F_v(u)$ for the Euclidean norm at infinite places and the largest absolute coordinate at finite places. Choose a nonzero coordinate $u_j$. At every place $\log F_v(u)\geqslant\log|u_j|_v$. Summing gives
+\[
+                 \operatorname{ht}_F(u)=\sum_v n_v\log F_v(u)\geqslant0 .
+\]
+Scaling $u$ by a nonzero scalar adds terms that cancel by the product formula. Thus we are measuring the projective class. For $u=(1,2)$ every finite contribution is zero and $\operatorname{ht}_F(u)=\tfrac12\log5$. The inequality allows different coordinates to dominate at different places.
+
+\sublead{What flattening a tensor into a vector loses}
+Compare the two matrices
+\[
+          A=\begin{pmatrix}1&0\\0&1\end{pmatrix},
+ \qquad B=\begin{pmatrix}1&1\\0&0\end{pmatrix}.
+\]
+Their entries have the same $F_v$ at every place. Yet if each index can only be acted on by linear maps at its own end, $A$ retains two independent directions and $B$ just one. The pivot blocks of Section 14 need this distinction. The height of the entries alone cannot tell us whether a row index transmits information to the other end.
+
+A assigns each index a position in an auxiliary Euclidean plane. Call the index with its vector space a \emph{leg}. Legs at one point may be grouped, with a single linear map acting on their tensor product. Operations at different points must be separate. This defines a placed tensor. Placement records which indices can be processed together and controls the cost of moving one of them elsewhere.
+
+\apart{geometric-value}{A placed tensor we can compute exactly}
+Write the same index $j$ at every point of $\mathcal P$ to form a shared label
+\[
+ D_{\mathcal P}(d)=\sum_{j=1}^d\bigotimes_{x\in\mathcal P}e_j .
+\]
+For two points this is the identity matrix. Define
+\[
+ W(\mathcal P)=\sqrt{2\pi}\,\E_g\max_{x\in\mathcal P}\langle x,g\rangle,
+ \qquad g\sim N(0,I_2).
+\]
+For two points translate the first to the origin and put the other at $(b,0)$ with $b\geqslant0$. The positive part of a standard normal variable has mean $1/\sqrt{2\pi}$, so $W(\mathcal P)=b$.
+
+Theorem A.1 of A and the geometric construction in T supply a geometric tensor functional $H$. It adds under tensor product, cannot increase under local linear restrictions and satisfies $H(D_{\mathcal P}(d))=W(\mathcal P)\log d$. For a nonzero matrix, changes of row and column bases reduce its nonzero part to an identity of size $\rk M$. Each can be obtained from the other by local maps, so
+\[
+                         H(M)=b\log\rk M.
+\]
+This gives $b\log2$ for $A$ and zero for $B$. With many legs a single matrix rank cannot reflect all the restrictions simultaneously. We use the existence of the extension and the following rules.
+
+\lead{Moving a leg}Moving a $d$-dimensional leg by distance $b$ changes $H$ by at most $b\log d$. Think of providing an additional identity wire of length $b$ to transmit the index from its old position to its new one. Move back to get the absolute bound. Section 17 uses this rule to construct a monotone function.
+
+\lead{Direct sums}When the summands occupy separate blocks at every point, $H$ combines their values by
+\[
+ \operatorname{soft}_{w}(a_1,\ldots,a_m)=w\log\sum_i e^{a_i/w},
+ \quad w=W(\mathcal P)>0 .
+\]
+Use the maximum when $w=0$. Thus $m$ identical summands contribute an extra $w\log m$. An ordinary sum is a local restriction of the direct sum, so the increment also bounds the cost of ordinary summation. This explains the effort to keep the summand count subexponential.
+\source{\AD{326}{places}\quad \AD{338}{placements}\quad \AD{363}{matrix example}\quad \AT{234}{Thm. 1.1}\quad \AD{386}{Thm. A.1}. The matrices $A,B$ illustrate the loss of information.}
+
+\apart{local-budget}{The arithmetic inequality of Theorem A.1}
+Fix $\lambda>0$. At every place A constructs a probability distribution on local functionals $P_v$. A single draw evaluates all tensors. The functional adds under tensor product, obeys the leg movement bound and satisfies
+\[
+ H(c\mathsf T)=H(\mathsf T),\qquad
+ P_v(c\mathsf T)=P_v(\mathsf T)+\lambda\log|c|_v\quad(c\ne0).
+\]
+The local functional sees coefficient size. Its direct sum parameter is $W(\mathcal P)+\lambda/2$ at infinite places and $W(\mathcal P)$ at finite places. The extra $\lambda/2$ anticipates the dimension correction in the next section.
+
+Two estimates run in opposite directions with different quantifiers. The first holds for every $P_v$ in the support. The second holds for a weighted expectation over places,
+\[
+ \begin{aligned}
+ P_v(\mathsf T)&\leqslant H(\mathsf T)+\lambda\log F_v(\mathsf T),\\
+ \sum_v n_v\bigl(\E P_v(\mathsf T)-H(\mathsf T)\bigr)&\geqslant0 .
+ \end{aligned}
+\]
+Here $F_v$ takes the norm above on all tensor entries. Define the pointwise nonnegative quantity
+\[
+ \Delta_v(\mathsf T)=H(\mathsf T)+\lambda\log F_v(\mathsf T)-P_v(\mathsf T).
+\]
+Use the second inequality when summing the gaps in the first. This gives
+\[
+ \boxed{\quad\sum_v n_v\E\Delta_v(\mathsf T)
+       \leqslant\lambda\operatorname{ht}_F(\mathsf T).\quad}
+\]
+Now we can pass from a global bound to a specific packet. Let $\mathcal P_0$ be a set of infinite places of mass $m_0=\sum_{v\in\mathcal P_0}n_v$. Since $\Delta_v\geqslant0$, dropping every other term can only decrease the sum. Hence
+\[
+ \E_{\mathcal P_0}\Delta_v
+       \leqslant\frac{\lambda\operatorname{ht}_F(\mathsf T)}{m_0},
+ \qquad
+ \Prob_{\mathcal P_0}\{\Delta_v>b\}
+       \leqslant\frac{\lambda\operatorname{ht}_F(\mathsf T)}{m_0 b}\quad(b>0).
+\]
+The difference $P_v-H$ can have either sign, so we could not have dropped places directly from its sum. This also explains why Section 05 bounds height divided by packet mass.
+
+\point{We have bounded a shortfall from a local upper bound. We still cannot conclude that two arbitrary conjugates give similar readings. The upper bound contains $\log F_v$, which varies with $v$, and the matrices have large row dimension. Section 16 addresses dimension. Section 17 produces the common target.}
+
+\apart{envelope}{First optimize each tensor separately}
+For the moment allow each tensor its own best reading. Fix a placement and a place $v$. Starting with the upper bound $c_v(U)=H(U)+\lambda\log F_v(U)$, put
+\[
+ \begin{aligned}
+ r_v(\mathsf T)&=\inf_{\mathsf T=\sum U_j}
+     \operatorname{soft}_{W(\mathcal P)+\lambda}\bigl(c_v(U_j)\bigr),\\
+ p_v(\mathsf T)&=\lim_{m\to\infty}\frac1m r_v(\mathsf T^{\otimes m}).
+ \end{aligned}
+\]
+The first step varies decompositions. The second spreads a fixed cost of combining terms over high tensor powers. Multiplying out two decompositions gives subadditivity, so the limit exists. The short decomposition of A §A7 expresses $\mathsf T^{\otimes m}$ in $e^{o(m)}$ terms with each $c_v$ at most $mp_v(\mathsf T)+o(m)$. Moreover the envelope lemma realizes $p_v$ as the maximum of additive local functionals satisfying the basic rules. We invoke this realization, which uses convexity and compactness.
+
+Suppose $\sum_v n_v(p_v(\mathsf T)-H(\mathsf T))<0$. Some finite $\Sigma$ already sees strict negativity. Include all infinite places, the places above $2$ and all places of nonintegrality. Fix small $\varepsilon>0$ and classify the short decomposition at every $v\in\Sigma$.
+
+Sum the terms with $H(U_j)<m(H(\mathsf T)-2\varepsilon)$ into $Z_v$. The direct sum bound adds only $o(m)$ since there are $e^{o(m)}$ terms. Sum the others into $E_v$. Their large $H$ leaves little room for their norms within the bound on $c_v$. We get
+\[
+ \begin{aligned}
+ \mathsf T^{\otimes m}&=E_v+Z_v,\\
+ H(Z_v)/m&\leqslant H(\mathsf T)-2\varepsilon+o(1),\\
+ \lambda\log F_v(E_v)/m&\leqslant p_v(\mathsf T)-H(\mathsf T)+2\varepsilon+o(1).
+ \end{aligned}
+\]
+The weighted sum of the last right-hand sides remains strictly negative for small $\varepsilon$ and large $m$. The height estimate below rules out precisely such decompositions. It follows that $\sum_v n_v(p_v-H)\geqslant0$.
+\source{\AD{386}{Thm. A.1}\quad \AD{1503}{local envelope}\quad \AD{1536}{short decompositions}\quad \AD{1655}{product inequality}.}
+
+\continuation{trace}{ADELIC COMPARISON}{When the bad directions vary with the place}
+Here is the argument behind Lemma A.6 of A. Include in $\Sigma$ all infinite places, the places above $2$ and the places where $T_0$ is nonintegral. If $\sum_{v\in\Sigma}n_va_v<0$, we cannot have, for arbitrarily large $m$, simultaneous decompositions at every $v\in\Sigma$ of the form
+\[
+ T_0^{\otimes m}=E_v+Z_v,\qquad
+ \log F_v(E_v)\leqslant ma_v,\qquad
+ H(Z_v)\leqslant m\bigl(H(T_0)-\delta_1\bigr),\quad\delta_1>0 .
+\]
+The difficulty is that $Z_v$ varies with $v$. Applying the product formula to individual entries, we might not find even one nonzero coordinate that is small everywhere.
+
+\lead{Step 1. Normalize the norms}Put $2\epsilon=-\sum_\Sigma n_va_v/\sum_\Sigma n_v$. By the $\Sigma$-unit theorem choose one scalar $c$ with $\log|c|_v=-m(a_v+2\epsilon)+O(1)$. After scaling, each $E_v$ has log norm at most $-\epsilon m$. Fix a very small $\alpha'>0$. In a product expansion group terms by the fraction of $Z_v$ factors. Below $\alpha'$ the norm is exponentially small. Above that threshold the drop $m\delta_1$ for each $Z_v$ pays for summation.
+
+More precisely set $T=cT_0^{\otimes m}$, reusing $E_v,Z_v$ for the scaled terms. At fraction $t'$ of $Z_v$ factors the mean log norm and mean $H$ per copy are bounded respectively by
+\[
+ \begin{aligned}
+        &-(1-t')\epsilon m+t' O(m),\\
+        &H(T)+(1-t')W(\mathcal P)\log2-t'm\delta_1 .
+ \end{aligned}
+\]
+The second line uses $E_v=T-Z_v$, hence $H(E_v)\leqslant H(T)+W(\mathcal P)\log2$. Choose $\alpha'$ small enough for strict negativity in the first line when $t'<\alpha'$. Then take $m$ large enough for sufficient slack in the second when $t'\geqslant\alpha'$. The binary choices in the expansion cost at most $\log 2$ per copy in log count.
+
+\lead{Step 2. Separate the two errors by their growth rates}Place about $J^2$ rescaled copies on a grid in a unit square, tying positions together with shared labels. The blocked comparison of A §§A4–A5 reduces this to fixed retained points with boundary tensors $D,Y$ such that $H(Y)<H(D)$. In an amplification by $n$, terms with enough $Z_v$ factors can be simulated by $Y$. The others have norm at most $e^{-10J^2n}$, while boundary log dimension and required precision scale as $Jn$. This uses the two-error bound of T.
+
+Specifically the construction starts with a tensor $R$ with many internal legs. Permitted blocked maps can extract $D^J$ from it. Only after the internal legs have been eliminated must $Y$ simulate the sum $\mathcal C_v$ of terms containing enough $Z_v$ factors. Write $\mathcal F_v$ for the rest. If a single $\mathcal C$ worked everywhere, it could replace $R^n$ in the extraction of $D$ and be simulated with $Y$. In fact $\mathcal C_v$ varies, and the initial extraction matrices may amplify $\mathcal F_v$ at infinity.
+
+\lead{Step 3. Assemble one global object}Lift maps to a finite extension $L/K$. Above each infinite place reserve one lift to reproduce the desired contribution $P$. Use centered random entries for the other lifts to kill cross terms in the second moment. The norm margin then controls all outputs simultaneously. Write $P'$ for the lifted result on $R^n$ and take the entrywise trace $U=\operatorname{Tr}_{L/K}P'$. There is no division by the extension degree. The distinguished lift contributes $P$ exactly once and no extra denominators appear at finite places. Integral lifts and the Chinese remainder theorem give one simulation $V$ at finite places. For precision parameter $h$ one obtains
+\[
+ U-V\in 2^{hn}\OO_K^{\,\text{entries}},\qquad
+ P=(U-V)+V-A_v+O(2^{-hn})\quad(v\mid\infty).
+\]
+Here $A_v$ simulates the other lifts. The first error $U-V$ is integral at every finite place and highly divisible above $2$. The second need only be tiny at infinity. Fix the first error, then simultaneously approximate the scalars of $V-A_v$ by dyadics. This keeps the divisibility already obtained while handling infinity. These are the two permitted errors in the comparison $D\preceq Y$. Monotonicity forces $H(D)\leqslant H(Y)$, contradicting the boundary construction.
+
+This explains how the local decompositions lead to a global contradiction. The square amplification, existence of the boundary tensors, controlled lifts and uniform estimates for blocked comparison are technical inputs from the papers. The inequality $H(Y)<H(D)$ by itself would give none of the required relations on high powers.
+\source{\AD{846}{Lemma A.6}\quad \AD{919}{square}\quad \AD{1174}{retained points}\quad \AD{1302}{trace}\quad \AD{1465}{two errors}.}
+
+\apart{distributions}{One distribution for all the measurements}
+We now have $\sum_v n_v(p_v-H)\geqslant0$ separately for each tensor. But a functional optimal for $U$ could be poor on $V$. Optimizing separately would reproduce the quantifier problem of Section 01 one stage earlier.
+
+Section A8 of A first strengthens this inequality. With $b$ shared binary label factors the lower bound improves to $b\lambda\log2/2$. The construction inserts parity checks into many translated copies. The positions of the shared labels preserve geometric value. At infinity independent random signs cancel cross terms, halving the expected squared Frobenius norm for each internal check. The operations at finite places are integral. The proportion of incomplete matches at the boundary tends to zero. We invoke the shared-bit lemma of A here.
+
+The next step can be seen directly. First list just $N$ test tensors $\mathsf T_i$. Use one finite set of places containing all exceptional and infinite places. At each omitted integral place the excess is nonpositive, so the lower bound remains valid for the finite sum. For each available tuple of local functionals record the vector
+\[
+ b_i=\sum_v n_v(P_v(\mathsf T_i)-H(\mathsf T_i))
+             -\tfrac12\lambda\,m_i\log2,\qquad 1\leqslant i\leqslant N,
+\]
+where $m_i$ counts the designated shared bits of test $i$. We want a probability distribution with $\E b_i\geqslant0$ simultaneously for every $i$.
+
+For any nonnegative integers $a_i$ form the product $\bigotimes_i\mathsf T_i^{\otimes a_i}$. At each place choose a functional attaining the envelope for this one product. By additivity and the shared-bit lemma the resulting vector satisfies
+\[
+                       \sum_i a_i b_i\geqslant0 .
+\]
+Clear denominators and then use continuity and compactness. For every real vector $a\geqslant0$ some attainable $b$ satisfies $\langle a,b\rangle\geqslant0$. If the closed convex hull of attainable vectors missed the nonnegative orthant, separation would give one fixed $a\geqslant0$ with $\langle a,b\rangle<0$ for all $b$, a contradiction. A convex combination supplies the desired distribution. Finally use the finite intersection property in the compact space of probability measures to obtain common distributions for all tests.
+
+\lead{Why keep the stronger shared-bit bound?}Test a single shared bit. Its Frobenius norm at infinity is $\sqrt2$ and its maximum norm at finite places is $1$. Summing the pointwise upper bounds gives total gain at most $\lambda\log2/2$, exactly the new lower bound. This forces attainment of the allowed value at every place. Section A8 then uses powers and multinomial decomposition to deduce the exact direct sum rule. The next section extracts half a log dimension from this equality.
+\source{\AD{1679}{shared bits}\quad \AD{1756}{parity checks}\quad \AD{1786}{selection}\quad \AD{1810}{shared labels}\quad \AD{1840}{continuity}.}
+
+\topic{bridge}{ADELIC COMPARISON}{Recovering half a log dimension}
+Return to a specific row system. Place its row index at a distant point $(h,0)$, called the hub, and the remaining legs near the origin. To understand the normalization first place all other legs at the origin. Let the matrix $T$ have $d_*$ rows, full row rank and singular values $\sigma_i>0$. At an infinite place, unitary changes preserve $P_v$ because the change and its inverse have operator norm one. Singular value decomposition expresses the matrix as a direct sum of $d_*$ scalar wires. Section 15 gives
+\[
+ P_v(T)=\left(h+\frac\lambda2\right)
+       \log\sum_{i=1}^{d_*}\exp\left(\frac{\lambda\log\sigma_i}{h+\lambda/2}\right).
+\]
+Put $a=h+\lambda/2$. In fixed dimension the sum inside the logarithm is $d_*+(\lambda/a)\sum_i\log\sigma_i+O(a^{-2})$. Therefore
+\[
+ P_v(T)=a\log d_*+\frac{\lambda}{d_*}\sum_i\log\sigma_i+O(a^{-1}).
+\]
+The first term is present even for the identity. The second measures mean logarithmic stretching across directions. Section B1 of A retains the same subtraction for general placements and defines
+\[
+ \vol(T)=\lim_{h\to\infty}\bigl(P_v(T)-(h+\lambda/2)\log d_*\bigr).
+\]
+For row rank below $d_*$ the leading term in the matrix model becomes $a\log\rk T$, so the difference tends to $-\infty$. This explains the identity pivots of Section 14. In general moving the hub outward increases the value by at most the distance moved times $\log d_*$. Thus the normalized expression decreases.
+
+\sublead{What is missing from the product inequality?}
+In the upper estimate the subtraction exactly absorbs the cost of $\|T\|_{\rm F}\leqslant\sqrt{d_*}\|T\|_{\rm op}$. On the lower side Theorem A.1 immediately gives only $H$. Without $(\lambda/2)\log d_*$, growing dimensions would destroy the precision we need.
+
+\lead{Proposition A.12 of A}Specify a left and a right group of legs, each of total dimension $d$. Move both outward by $g$ to obtain $T'$. Write $\mu=H(T)+2g\log d-H(T')\geqslant0$. Let $\Sigma_2$ consist of infinite places and places above $2$. The bridge inequality says
+\[
+ \begin{aligned}
+ &\sum_{v\in\Sigma_2} n_v(\E P_v(T)-H(T))
+       +\lambda\sum_{v\notin\Sigma_2}n_v\log F_v(T)\\
+ &\qquad\geqslant \frac{\lambda}{2}\log d-2\mu
+       - g\log_2 d\,\log\cosh\left(\frac{\lambda\log2}{g}\right).
+ \end{aligned}
+\]
+It therefore suffices to find a coefficient whose geometric value grows nearly as fast as allowed when the legs move. Section 17 explains the choice.
+
+Check the identity wire of dimension $d$. Moving each end out by $g$ increases $H$ by $2g\log d$, so $\mu=0$. For small $\lambda/g$ the final loss is quadratic, while the desired gain is linear. For a general tensor $\mu$ measures the shortfall from this ideal growth.
+
+\apart{bridge-bit}{The calculation for a pair of matched bits}
+In many translated copies match bits $a,b$ separated by $g$. Keep the inputs, add $c=0,1$ at the midpoint and multiply by $(-1)^{c(a+b)}/2$. At infinity the squared norms of the two outputs sum to half the original. Add a shared bit guessing parity. Summing eliminates a wrong guess and lets us recover the inputs at exchanged positions. For a guess $t$ the identity is
+\[
+ \frac12\sum_{c=0}^1(-1)^{c(a+b+t)}=\mathbf1_{\{t=a+b\bmod 2\}} .
+\]
+Only the correct $t$ survives. Adding it to both $a,b$ gives $(b,a)$. Thus an extra bit shared across three points recovers the swapped inputs at geometric cost $g\log 2$. Distinct input columns have distinct $(a,b)$, so cross terms between columns cannot spoil the norm reduction by $1/\sqrt2$.
+
+At $v\mid2$ the two sign matrices both have Smith form $\diag(1,2)$. The local value of each block is
+\[
+ \frac g2\log(1+e^{-2\lambda\log2/g})
+ =\frac g2\log2-\frac{\lambda}2\log2
+        +\frac g2\log\cosh(\lambda\log2/g).
+\]
+To check the Smith form of $\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$, subtract the first row from the second, subtract the first column from the second and change one sign. Both changes and their inverses are integral, so they preserve $P_v$ at dyadic places. The linear terms of the two blocks cancel the dyadic contribution $+\lambda\log2$ from $1/2$. The saving at infinity survives. Sum over $\log_2 d$ bits and use $\log\cosh x\leqslant x^2/2$ to bound the remainder by $O(\lambda^2\log d/g)$. Tensor powers and padding give the same amortized bound for general $d$.
+
+\point{We can also explain the factor $2\mu$. Recovering swapped inputs costs $g\log 2$ per pair, so the geometric value of the output per copy is at least $H(T)+g\log d-\mu$. The infinite and dyadic families each have total weight one. Each uses this lower bound once.}
+\source{\AD{2035}{log volume}\quad \AD{1920}{Prop. A.12}\quad \AD{1952}{matched bits}\quad \AD{1975}{dyadic calculation}\quad \MO{9504}{application}.}
+
+\topic{concentration}{ADELIC COMPARISON}{A target independent of the embedding}
+We want to compare log volumes of the row systems of Section 14. The bridge recovers the normalization term if we apply it to an arithmetic tensor with nearly maximal growth. But our matrices include angles and real scores. The angles are arbitrary, so we cannot apply the product formula directly to these entries.
+
+\sublead{Remove the angles and scores first}
+Write a row system as $T_{\rm sc}(s,w)$, initially at radii $e^{-S},e^{-Ck}$. Fix $k,n_{\rm rep},B$, hence $\lambda=(n_{\rm rep}B)^{-1/2}$, the block dimension $d_{\rm b}$ and the row dimension $d_*=q_*d_{\rm b}$. Introduce a new integer $p$ tending to infinity for tensor powers. It is unrelated to a point $p$ earlier in the guide or to the Fourier window count.
+
+For a scalar example, attach scores $s_0,s_1$ to the two terms in $(a_0+a_1s)^p$. On $|s|=e^{-S}$ the contribution with $i$ occurrences of $a_1$ has magnitude
+\[
+ \left|\binom pi a_0^{p-i}a_1^i\right|
+ \exp\left(\frac{(p-i)s_0+i s_1}{\lambda}-Si\right).
+\]
+After applying $\lambda\log$, scores and radii give known additive terms and the remaining coefficient is arithmetic. In general one column already contains many powers, so we must record its multiplicity separately from the exponents of $s,w$.
+
+Each copy has flag registers recording the same column. A word of length $p$ specifies the column chosen in each copy. Group words in sectors by counts $\nu=(\nu_a)$, with $\sum_a\nu_a=p$. A coordinate projection on one register selects a sector. Put $s_\nu=\sum_a\nu_a s_a$ and let $C_{p,i,j,\nu}$ be the coefficient of $s^iw^j$ in this sector before scoring. Here
+\[
+ i\in\Z_{\geqslant0},\qquad j\in e_{\rm br}^{-1}\Z,\qquad j\geqslant-pm_0,
+ \qquad \lambda m_0=O(\sqrt r).
+\]
+The number $e_{\rm br}$ is the Puiseux denominator and $m_0$ bounds the pole order for one copy. Only $w$ permits negative or fractional exponents. After removing scores and angles, all $C_{p,i,j,\nu}$ are defined over a common data field.
+
+\apart{pivots}{Why maximize on tensor powers?}
+Write $R_*=k\sqrt r$ and put the hub at $(h,0)$ with $h\geqslant2R_*$. Maximizing over nonzero coefficients, define
+\[
+ \begin{aligned}
+ E_{h,p}&=\max_{i,j,\nu}
+ \frac{H_h(C_{p,i,j,\nu})+s_\nu-\lambda(Si+Ckj)}p-h\log d_*,\\
+ E_h&=\limsup_{p\to\infty}E_{h,p}.
+ \end{aligned}
+\]
+The functional $H_h$ records the geometric value at this placement. Each candidate is independent of the embedding. Two dangers remain. The exponents might escape to infinity, or even the best candidate after subtracting $h\log d_*$ might tend to $-\infty$ with $h$.
+
+\lead{Upper bound}Temporarily move all cloud legs to $(R_*,0)$. Only two positions remain and the rank is at most $d_*^p$. The two-point formula and the cost of moving back give
+\[
+ \frac{H_h}p\leqslant (h-R_*)\log d_*+
+ \left(R_*+O\left(\frac{(\lambda k)^2}{R_*}\right)\right)
+                 \bigl(\log d_{\rm b}+O(1)\bigr).
+\]
+The distance estimate in the second term uses vertical coordinates $O(\lambda k)$ in the cloud. The leading horizontal terms cancel and $\lambda^2\log d_{\rm b}=O(r)$. The right side is at most $h\log d_*+O(R_*)$. Scores cost $O(R_*)$ per copy. Negative powers can gain at most $\lambda Ck m_0=O(R_*)$, while positive powers face increasing radial penalties. The maximum is attained and $E_{h,p}\leqslant O(R_*)$.
+
+\lead{Lower bound}One identity pivot gives only $h\log d_{\rm b}$, leaving $h\log q_*$ unaccounted for. Take $i=j=0$, use only the $q_*$ pivot columns and prescribe counts as equal as possible. Every word is a product of identity wires worth at least $ph\log d_{\rm b}$ by horizontal separation alone. Crucially, both the hub and every cloud point can read the word. The sector is therefore a direct sum. For $M_p$ such words, the direct sum rule of Section 15 adds at least $h\log M_p$.
+
+For two blocks and even $p$, $M_p=\binom p{p/2}\geqslant2^p/(p+1)$. Generally
+\[
+ \frac{q_*^p}{(p+1)^{q_*}}\leqslant
+ M_p=\frac{p!}{\prod_a\nu_a!}\leqslant q_*^p .
+\]
+There are at most $(p+1)^{q_*}$ count vectors and the most balanced gives the most words. At fixed $h$, the additional contribution per copy tends to $h\log q_*$, exactly what was missing. Only a score loss of $O(R_*)$ remains. This explains why a single pivot would fail and why $p$ must tend to infinity first.
+
+Moving the hub farther by $u$ increases $H_h$ per copy by at most $u\log d_*$. Thus $E_h$ is nonincreasing. The two bounds give
+\[
+                  E_\infty=\lim_{h\to\infty}E_h,\qquad |E_\infty|=O(R_*).
+\]
+\source{\MO{9306}{Prop. 13.1}\quad \MO{9371}{sector}\quad \MO{9390}{upper bound}\quad \MO{9410}{balanced pivots}.}
+
+\apart{height-cost}{Why large coefficient heights are affordable}
+For a maximizing coefficient at a given $h$, comparison of upper and lower bounds gives $\lambda(Si+Ckj)/p\leqslant O(R_*)$ for large $p$. Using $|j|\leqslant j+2pm_0$ and $Ck\geqslant S$ yields
+\[
+ \frac{\lambda}{p}(Si+Ck|j|)=O(R_*),\qquad
+ \frac{\lambda}{p}(i+|j|)=O(R_*/S).
+\]
+We need this restriction only for optimizing coefficients. Even an ordinary geometric series need not satisfy a uniform height bound over every coefficient.
+
+Proposition 11.2 of M bounds the log norm of a coefficient in one copy by a function growing linearly with degree. After convolution the operator norm satisfies
+\[
+ \log^+\|C_{p,i,j,\nu}\|_v\leqslant p b_v+a'_v(i+j+pm_0),
+ \qquad \sum_v n_va'_v=O(A_k),\qquad A_k=1+\operatorname{ht}(b)+\log k .
+\]
+Here $b_v,a'_v$ are nonnegative. At finite places the largest term suffices. At infinite places we must pay for the ways of partitioning the total exponents. Increase the slope by one. The summation factor per copy is bounded by
+\[
+ \sum_{\substack{i\geqslant0\\ j\geqslant-m_0}}\exp(-i-j-m_0)
+ =\frac1{(1-e^{-1})(1-e^{-1/e_{\rm br}})} .
+\]
+Sum on the stated Puiseux mesh and absorb the logarithm into $b_v$. Thus the selected coefficient costs only
+\[
+           \lambda\sum_v n_vb_v+O(R_*A_k/S).
+\]
+per copy. The sum of intercepts can be very large as $k$ grows. It is independent of $B$ with $k,n_{\rm rep}$ fixed, so $\lambda\to0$ removes the first term. The second involves degree. The radial constraint on degrees is what preserves the factor $1/S$.
+
+\apart{hub-shift}{Why maximize with the hub farther away?}
+The bridge requires control of $\mu$. A large coefficient at $h$ need not keep growing at nearly the maximum rate. Take $g=\sqrt r$. At $h+2g$ select a sequence of powers $p$ along which $E_{h+2g,p}\to E_{h+2g}$ and corresponding maximizers $C_p=C_{p,i,j,\nu}$. Put
+\[
+       D_u(C_p)=\frac{H_u(C_p)+s_\nu-\lambda(Si+Ckj)}p-u\log d_* .
+\]
+For this fixed coefficient the cost of moving back and the definition of the maximum give
+\[
+       E_{h+2g}-o(1)=D_{h+2g}(C_p)\leqslant D_h(C_p)\leqslant E_{h,p}.
+\]
+The upper limit on the right along the chosen sequence is at most $E_h$. The same coefficient appears throughout.
+
+Designate the cloud wires and the corresponding part of the hub, each of dimension $d_{\rm b}^p$. Move each end outward by $g$ to obtain $C'_p$. Translating the entire picture right by $g$ preserves $H$, puts the left end back and places the right at $h+2g$. Compared with moving the entire hub directly to $h+2g$, only the flags and hub block index differ in position. Their log dimensions total $O(p)$, so $H(C'_p)=H_{h+2g}(C_p)+O(pg)$. Consequently
+\[
+ \begin{aligned}
+ 0\leqslant\frac{\mu(C_p)}p
+ &=\frac{H_h(C_p)-H(C'_p)}p+2g\log d_{\rm b}\\
+ &=D_h(C_p)-D_{h+2g}(C_p)-2g\log q_*+O(g)\\
+ &\leqslant E_h-E_{h+2g}+O(g)+o(1).
+ \end{aligned}
+\]
+With $k,n_{\rm rep},B$ fixed, let $p\to\infty$ and then $h\to\infty$. The difference $E_h-E_{h+2g}$ vanishes. The remaining bridge loss per copy is $O(\lambda^2\log d_{\rm b}/g)=O(\sqrt r)$, of the same order as $O(g)$.
+
+\sublead{Write the bridge in terms of nonnegative errors}
+At each infinite place put
+\[
+ \Delta_v=H_h(C_p)+\frac{\lambda p}{2}\log d_*+
+ \lambda\bigl(p b_v+a'_v(i+j+pm_0)\bigr)-P_v(C_p).
+\]
+The Frobenius norm in the comparison of $P_v$ with $H_h$ is at most $d_*^{p/2}$ times the operator norm, hence $\Delta_v\geqslant0$. Insert this expression into the bridge inequality of Section 16. Above $2$ use $P_v-H_h\leqslant\lambda\log F_v$, then apply the coefficient bound at every finite place. The total weight at infinity is one. Combining the two dimension terms leaves just
+\[
+ \frac\lambda2\log d_*-\frac\lambda2\log d_{\rm b}
+        =\frac\lambda2\log q_* .
+\]
+per copy. Since $q_*$ is fixed this is absorbed by $O(\sqrt r)$. Altogether
+\[
+ \begin{aligned}
+ \frac1p\sum_{v\mid\infty} n_v\E\Delta_v
+ &\ll E_h-E_{h+2g}+\sqrt r+\lambda\sum_v n_vb_v\\
+ &\hspace{10mm}+\frac{R_*}{S}\left(1+\sum_v n_va'_v\right)+o(1).
+ \end{aligned}
+\]
+The expectation is over the local functionals selected in Section 15. All shortfalls are nonnegative, so we can use this full-field estimate and then discard terms outside the desired packet. Changing the weights before applying the bridge would lose the cancellation in the product formula.
+\source{\MO{9429}{coefficient bound}\quad \MO{9504}{dimension loss}\quad \MO{9533}{hub shift}\quad \MO{9559}{full weights}.}
+
+\continuation{torus}{ADELIC COMPARISON}{From one coefficient to an angular mean}
+A large coefficient can disappear through cancellation at a particular angle, as the two terms of $1-s$ do at $s=1$. What matters is the mean error when we sample the angles. Find a good point on a smaller torus, then use subharmonicity to turn its existence into a mean estimate on the larger one.
+
+\sublead{Step 1. A common upper bound on both tori}
+Call an infinite place good when $a'_v<S/2$. For $\rho=0,1$ put
+\[
+ \begin{aligned}
+ \mathcal T_\rho&=\{\,|s|=e^{-S-\rho},\ |w|=e^{-Ck-\rho}\,\},\\
+ V_h(s,w)&=P_v(T_{\rm sc}(s,w))-(h+\lambda/2)\log d_* ,\\
+ L_{h,v}&=E_h+\lambda b_v+c_0(1+a'_v)R_*/S .
+ \end{aligned}
+\]
+We want $V_h\leqslant L_{h,v}$ on both tori. Consider any term in the $p$-th power. Apply the estimate used to prove nonnegativity of $\Delta_v$, include scores and radii, and normalize as before. Its value per copy is at most
+\[
+ D_h(C_{p,i,j,\nu})+\lambda b_v+
+    \frac\lambda p\bigl(a'_v(i+j+pm_0)-\rho(i+j)\bigr).
+\]
+If $\lambda(i+|j|)/p\leqslant c_1 R_*/S$, use $E_{h,p}$ for an upper bound on $D_h$. Outside this range, for $j\geqslant0$ the condition $a'_v<S/2$ leaves at least half the radial penalty. For $j<0$ the positive contributions involving $|j|$ total $O(R_*)$ per copy and the pole order is bounded. Taking $c_1$ large leaves an additional decrease of $\lambda S(i+|j|)/(4p)$ in either case.
+
+We still have to sum the terms. The sum inequality of Section 15 bounds the value of a sum of terms of values $u_b$ by $\kappa\log\sum_b\exp(u_b/\kappa)$, with $\kappa$ independent of $p$ at fixed placement and $\lambda$. Inside the cutoff there are polynomially many triples $(i,j,\nu)$, costing $O(\log p/p)$ per copy. Outside, the full term has decay $\lambda S(i+|j|)/4$, allowing two geometric sums. Send $p$ to infinity and use additivity on powers. The upper bound holds at every angle on both tori.
+
+\apart{fourier-recovery}{Step 2. Find a good point on the smaller torus}
+On $\mathcal T_1$ project to the chosen sector $\nu$. Write $\widetilde w=w^{1/e_{\rm br}}$. In each of the angles of $s,\widetilde w$ take $p^2$ equally spaced samples and form the discrete Fourier average at frequency $(i,e_{\rm br}j)$. This uses the elementary identity
+\[
+ \frac1{p^2}\sum_{l=0}^{p^2-1}\exp(2\pi\mathrm i\,l(m-i)/p^2)
+       =\mathbf1_{\{m\equiv i\bmod p^2\}} .
+\]
+There are $p^4$ summands in two variables. Phase factors do not increase value, projection is a contraction and summation costs vanish after division by $p$. The issue is that other frequencies in the same congruence classes also survive.
+
+With all preceding parameters fixed, the selected frequencies and the pole orders are $O(p)$. A downward shift by $p^2$ leaves the support. An upward shift adds an exponent of order at least $p^2/e_{\rm br}$ in one original variable. By Step 1 the sum of these unwanted terms has value per copy tending to $-\infty$. Projection to a pivot gives the whole tensor a finite lower bound. Subtract the unwanted terms with the same sum inequality to obtain
+\[
+ \frac{P_v(C_p)+s_\nu-\lambda((S+1)i+(Ck+1)j)}p
+      -(h+\lambda/2)\log d_*
+ \leqslant\sup_{\mathcal T_1}V_h+o(1).
+\]
+Substitute $\Delta_v$ on the left. The expression now contains $D_h(C_p)$, at least $E_{h+2g}-o(1)$. Shrinking both radii once more costs at most $\lambda(i+|j|)/p$. Hence
+\[
+ 0\leqslant L_{h,v}-\sup_{\mathcal T_1}V_h
+ \leqslant E_h-E_{h+2g}+\Delta_v/p+O((1+a'_v)R_*/S)+o(1).
+\]
+Take the lower limit along the chosen powers. Nonnegativity of $\Delta_v/p$ lets us use Fatou's lemma to bound the expectation of the lower limit by the lower limit of the expectations. The bridge estimate now controls the weighted mean of the left side.
+
+\apart{poisson}{Step 3. From the best point to the mean loss}
+The presentation for $V_h$ includes all branches. Winding around $w=0$ permutes them simultaneously, so $V_h$ is single-valued on the base. Subharmonicity of the local functional makes it subharmonic in $s$. For $w$, first multiply on the cover by $w^{m_0}$ to clear the pole. The corrected expression
+\[
+                   V_h+\lambda m_0\log|w|
+\]
+then extends subharmonically across zero on the base. This descent matters. On the cover the radius ratio for Poisson comparison would be $e^{-1/e_{\rm br}}$, approaching one as the denominator grows.
+
+On the base both ratios are $a=e^{-1}$. Each normalized Poisson kernel satisfies
+\[
+  \frac{1-a^2}{1-2a\cos\theta+a^2}
+   \geqslant\frac{1-a}{1+a}=\frac{e-1}{e+1}=:\gamma_P .
+\]
+Fix a point of $\mathcal T_1$ and apply the Poisson inequality successively in the two variables. With the corresponding kernels $K_s,K_w$ this gives
+\[
+ \E_{\mathcal T_0}\bigl[K_s K_w(L_{h,v}-V_h)\bigr]
+      \leqslant L_{h,v}-V_h(s,w)+\lambda m_0 .
+\]
+The positive term appears because $\log|w|$ on the smaller circle is lower by exactly one. The shortfall in parentheses on the left is nonnegative everywhere. Replace the product of kernels by $\gamma_P^2$ and optimize the point on the right to get
+\[
+ \gamma_P^2\,\E_{\mathcal T_0}(L_{h,v}-V_h)
+ \leqslant L_{h,v}-\sup_{\mathcal T_1}V_h+\lambda m_0 .
+\]
+This is why two radii are useful. A good supremum on a circle alone cannot guarantee a good average on that same circle.
+
+\sublead{Normalize by packet mass only at the end}
+Let $h\to\infty$. Then $V_h$ decreases to log volume and $E_h$ decreases to $E_\infty$. Use Fatou's lemma once more on nonnegative shortfalls. Since $V_h\leqslant L_{h,v}$, the absolute deviation from $E_h$ is bounded by the sum of $L_{h,v}-V_h$ and $L_{h,v}-E_h$. For each packet $\mathcal P$,
+\[
+ \begin{aligned}
+ &\sum_{\substack{v\in\mathcal P\\v\ \mathrm{good}}}
+ n_v \E_{P_v,\mathcal T_0}
+ \bigl|\vol(T_{\rm sc})-E_\infty\bigr|\\
+ &\hspace{12mm}\ll\sqrt r+\lambda\sum_v n_vb_v+
+      \frac{R_*}{S}\left(1+\sum_v n_va'_v\right).
+ \end{aligned}
+\]
+Discarded places have $a'_v\geqslant S/2$ and total weight at most $2\sum_v n_va'_v/S$. Divide the volume estimate by $R_*$ and then divide both estimates by the lower bound $\delta$ for packet mass. With $k,n_{\rm rep}$ fixed let $B\to\infty$. The normalized mean error plus the conditional probability of discarding a place is bounded by
+\[
+       O\left(\frac1{\delta k}+\frac{A_k}{\delta S}\right)
+       =O\left(\frac{A_k}{\delta S}\right).
+\]
+\point{The common target $E_\infty$ may vary with the test and with $k,n_{\rm rep},B$. We need only that all packets use the same target for each fixed test. Two absolute error bounds can then compare two packets without first proving convergence of the target itself.}
+\source{\MO{9450}{two tori}\quad \MO{9486}{tail}\quad \MO{9586}{Fourier recovery}\quad \MO{9630}{Poisson}\quad \MO{9650}{error}.}
+
+\topic{selection}{SIMULTANEOUS CHOICE}{From mean accuracy to one successful choice}
+We can now answer the quantifier question in Section 01. Draw one embedding and one local functional in each packet, shared by all tests. First fix finitely many tables. We want a fraction at most $\tau$ of bad angles and, on the good angles, error at most $\tau R_*/P$ for each test.
+
+\lead{Counting failures}Write $\omega$ for the sample and $\varphi$ for the two angles together. For one test let $Z(\omega,\varphi)$ be absolute error divided by $R_*$. At retained places
+\[
+ \mathbf1_{\{Z>\tau/P\}}\leqslant PZ/\tau .
+\]
+Average jointly over the angles and the sample. Count discarded places as failures. By Section 17 this first use of Markov's inequality bounds the probability of failure for a single test by $O(PA_k/(\tau\delta S))$. Now fix $\omega$. Let $f(\omega)$ be the fraction of angles where at least one entry fails. Summing failure probabilities over all tests and packets bounds $\E_\omega f$. Apply $\Prob_\omega(f>\tau)\leqslant\E_\omega f/\tau$ once more. This accounts for both factors of $\tau$. For $N_0$ entries and fixed replica number, Sections 05, 13 and 17 give
+\[
+ \begin{aligned}
+ \limsup_{B\to\infty}\Prob(\text{failure})
+ &\ll \frac{N_0}{\tau^2}\frac{P A_k}{\delta S}\\
+ &\ll \frac{N_0}{\tau^2}\frac{k A_k}{\delta S^2}
+ \leqslant \frac{O(N_0)}{\tau^2}k^{1+\alpha-2\beta_-}.
+ \end{aligned}
+\]
+The papers choose $\max\{\gamma,7/10,(1+\alpha)/2\}<\beta_-<\beta_+<1$. Here $\gamma$ controls the fine sheet gap, $7/10$ comes from earlier analytic estimates and $2\beta_->1+\alpha$ pays for the losses above. We may enlarge the tables and decrease $\tau$ sufficiently slowly.
+
+\lead{A second selection}The estimate is uniform over dyadic replica numbers \emph{after} taking the limit in $B$. It does not guarantee simultaneous success for every replica number at finite $B$. Fix $k$. Use one sample to produce a sequence of success indicators $(b_0,b_1,\ldots)$ with $b_j$ corresponding to $n_{\rm rep}=2^j$. Take the weak ultralimit in $B$ of their laws on $\{0,1\}^{\mathbb N}$. For the slowly growing tables each $\Prob(b_j=1)\geqslant1/2$. Thus
+\[
+ \Prob(b_j=1\ \text{infinitely often})
+ =\lim_{J\to\infty}\Prob\left(\bigcup_{j\geqslant J}\{b_j=1\}\right)\geqslant1/2 .
+\]
+No independence is needed. Choose a point in the support with infinitely many successes. Every finite prefix has positive limiting probability. Any finite list of the admissibility conditions needed in Section 08 has probability approaching one. Both can therefore be realized together. At each $B$ impose the longest feasible prefix and the corresponding number of conditions, capped at $B$. This length tends to infinity along the ultrafilter. There are only finitely many embeddings at fixed $k$, so each selected embedding becomes constant along the ultrafilter.
+
+\lead{Choose the grid exponent last}Use the rational exponents listed in advance to approach a common continuity point for the grids. Then choose a sufficiently large successful replica number and common good angles. Two readings of one test differ by at most $2\tau R_*/P$ since they have the same target. Recovering distances in Section 14 multiplies by $P/R_*$, leaving $2\tau$. Let $\tau$ tend to zero on a fixed finite grid, then refine the grid. The measured distances $d_{\rm test}$ agree.
+
+We must still compare what was measured with what was sought. Write $\varepsilon$ for the accuracy in Section 12. Section 14 of M gives root mean square error $2\varepsilon+o(1)$ for the ideal array, then $5\varepsilon+o(1)$ after contraction and passage to the actual array. Selecting the middle window in Section 13 costs a factor $\sqrt2$. Center comparison costs another $2\varepsilon$, so at each realization
+\[
+ |d_{\rm test}-d_{\rm sought}|\leqslant(5\sqrt2+2)\varepsilon+o(1).
+\]
+The desired distances were fixed before making these choices. Take the macroscopic limit and then send $\varepsilon$ to zero, even though the good angles may change. At fixed $u$ the distances are bounded, so their squares agree up to $o(1)$. Finally let $u\to\infty$ as in Section 11, subtract two quotient lengths and divide by the common cap width. This gives size equality throughout the table. Every $X_{0,J}$ in Section 03 really comes from the same $X_0$.
+
+\point{There are two distinct simultaneous choices. Section 15 finds common distributions for all tensors. Here we sample from them to choose embeddings that work together for prescribed finite tables. The quantifiers cannot be interchanged.}
+\source{\MO{9693}{order of limits}\quad \MO{9780}{Markov}\quad \MO{9831}{replica numbers}\quad \MO{9859}{phases}\quad \MO{9947}{distance}.}
+
+\topic{close}{SCHANUEL}{Checking the subgroup and the two frames}
+Take $\theta,z_1,\ldots,z_s$ rationally independent, with $y_1=\exp z_1$ transcendental. This is the setting of Proposition 2.1 of S. The approximation exponents $\alpha_0,\gamma$ from the construction underlying Section 05 can be chosen before $d,n$ and any additional fixed spreading. Thus $\beta_+$ can be fixed in advance. Let $\mathcal S$ be a fine sheet and $\ell=\log y$ the chosen logarithms. In the function field of the variety carrying $\mathcal S$, put
+\[
+ L=\{\lambda\in\Z^s:y^\lambda\ \text{is a root of unity}\},\qquad
+ r_\lambda=\lambda\ell/\theta\in\Q .
+\]
+The Kummer image lemma of S says that the equations $\lambda b=r_\lambda(a-1)$ define all of $H$.
+
+\lead{Why these equations suffice}Choose compatible marked roots $\rho_{i,j}=\exp(\ell_i/2^j)$ and $\zeta_j=\exp(\theta/2^j)$ over the function field. The Galois action is
+\[
+   g\rho_{i,j}=\rho_{i,j}\zeta_j^{b_i(g)},\qquad
+   g\zeta_j=\zeta_j^{\chi(g)}
+\]
+with exponents modulo $2^j$. If $y^\lambda$ has order $D$, then $\prod_i\rho_{i,j}^{D\lambda_i}=\zeta_j^{Dr_\lambda}$. On each side divide the image under $g$ by the original value. This gives $D\lambda b(g)\equiv Dr_\lambda(\chi(g)-1)\pmod{2^j}$. Take the inverse limit over $j$ before dividing by $D$ in $\Q_2$. This works even for even $D$. Setting $a=\chi(g)$ gives the stated equations.
+
+Conversely suppose a $\Q_2$-row $u$ annihilates the translations on $\ker\chi$. Then $ub$ factors through the abelian cyclotomic image. Compare $g_0g$ with $gg_0$ for $\chi(g_0)\ne1$ to obtain $ub(g)=(\chi(g)-1)c_0$. Multiply $u,c_0$ by a common power of $2$ to make them integral, and choose integral representatives $u_j\equiv u\bmod 2^j$. Dividing the corresponding product of marked roots by $\zeta_j^{c_0}$ cancels its Galois action. Thus $y^{u_j}$ has a $2^j$-th root in the base field.
+
+Divisors and the $S$-unit theorem show that the saturation of $\langle y_i\rangle$ is finitely generated. Remove torsion and complete $2$-adically. The image of $u$ is divisible by every $2^j$, hence zero. This puts $u$ in $L\otimes\Q_2$. The infinite image of $\chi$ now gives the required Zariski density.
+
+\lead{First use of the gap}The estimate of Section 06 applied to $A_1^\vee$ supplies a basis of equations of subpower height. For these equations,
+\[
+ \lambda Z-r_\lambda t=\lambda(Z-\log y)+r_\lambda(\theta-t)=o(e^{-Ck})
+\]
+for every fixed $C$. The left side is a polynomial. On the fine sheet, a polynomial over a fixed number field of bounded degree and subpower logarithmic height has magnitude at least $e^{-k^\gamma}$ wherever nonzero, with $\gamma<1$. Thus the left side vanishes identically. We have $\lambda Z=r_\lambda t$ and $\lambda\log y=r_\lambda\theta$. Subtract and divide by $\theta$ to obtain the equations for $\Phi$ to lie in $H$. Left multiplication by $\Phi(p)^{-1}$ stays in the group, so $\Phi_p(\mathcal S,p)\subseteq(H,1)$.
+
+The same identity makes each defining line of type $(1,1)$. Multiplying by $A_{d-1}$ and summing shows that $I_d$ is a subobject in mixed Hodge structures. Since $A_d=\operatorname{Sym}^d A_1$, we may take $a=2d$.
+
+\lead{Second use of the gap}On the entire $U$ first replace $c=(\theta,\log y)$ in the Betti flag by $\sigma=(t,Z)$, then intersect with the chain of Section 04. The two frames agree at $x$, with discrepancy $o(e^{-Ck})$ on the sheet. After replacement all minors testing rank satisfy the gap. Each therefore vanishes identically or nowhere on the connected sheet $\mathcal S$. Cramer's rule bounds the active frame and its inverse by $\exp(O(k^\gamma))$, absorbed by $\exp(k^\beta)$. The dormant frame uses the Deligne splitting and incurs only subpower loss in weight coordinates.
+\source{\SC{859}{Kummer image}\quad \SC{1193}{gap}\quad \SC{1227}{Tate lines}\quad \SC{1569}{Hodge frame}\quad \SC{1607}{jet frame}.}
+
+\continuation{contradiction}{SCHANUEL}{How the bound forces subgroup inclusion}
+The order of the preceding operations is essential. The lines $\C e_1$ and $\C(e_1+\epsilon e_2)$ may be arbitrarily close, yet for $\epsilon\ne0$ their intersections with $\C e_1$ have dimensions $1,0$. Apply flag stability on $U$ first. Only then take intersections in the new algebraic frame. A bound on the distance between two flags alone gives no control over their intersections with the chain.
+
+\lead{From one point to a whole sheet}Section 03 first gives a $\limsup$ bound at the selected points. With $d,n$ fixed, the second use of the gap makes $q$ and all $\dim(F'_p)^j$ constant on each sheet. They are bounded integers. If infinitely many sheets violated the bound, a subsequence on which all these integers were fixed would contradict the estimate at the selected points. Thus eventually everywhere on the sheets
+\[
+ \frac{h(F'_p)}q\leqslant C_{\rm ar}d,\qquad
+ C_{\rm ar}=\frac{3-\eta_0}{\eta_0}.
+\]
+
+\lead{Suppose $(H,1)\nsubseteq Y_p$}Restrict graph equations for $Y_p$ to the $h$-plane. Their Taylor coefficients are regular in $p$ and the plane parameters. By Noetherianity the ideals generated by the coefficients stabilize at some uniform order $C$. If any equation is nonzero, one of them has order $u\leqslant C$.
+
+Suppose the lowest nonzero term of $P$ has degree $v<j-u$. The first term of the product with this equation is the product of two nonzero homogeneous polynomials of total degree $v+u<j$. Multiplication therefore remains injective modulo $\mm^j$ on polynomials of degree below $j-u$. The target quotient in Section 04 has dimension at most
+\[
+ \binom{j+h-1}{h}-\binom{j-u+h-1}{h}\leqslant C_1j^{h-1},
+\]
+with the second term taken as zero when $j\leqslant u$. Thus the codimension of $(F'_p)^j$ is at most $C_1j^{h-1}$. Summing for $n=Ld$,
+\[
+ \frac{h(F'_p)}q\geqslant Ld-
+ \frac{C_1\sum_{j=1}^{Ld} j^{h-1}}{\binom{d+h}{h}}
+ \geqslant Ld-C_1 h!L^h .
+\]
+
+\point{Fix $\beta_+$, then an integer $L>C_{\rm ar}$. Choose $d$ so that $(L-C_{\rm ar})d>C_1h!L^h$ for every $1\leqslant h\leqslant s+1$. Only after fixing $n=Ld$ take $k$ sufficiently large. The two bounds contradict each other, giving $\Phi_p(\mathcal S,p)\subseteq(H,1)\subseteq Y_p$.}
+
+Since $y_1$ is a local coordinate on the sheet, some tangent vector moves it. A finite-order test makes existence of the required $H$ and vector a constructible condition. The sheets approach $x$, so the Zariski closure of this constructible set contains $x$. It is defined over $\kk$, hence equals $W$ by genericity. A dense constructible set contains a nonempty open defined over $\kk$, and thus contains $x$. We never take a limit of the varying groups $H$.
+
+\lead{Closing the argument}The orbit estimate bounds the coefficients of low-degree equations, forcing $\Phi_p(\mathcal S,p)$ into $H$. The mean jet order forces the entire germ of $H$ into $Y_p$. The former supplies a direction moving $y_1$. The latter lets S §2 apply the \jump{germ-intro}{residue argument from the introduction} on $\Phi^{-1}(H)$. This yields $(0,m)\in A_x$ with $m\in\Z^s$ and $m_1\ne0$, contradicting $A_x\cap(\{0\}\times\Q^s)=\{0\}$ for a minimal counterexample. The \jump{fixed}{fixed line test} already excluded the case in which every endpoint is algebraic. Thus $w$ has the required rank. Using $\dim_{\C}\langle dK\rangle=\trdeg_\Q K$ gives Schanuel's conjecture.
+\source{\SC{1290}{Lemma 5.1, contact}\quad \SC{1718}{uniformity}\quad \SC{1728}{§7, inclusion}\quad \SC{1747}{constructibility}.}
+
+\par\Needspace{13\baselineskip}\addvspace{16pt}
+\phantomsection\label{pg:refs}\hypertarget{refs}{}\pdfbookmark[1]{Sources, notation and scope}{bookmark-refs}
+{\sffamily\bfseries\small\color{copper}SOURCES\quad /\quad INDEX\par}
+{\LARGE\bfseries\color{ink}Sources, notation and scope\par}
+All four papers are by OpenAI. Their title pages are dated December 9, 2026. We use the December 11, 2026 directories in the public repository. Each title links to the PDF at a fixed revision. Source notes throughout the guide link to lines of the TeX source at that revision for checking hypotheses and nearby arguments.
+
+\lead{S}\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{\emph{Schanuel's conjecture}}\hfill 21 pp.\\
+Sections 4–7 give the application. See Lemma 5.2 on p. 16, Proposition 6.1 on p. 17 and the final comparison on p. 20.
+
+\lead{M}\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{\emph{Monodromy and algebraic relations among periods}}\hfill 125 pp.\\
+Proposition 7.1 on pp. 39–40 corresponds to \jump{ineq}{Section 03}. Lemma 9.2 on p. 65 corresponds to \jump{activation}{Section 09}. Theorem 10.1 on p. 79 and the volume comparison on pp. 116–123 correspond to \jump{specialize}{Sections 11–18}.
+
+\lead{A}\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{\emph{Adelic comparison for tensors and Hodge filtrations}}\hfill 218 pp.\\
+The height estimate and bridge inequality in §A and small shear detection in §F can be studied separately. Sections B–G develop the metric, grading and grid.
+
+\lead{T}\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}\hfill 104 pp.\\
+Theorem 1.1 supplies planar spectral functionals and the two-error bound. The \jump{trace}{trace argument in Section 15} explains how this handles approximation at infinity together with divisibility at finite places.
+
+\lead{How to use the index}Page numbers refer to this guide. Results attributed to S, M, A and T come from the papers. The line $u^\nu=0$, the three evaluation rows for $\log 2$, the opposite shifts on two blocks, the matrices of equal norm and different rank, and the binomial calculation are illustrative examples added for the exposition.
+
+\clearpage
+\apart{lookup}{Index of questions}
+\begin{tabular}{@{}lp{.73\linewidth}r@{}}
+\route{Intro}{germ-intro}{From a subgroup germ to an integral translation}
+\route{03}{ineq}{The mean jet order bound from rows}
+\route{03}{fixed}{Algebraic independence of $\log 2$ and $2\pi i$}
+\route{08}{metric}{From a relative law to a distance}
+\route{08}{stabilization}{The different roles of replicas and spectators}
+\route{08}{anchors}{Anchors and the normalization of length}
+\route{08}{shears}{What shear displacement measures}
+\route{08}{split}{Separating active and dormant parts}
+\route{09}{one-square}{Why a single grid square suffices}
+\route{09}{small-shear}{A uniform lower bound for active length}
+\route{15}{product}{From the product formula to placed tensors}
+\route{15}{trace}{What the two-error bound permits}
+\route{15}{distributions}{Common distributions for all tests}
+\route{16}{bridge-bit}{Matched bits and the dyadic contribution}
+\route{17}{pivots}{The term recovered by balanced pivots}
+\route{17}{hub-shift}{Making the bridge margin small}
+\route{17}{fourier-recovery}{From a coefficient to the smaller torus}
+\route{17}{poisson}{From a supremum to an angular mean}
+\route{18}{selection}{From mean estimates to common embeddings}
+\route{19}{contradiction}{The two directions of subgroup inclusion}
+\end{tabular}
+
+\clearpage
+\apart{symbols}{Parameters that are easy to confuse}
+The papers use separate notation. The following list distinguishes roles in this guide. Local examples may temporarily assign their own meanings.
+\par\smallskip
+\begin{tabular}{@{}p{.23\linewidth}p{.73\linewidth}@{}}
+\toprule
+$d,n,q$ & Polynomial degree, jet cutoff and $\dim Q_d$. Fix $n=Ld$ before increasing $k$.\\[4pt]
+$H,h$ & Subgroup and dimension in S. In Sections 15–17, $H$ is geometric value and $h$ is the horizontal hub coordinate. The expression $h(F)$ is a weighted sum of filtration indices.\\[4pt]
+$k,r,R$ & Arithmetic scale, $r=\log k$ and the upper endpoint of the digit band. Choose $R$ to contain all indices. It cancels in Section 03.\\[4pt]
+$\eta,\eta_{(0)},\eta_0$ & Active increment, its value at the source packet, and a common positive lower bound depending only on $\beta_+$.\\[4pt]
+$T,t,\mathcal S$ & In Sections 08–09, $T=1/2$ is the cap width and $t=e^{-k^\beta}$ a small scale. In the introduction and Section 19, $t$ is a coordinate on $W$ and $\mathcal S$ is a fine sheet.\\[4pt]
+$\delta,A_k$ & Lower bound on packet mass and $1+\operatorname{ht}(b)+\log k$. Section 05 controls the ratio $A_k/\delta$.\\[4pt]
+$S,R_*,P$ & $S=k^\beta$, $R_*=k\sqrt r$ and the window count. The symbol $P_v$ denotes a local functional at a place $v$.\\[4pt]
+$n_{\rm rep},B,\lambda$ & Replica number, cloud block length and $\lambda=(n_{\rm rep}B)^{-1/2}$. We write $n_{\rm rep}$ for the $n$ of M §§11–14.\\[4pt]
+$d_{\rm b},q_*,d_*$ & Block dimension, number of row blocks and total row dimension $q_*d_{\rm b}$. In Section 16, $d$ is the dimension at either end of the bridge.\\[4pt]
+$p,e_{\rm br}$ & Tensor exponent and Puiseux denominator in Section 17. In Section 19, $p$ again denotes a point on a sheet.\\
+\bottomrule
+\end{tabular}
+
+\lead{Scope of verification}This guide was generated by AI. The main statements, hypotheses and uses were checked against the fixed revision. The guide derives the mean bound, selection errors and final contradiction step by step. For cusp extraction, stabilized spaces, the sweep and blocked comparison it explains the roles and key calculations, leaving the full constructions to the papers. The upstream proofs have not all been independently verified, and Lean was not run. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md}{OpenAI's Lean scope note} distinguishes the Schanuel conclusion from general upstream results not listed separately as Comparator statements.
+\source{\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1}{OpenAI math, commit 0a7d702ba75d}\quad \jump{start}{Reading guide}\quad \jump{ineq}{Main inequality}\quad \jump{selection}{Selection}.}
+
+\end{document}
